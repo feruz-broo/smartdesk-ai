@@ -1,0 +1,86 @@
+# Progress: SmartDesk AI
+
+Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
+
+**Last updated:** 2026-12-19
+**Current stage:** Step 0, preparation
+**Next action:** create `.venv` and install the requirements
+**Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
+
+## Step 0: Preparation
+
+- [x] Write the plan
+- [x] Create `CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `PROGRESS.md`
+- [x] `git init` and private GitHub repository `smartdesk-ai`
+- [ ] Protect `main` (on the free plan this needs a public repository)
+- [ ] Create `.venv` and install the requirements
+- [ ] Create the folder structure and `.env.example`
+- [ ] Accounts and keys: Pinecone, DeepSeek, LangSmith, Vast.ai
+- [ ] `docs/cost_ledger.csv` and `docs/ai_use_log.md`
+- [ ] Budget approved by the instructor
+
+## Week 1: Foundation (`v0.1`)
+
+- [ ] 1. Knowledge base: 25–40 documents, manifest, service status file
+- [ ] 2. Ingestion script; two chunk sizes tested
+- [ ] 3. Basic dense RAG with citations
+- [ ] 4. Basic Streamlit chat
+- [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
+- [ ] Tag `v0.1`
+
+## Week 2: Advanced agent (`v0.2`)
+
+- [ ] 6. Hybrid search
+- [ ] 7. Reranking and one query rewrite
+- [ ] 8. LangGraph graph with memory and approval
+- [ ] 9. Service status and ticket tools
+- [ ] 10. DeepSeek provider
+- [ ] 11. All user stories checked
+- [ ] Tag `v0.2`
+
+## Week 3: Deployment
+
+- [ ] 12. Tests with mocks and deployment scripts ready before renting
+- [ ] 13. Qwen running on Vast.ai with authentication; teardown tested
+- [ ] 14. Model router and fallback
+- [ ] 15. Quantization benchmark: 2 variants plus 1 optimization
+- [ ] 16. Research note
+- [ ] 17. LangSmith traces with secrets redacted
+- [ ] 18. Streamlit deployed
+
+## Week 4: Evaluation and delivery (`v1.0`)
+
+- [ ] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
+- [ ] 20. Experiments: RAG, routing, reliability, traffic
+- [ ] 21. Cost calculations
+- [ ] 22. Results compared with targets
+- [ ] 23. Tests and GitHub Actions
+- [ ] 24. README, technical report (8–12 pages), demo and backup recording
+- [ ] Tag `v1.0`
+
+## In the assignment PDF but missing from the plan
+
+- [ ] Cache embeddings by content hash; cache safe search results with expiry (Module 06)
+- [ ] Daily usage limits, request rate limits and spending alerts (Module 06)
+- [ ] Summarize long chat history to save tokens (Module 06)
+- [ ] Stream answers in the chat where practical (Module 09)
+- [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08)
+- [ ] For each major technology, cite the docs used, the access date and one design choice (Module 12)
+
+## Problems and open questions
+
+| Date | Problem | Status |
+|---|---|---|
+| | | |
+
+## Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-19 | Python 3.11 with pinned package versions | Reproducible setup is required |
+
+## Work log
+
+| Date | Done | Next |
+|---|---|---|
+| 2026-12-19 | Project documents and GitHub repository created | `.venv`, folders, `.env.example` |

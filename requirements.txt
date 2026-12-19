@@ -1,0 +1,31 @@
+# SmartDesk AI: direct dependencies, pinned for Python 3.11
+# Resolved together with pip on 2026-12-19.
+
+# Agent and tracing
+langgraph==1.3.5
+langgraph-checkpoint-sqlite==3.2.0
+langchain-core==1.9.5
+langsmith==0.18.0
+
+# Model providers (DeepSeek and llama-server both offer OpenAI-compatible APIs)
+openai==3.74.1
+httpx==0.29.0
+
+# Retrieval and ingestion
+pinecone==11.1.0
+tiktoken==0.14.0
+PyYAML==6.0.5
+
+# Configuration and validation (pydantic-settings also reads .env)
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# UI and evaluation tables
+streamlit==1.68.0
+pandas==3.1.2
+
+# Development: tests and linting
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-mock==3.17.0
+ruff==0.17.8
