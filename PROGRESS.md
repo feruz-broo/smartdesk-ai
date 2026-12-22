@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-19
 **Current stage:** Step 0, preparation
-**Next action:** create `.venv` and install the requirements
+**Next action:** accounts and keys; budget approval; then Step 1 (knowledge base)
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -13,10 +13,12 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] Create `CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `PROGRESS.md`
 - [x] `git init` and private GitHub repository `smartdesk-ai`
 - [ ] Protect `main` (on the free plan this needs a public repository)
-- [ ] Create `.venv` and install the requirements
-- [ ] Create the folder structure and `.env.example`
+- [x] Create `.venv` and install the requirements
+- [x] Create the folder structure
+- [x] Create `.env.example` and local `.env`
 - [ ] Accounts and keys: Pinecone, DeepSeek, LangSmith, Vast.ai
-- [ ] `docs/cost_ledger.csv` and `docs/ai_use_log.md`
+- [x] `docs/cost_ledger.csv` (no spending recorded yet)
+- [x] `docs/ai_use_log.md`
 - [ ] Budget approved by the instructor
 
 ## Week 1: Foundation (`v0.1`)
@@ -83,4 +85,5 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 | Date | Done | Next |
 |---|---|---|
-| 2026-12-19 | Project documents and GitHub repository created | `.venv`, folders, `.env.example` |
+| 2026-12-19 | Project documents, GitHub repository and `.venv` created | Folders, `.env.example`, logs |
+| 2026-12-22 | Folders, `.env.example`, cost ledger and AI-use log created | Step 1: knowledge base |

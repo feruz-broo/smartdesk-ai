@@ -1,0 +1,15 @@
+# AI-use log: Claude Code
+
+Short record of meaningful help from Claude Code: what was asked, what changed, and how it was checked or corrected. Never paste keys or passwords here.
+
+| Date | Request | What Claude changed | Check / correction |
+|---|---|---|---|
+| 2026-12-19 | Create project documents from the plan and assignment | `CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `PROGRESS.md` | Versions resolved together with pip; `.gitignore` tested on `.env`, `*.gguf`, `*.db-*`. Plan gaps vs PDF listed in `PROGRESS.md` |
+| 2026-12-19 | Fix links after the plan was renamed to `Smart_desk.md` | Links in `CLAUDE.md`, `PROGRESS.md`, `README.md` | Searched all files for the old name |
+| 2026-12-19 | Create the GitHub repository | Private repo `smartdesk-ai`, first commit; noreply email for commits | Local and remote commits compared |
+| 2026-12-19 | Create `.venv` and install packages | `.venv` with 17 pinned packages | `pip check`, imports, `pytest`/`ruff`/`streamlit` versions |
+| 2026-12-19 | Rule: ask twice before big changes or deletions | Guardrail in `CLAUDE.md` | Requested by the student |
+| 2026-12-22 | Create the folder structure | `src/` packages, `data/`, `scripts/`, `tests/`, `evals/`, `docs/`, `deploy/`, `.github/workflows/` | `import src.graph` etc. works |
+| 2026-12-22 | Where to keep an API key | `.env.example` template and local `.env` | `git check-ignore` confirms `.env` stays out of Git |
+| 2026-12-22 | Create the cost ledger | `docs/cost_ledger.csv` (header only), `docs/cost_ledger.md` | Read with pandas; no spending recorded yet |
+| 2026-12-22 | Create this log | `docs/ai_use_log.md` | |

@@ -10,6 +10,12 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
 - **Never invent results.** Metrics, traces, costs and Git history must be real. Mark unfinished work as "not done".
 - **Synthetic data only.** No real systems, no personal data.
 - **Ask before anything that costs money**: renting a GPU, large API runs, re-embedding the corpus. Planning budget: about $25 total.
+- **Ask twice before big changes or deletions.** Get two separate "yes" answers from the user, in two separate messages:
+  1. Say exactly what will be changed or deleted and why, then ask. Wait for "yes".
+  2. Say what will be lost and whether it can be restored, then ask again. Wait for a second "yes".
+  - Anything other than a clear "yes" means stop. One approval never covers a later action.
+  - Applies to: deleting the project, a folder or several files; rewriting or restructuring a large part of the code; deleting the GitHub repository or a branch; force-push, `git reset --hard` or other history rewrites; deleting a database or Pinecone index/namespace.
+  - Small edits and new files for the current step do not need this.
 - **Do not tune on held-out questions.** Use only the 10 dev cases; the 40 held-out cases are frozen before tuning.
 
 ## Where things are
