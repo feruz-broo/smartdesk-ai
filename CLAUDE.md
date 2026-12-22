@@ -52,6 +52,7 @@ Target layout (create folders as each step needs them):
 - Install: `python -m pip install -r requirements.txt`
 - Lint / format: `ruff check .` / `ruff format .`
 - Test: `python -m pytest`
+- Rebuild manifest: `python scripts/build_manifest.py` (after adding or editing documents)
 - Ingest (after step 2 of the plan): `python scripts/ingest.py`
 - Run (after step 4 of the plan): `streamlit run app.py`
 

@@ -15,3 +15,4 @@ Short record of meaningful help from Claude Code: what was asked, what changed, 
 | 2026-12-22 | Create this log | `docs/ai_use_log.md` | |
 | 2026-12-22 | Make the repo public and protect `main` | Visibility public; protection: PR required, 0 approvals, admins included, no force-push or deletion | History scanned for secrets first; settings read back from GitHub API |
 | 2026-12-22 | Write 25–40 synthetic IT documents | 32 documents in `data/kb/`, `data/README.md` with conflicts and overlaps | Script checked metadata, unique IDs, cross-references, headings, token sizes; 0 errors |
+| 2026-12-22 | Create `data/manifest.csv` | `scripts/build_manifest.py` reads each document's metadata and writes the manifest | 32 rows, unique IDs, all paths exist, rerun gives identical file, Ruff clean |
