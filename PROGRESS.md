@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-19
-**Current stage:** Step 0, preparation
-**Next action:** accounts and keys; budget approval; then Step 1 (knowledge base)
+**Current stage:** Step 1, knowledge base
+**Next action:** `data/manifest.csv` and `data/service_status.json`
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -12,7 +12,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] Write the plan
 - [x] Create `CLAUDE.md`, `README.md`, `requirements.txt`, `.gitignore`, `PROGRESS.md`
 - [x] `git init` and private GitHub repository `smartdesk-ai`
-- [ ] Protect `main` (on the free plan this needs a public repository)
+- [x] Repository made public; `main` protected (PR required, no force-push, no deletion)
 - [x] Create `.venv` and install the requirements
 - [x] Create the folder structure
 - [x] Create `.env.example` and local `.env`
@@ -23,7 +23,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 ## Week 1: Foundation (`v0.1`)
 
-- [ ] 1. Knowledge base: 25–40 documents, manifest, service status file
+- [x] 1a. Knowledge base: 32 documents in `data/kb/`, conflicts listed in `data/README.md`
+- [ ] 1b. `data/manifest.csv`
+- [ ] 1c. `data/service_status.json`
 - [ ] 2. Ingestion script; two chunk sizes tested
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
@@ -87,3 +89,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 |---|---|---|
 | 2026-12-19 | Project documents, GitHub repository and `.venv` created | Folders, `.env.example`, logs |
 | 2026-12-22 | Folders, `.env.example`, cost ledger and AI-use log created | Step 1: knowledge base |
+| 2026-12-22 | Repo public, `main` protected; 32 knowledge base documents | Manifest, service status |

@@ -13,3 +13,5 @@ Short record of meaningful help from Claude Code: what was asked, what changed, 
 | 2026-12-22 | Where to keep an API key | `.env.example` template and local `.env` | `git check-ignore` confirms `.env` stays out of Git |
 | 2026-12-22 | Create the cost ledger | `docs/cost_ledger.csv` (header only), `docs/cost_ledger.md` | Read with pandas; no spending recorded yet |
 | 2026-12-22 | Create this log | `docs/ai_use_log.md` | |
+| 2026-12-22 | Make the repo public and protect `main` | Visibility public; protection: PR required, 0 approvals, admins included, no force-push or deletion | History scanned for secrets first; settings read back from GitHub API |
+| 2026-12-22 | Write 25–40 synthetic IT documents | 32 documents in `data/kb/`, `data/README.md` with conflicts and overlaps | Script checked metadata, unique IDs, cross-references, headings, token sizes; 0 errors |
