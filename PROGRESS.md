@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** Step 2, ingestion script (`scripts/ingest.py`)
+**Next action:** Step 2b, decide chunk size / small sections, then chunk metadata and IDs
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -27,6 +27,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 1b. `data/manifest.csv` (32 rows, built by `scripts/build_manifest.py`)
 - [x] 1c. `data/service_status.json` (6 services, 4 status types)
 - [ ] 2. Ingestion script; two chunk sizes tested
+  - [x] 2a. Read → normalize → split by headings → split by tokens (`src/retrieval/chunking.py`, 13 tests)
+  - [ ] 2b. Chunk size 300–600, overlap 10–15%, test 2 settings
+  - [ ] 2c. Chunk metadata, deterministic IDs, content hash
+  - [ ] 2d. Batch upsert to Pinecone (`dev`, `test`), skip unchanged, delete stale
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
@@ -75,7 +79,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 | Date | Problem | Status |
 |---|---|---|
-| | | |
+| 2026-12-24 | Sections are small (median 52 tokens, max 169), so chunk sizes 300 and 500 give identical chunks (157). 35 chunks are under 30 tokens. Options: keep, or merge small neighbouring sections up to the size limit | open: decide in 2b |
 
 ## Decisions
 
@@ -92,3 +96,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-22 | Repo public, `main` protected; 32 knowledge base documents | Manifest, service status |
 | 2026-12-22 | `data/manifest.csv` generated from document metadata | Service status file |
 | 2026-12-24 | `data/service_status.json` fixture: 6 services | Step 2: ingestion |
+| 2026-12-24 | Chunking: read, normalize, split by headings then tokens | Chunk size decision |

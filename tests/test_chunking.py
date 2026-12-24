@@ -1,0 +1,107 @@
+import itertools
+from pathlib import Path
+
+import pytest
+
+from src import config
+from src.retrieval.chunking import (
+    Document,
+    chunk_document,
+    count_tokens,
+    normalize_text,
+    read_document,
+    split_by_headings,
+    split_by_tokens,
+)
+
+KB_FILES = sorted(config.KB_DIR.glob("*.md"))
+
+
+def test_normalize_line_endings_spaces_and_blank_lines():
+    raw = "\ufeffTitle\r\n\r\n\r\n\r\nLine\u00a0one   \r\nLine\ttwo\u200b\n"
+    assert normalize_text(raw) == "Title\n\nLine one\nLine two"
+
+
+def test_normalize_is_stable():
+    text = "a\r\n\n\n\nb\u00a0c "
+    assert normalize_text(normalize_text(text)) == normalize_text(text)
+
+
+def test_read_document_separates_metadata(tmp_path: Path):
+    path = tmp_path / "doc.md"
+    path.write_text(
+        "---\ndoc_id: KB-T-1\ntitle: Test\n---\n\n# Test\r\n\r\nBody\n", encoding="utf-8"
+    )
+    doc = read_document(path)
+    assert doc.metadata == {"doc_id": "KB-T-1", "title": "Test"}
+    assert doc.text == "# Test\n\nBody"
+
+
+def test_read_document_without_metadata_fails(tmp_path: Path):
+    path = tmp_path / "doc.md"
+    path.write_text("# No metadata\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        read_document(path)
+
+
+def test_split_by_headings():
+    text = "# Title\n\nIntro\n\n## A\n\nText A\n\n## Empty\n\n## B\n\nText B"
+    sections = split_by_headings(text)
+    assert [(s.heading, s.body) for s in sections] == [
+        ("Title", "Intro"),
+        ("A", "Text A"),
+        ("B", "Text B"),
+    ]
+    assert sections[1].heading_line == "## A"
+
+
+def test_short_text_stays_one_piece():
+    assert split_by_tokens("Short text.", max_tokens=50, overlap_tokens=5) == ["Short text."]
+
+
+def test_long_text_is_split_within_limit_with_overlap():
+    paragraphs = [f"Paragraph {i}: " + "word " * 30 for i in range(10)]
+    pieces = split_by_tokens("\n\n".join(paragraphs), max_tokens=100, overlap_tokens=12)
+    assert len(pieces) > 1
+    assert all(count_tokens(p) <= 100 for p in pieces)
+    for paragraph in paragraphs:  # nothing is lost
+        assert any(paragraph.strip() in p for p in pieces)
+    # Each piece starts with the end of the previous one (overlap).
+    for previous, current in itertools.pairwise(pieces):
+        assert current.split("\n\n")[0].strip() in previous
+
+
+def test_list_is_split_at_line_breaks():
+    items = "\n".join(f"{i}. Step number {i} " + "detail " * 15 for i in range(1, 9))
+    pieces = split_by_tokens(items, max_tokens=60, overlap_tokens=6)
+    assert all(count_tokens(p) <= 60 for p in pieces)
+    for i in range(1, 9):
+        assert any(f"{i}. Step number {i}" in p for p in pieces)
+
+
+def test_overlap_must_be_smaller_than_size():
+    with pytest.raises(ValueError):
+        split_by_tokens("x " * 200, max_tokens=10, overlap_tokens=10)
+
+
+def test_every_chunk_starts_with_its_heading():
+    body = "## Steps\n\n" + "\n\n".join(f"Sentence number {i}. " * 8 for i in range(12))
+    doc = Document(path=Path("x.md"), metadata={"doc_id": "KB-T-1", "title": "T"}, text=body)
+    chunks = chunk_document(doc, max_tokens=80, overlap_tokens=8)
+    assert len(chunks) > 1
+    assert all(c.text.startswith("## Steps\n\n") for c in chunks)
+    assert all(c.token_count <= 80 for c in chunks)
+    assert [c.chunk_index for c in chunks] == list(range(len(chunks)))
+
+
+@pytest.mark.parametrize("size, overlap", [(300, 40), (500, 60), (60, 8)])
+def test_whole_corpus(size, overlap):
+    assert len(KB_FILES) == 32
+    for path in KB_FILES:
+        doc = read_document(path)
+        chunks = chunk_document(doc, size, overlap)
+        assert chunks, path
+        assert all(c.doc_id == doc.metadata["doc_id"] for c in chunks)
+        assert all(0 < c.token_count <= size for c in chunks)
+        # Same input gives the same chunks (needed later for stable IDs).
+        assert chunks == chunk_document(read_document(path), size, overlap)
