@@ -70,12 +70,34 @@ SEARCH_MAX_TOP_K = 25
 SEARCH_MAX_QUERY_CHARS = 1000
 
 
+# DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
+# Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,
+# models deepseek-flash (DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro, 1M context.
+# deepseek-flash prices per 1M tokens, peak (UTC 01-04 and 06-10 Mon-Fri) / off-peak:
+#   input cache hit $0.006 / $0.003, input cache miss $0.30 / $0.15, output $1.20 / $0.60.
+# We store the peak prices, so cost estimates are an upper bound.
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+DEEPSEEK_MODEL = "deepseek-flash"
+DEEPSEEK_THINKING = "disabled"  # no reasoning tokens: cheaper and faster for short answers
+DEEPSEEK_TEMPERATURE = 0.2  # low: stick to the sources
+DEEPSEEK_MAX_TOKENS = 800  # output limit for one answer
+DEEPSEEK_TIMEOUT_SECONDS = 60.0
+DEEPSEEK_MAX_RETRIES = 1  # one retry at most, never unbounded
+DEEPSEEK_PRICE_INPUT_CACHE_HIT_PER_M = 0.006
+DEEPSEEK_PRICE_INPUT_CACHE_MISS_PER_M = 0.30
+DEEPSEEK_PRICE_OUTPUT_PER_M = 1.20
+
+# Answer (Step 3d): pass only 3-6 chunks to the LLM (limit from CLAUDE.md).
+ANSWER_MAX_CHUNKS = 5
+
+
 class Secrets(BaseSettings):
     """API keys, read from the environment or the local .env file."""
 
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
     pinecone_api_key: SecretStr = SecretStr("")
+    deepseek_api_key: SecretStr = SecretStr("")
 
 
 def validate_namespace(namespace: str) -> str:
