@@ -83,3 +83,27 @@ def open_index(client=None):
             "it is created in Step 3b (first upload)"
         )
     return client.Index(config.PINECONE_INDEX_NAME)
+
+
+def create_index_if_missing(client=None) -> bool:
+    """Create the project index (Step 3b) if it does not exist. True if created.
+
+    Serverless, dense, 1024 dimensions, cosine, AWS us-east-1 (free Starter plan),
+    with deletion protection. Waits until the index is ready.
+    """
+    from pinecone import ServerlessSpec
+
+    client = client or open_client()
+    if client.has_index(config.PINECONE_INDEX_NAME):
+        return False
+    client.create_index(
+        name=config.PINECONE_INDEX_NAME,
+        spec=ServerlessSpec(cloud=config.PINECONE_CLOUD, region=config.PINECONE_REGION),
+        dimension=config.EMBED_DIMENSION,
+        metric=config.EMBED_METRIC,
+        vector_type="dense",
+        deletion_protection=config.PINECONE_DELETION_PROTECTION,
+        timeout=config.PINECONE_CREATE_TIMEOUT_SECONDS,
+        tags={"project": "smartdesk-ai", "embed_model": config.EMBED_MODEL},
+    )
+    return True

@@ -278,3 +278,40 @@ def test_dev_and_test_are_kept_apart():
 
     assert store.spaces["dev"].data == dev_before
     assert len(store.spaces["test"].data) == len(small) != len(dev_before)
+
+
+# --- create_index_if_missing (Step 3b) ---
+
+
+class FakeClient:
+    def __init__(self, exists: bool) -> None:
+        self.exists = exists
+        self.created: dict | None = None
+
+    def has_index(self, name):
+        return self.exists
+
+    def create_index(self, **kwargs):
+        self.created = kwargs
+
+
+def test_create_index_with_project_settings():
+    from src.retrieval.pinecone_store import create_index_if_missing
+
+    client = FakeClient(exists=False)
+    assert create_index_if_missing(client) is True
+    kw = client.created
+    assert kw["name"] == config.PINECONE_INDEX_NAME
+    assert kw["dimension"] == config.EMBED_DIMENSION == 1024
+    assert kw["metric"] == "cosine"
+    assert kw["deletion_protection"] == "enabled"
+    assert (kw["spec"].cloud, kw["spec"].region) == ("aws", "us-east-1")
+    assert kw["timeout"] == config.PINECONE_CREATE_TIMEOUT_SECONDS
+
+
+def test_existing_index_is_not_recreated():
+    from src.retrieval.pinecone_store import create_index_if_missing
+
+    client = FakeClient(exists=True)
+    assert create_index_if_missing(client) is False
+    assert client.created is None
