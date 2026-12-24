@@ -2,9 +2,9 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** `data/service_status.json`
+**Next action:** Step 2, ingestion script (`scripts/ingest.py`)
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -25,7 +25,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 - [x] 1a. Knowledge base: 32 documents in `data/kb/`, conflicts listed in `data/README.md`
 - [x] 1b. `data/manifest.csv` (32 rows, built by `scripts/build_manifest.py`)
-- [ ] 1c. `data/service_status.json`
+- [x] 1c. `data/service_status.json` (6 services, 4 status types)
 - [ ] 2. Ingestion script; two chunk sizes tested
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
@@ -91,3 +91,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-22 | Folders, `.env.example`, cost ledger and AI-use log created | Step 1: knowledge base |
 | 2026-12-22 | Repo public, `main` protected; 32 knowledge base documents | Manifest, service status |
 | 2026-12-22 | `data/manifest.csv` generated from document metadata | Service status file |
+| 2026-12-24 | `data/service_status.json` fixture: 6 services | Step 2: ingestion |

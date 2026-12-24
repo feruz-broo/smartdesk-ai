@@ -1,0 +1,79 @@
+{
+  "_note": "Synthetic status fixture for the fictional company Kestrel Ridge Supply. Not connected to any real system. Read by lookup_service_status(service).",
+  "as_of": "2026-12-22T09:00:00Z",
+  "status_values": ["operational", "degraded", "outage", "maintenance"],
+  "services": [
+    {
+      "service": "vpn",
+      "name": "Kestrel Connect VPN",
+      "aliases": ["vpn", "kestrel connect", "remote access"],
+      "status": "degraded",
+      "summary": "One of two VPN gateways is down. Some users see VPN-502 and must retry; connections through the second gateway work.",
+      "affected": ["Remote users connecting from Europe"],
+      "since": "2026-12-22T07:40:00Z",
+      "expected_resolution": "2026-12-22T12:00:00Z",
+      "related_error_codes": ["VPN-502"],
+      "related_docs": ["KB-VPN-002"]
+    },
+    {
+      "service": "wifi",
+      "name": "Office Wi-Fi (KR-Corp and KR-Guest)",
+      "aliases": ["wifi", "wi-fi", "wireless", "kr-corp", "kr-guest"],
+      "status": "maintenance",
+      "summary": "Planned access point upgrade on floor 3 of the main office. Wi-Fi on that floor may drop or show 'connected, no internet' for a few minutes at a time.",
+      "affected": ["Main office, floor 3"],
+      "since": "2026-12-22T08:00:00Z",
+      "expected_resolution": "2026-12-22T10:00:00Z",
+      "related_error_codes": ["WIFI-204"],
+      "related_docs": ["KB-WIFI-002"]
+    },
+    {
+      "service": "email",
+      "name": "Email (Outlook and mail.kestrel.example)",
+      "aliases": ["email", "e-mail", "mail", "outlook"],
+      "status": "operational",
+      "summary": "No known problems.",
+      "affected": [],
+      "since": null,
+      "expected_resolution": null,
+      "related_error_codes": [],
+      "related_docs": []
+    },
+    {
+      "service": "printing",
+      "name": "Printing (print server and secure print)",
+      "aliases": ["printing", "printer", "printers", "print server", "secure print"],
+      "status": "outage",
+      "summary": "The print server for the warehouse building is offline. Printers there show as offline for everyone. Use printers in the main office until it is fixed.",
+      "affected": ["Warehouse building"],
+      "since": "2026-12-22T06:15:00Z",
+      "expected_resolution": null,
+      "related_error_codes": ["PRN-320"],
+      "related_docs": ["KB-PRN-002"]
+    },
+    {
+      "service": "accounts",
+      "name": "Sign-in, password reset and MFA",
+      "aliases": ["accounts", "sign-in", "login", "password", "password reset", "mfa", "authenticator"],
+      "status": "operational",
+      "summary": "No known problems.",
+      "affected": [],
+      "since": null,
+      "expected_resolution": null,
+      "related_error_codes": [],
+      "related_docs": []
+    },
+    {
+      "service": "company_portal",
+      "name": "Company Portal (software installation)",
+      "aliases": ["company portal", "software", "software installation", "app store"],
+      "status": "operational",
+      "summary": "No known problems.",
+      "affected": [],
+      "since": null,
+      "expected_resolution": null,
+      "related_error_codes": [],
+      "related_docs": []
+    }
+  ]
+}
