@@ -10,6 +10,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "data" / "kb"
+# The 6 categories used in document metadata (data/manifest.csv).
+KB_CATEGORIES = ("vpn", "wifi", "email", "printers", "passwords", "software")
 
 # Chunking (Step 2). Token counts use the tiktoken encoding below.
 # It is an approximation: Qwen and DeepSeek have their own tokenizers.
@@ -60,6 +62,12 @@ PINECONE_NAMESPACE = "dev"  # default for the app and for scripts/ingest.py
 UPSERT_BATCH_SIZE = EMBED_MAX_TEXTS_PER_REQUEST  # chunks per embed + upsert request
 FETCH_BATCH_SIZE = 100  # ids per fetch request when reading stored hashes
 PINECONE_TIMEOUT_SECONDS = 30.0
+
+# search_knowledge_base (Step 3). 5 results by default, to match Recall@5;
+# up to 25 so that reranking (Step 7) can ask for 15-25 candidates.
+SEARCH_TOP_K = 5
+SEARCH_MAX_TOP_K = 25
+SEARCH_MAX_QUERY_CHARS = 1000
 
 
 class Secrets(BaseSettings):

@@ -36,7 +36,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [ ] 3. Basic dense RAG with citations
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
   - [ ] 3b. Create the index, first upload to `dev`
-  - [ ] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs
+  - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Not run on real Pinecone yet: needs 3b
   - [ ] 3d. Simple LLM answer with citations (DeepSeek)
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
@@ -97,6 +97,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Sync order: upsert new/changed first, then delete stale; refuse an empty chunk list or duplicate IDs; embedding function passed in, only new/changed chunks are embedded | No moment with chunks missing; a bug cannot wipe the namespace; unchanged chunks cost nothing to re-run |
 | 2026-12-24 | Namespaces: `dev` = working copy for the app and dev tuning; `test` = sandbox for integration tests and experiments; any other name (also the empty default) is refused | Experiments and tests cannot break the app's data; a typo cannot create a third namespace |
 | 2026-12-24 | Embedding model `llama-text-embed-v2` (Pinecone hosted), dimension 1024, metric cosine, truncate NONE; chosen by the student | Free on Starter up to 5M tokens/month (corpus ≈ 9.2k tokens per full upload) and Starter blocks instead of billing; 2048-token input fits 600-token chunks (multilingual-e5-large allows 507); no new API key; sparse model and reranker in the same service for steps 6–7. Alternatives checked: multilingual-e5-large ($0.08/1M), OpenAI text-embedding-3-small ($0.02/1M, new key). Quality to be confirmed with Recall@5 on dev questions |
+| 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 
 ## Work log
@@ -114,3 +115,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Sync: batch upsert, skip unchanged by hash, delete stale; `ingest.py --plan` (read-only compare) | Namespaces `dev` and `test` |
 | 2026-12-24 | Namespaces `dev` and `test` enforced in code | Step 3: embedding model, index, first upload |
 | 2026-12-24 | Embedding model fixed: llama-text-embed-v2, 1024, cosine | Step 3b: index and first upload |
+| 2026-12-24 | Tool `search_knowledge_base` with filters and citation IDs (tested with fakes) | Step 3b: create index, first upload to `dev`, then try real search |

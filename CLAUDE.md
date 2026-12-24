@@ -57,7 +57,8 @@ Target layout (create folders as each step needs them):
 - Chunk statistics: `python scripts/ingest.py [--chunk-size 300] [--show KB-VPN-002]`
 - Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
 - Compare with Pinecone, change nothing: `python scripts/ingest.py --plan [--namespace dev]`
-- Upload to Pinecone (after step 3 picks the embedding model): sync logic in `src/retrieval/sync.py`
+- Upload to Pinecone (step 3b): sync logic in `src/retrieval/sync.py`
+- Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3]`
 - Run (after step 4 of the plan): `streamlit run app.py`
 
 ## Code conventions

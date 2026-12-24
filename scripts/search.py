@@ -1,0 +1,52 @@
+"""Try search_knowledge_base from the terminal.
+
+Run from the project root (needs PINECONE_API_KEY and the index, Step 3b):
+    python scripts/search.py "VPN-403 error"
+    python scripts/search.py "printer jam" --category printers --top-k 3
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src import config
+from src.tools.search_knowledge_base import search_knowledge_base
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("query")
+    parser.add_argument("--category", choices=config.KB_CATEGORIES)
+    parser.add_argument("--doc-id")
+    parser.add_argument("--version")
+    parser.add_argument("--top-k", type=int, default=config.SEARCH_TOP_K)
+    parser.add_argument(
+        "--namespace", default=config.PINECONE_NAMESPACE, choices=config.PINECONE_NAMESPACES
+    )
+    args = parser.parse_args()
+
+    filters = {"category": args.category, "doc_id": args.doc_id, "version": args.version}
+    try:
+        result = search_knowledge_base(
+            args.query,
+            {k: v for k, v in filters.items() if v},
+            args.top_k,
+            namespace=args.namespace,
+        )
+    except RuntimeError as error:
+        sys.exit(f"Cannot search: {error}")
+
+    print(f"Query: {result.query}  Namespace: {result.namespace}  Hits: {len(result.hits)}")
+    for hit in result.hits:
+        print(
+            f"\n{hit.rank}. [{hit.citation_id}] score {hit.score:.3f}  {hit.title} (v{hit.version})"
+        )
+        print(f"   section: {hit.section}")
+        print("   " + hit.text[:200].replace("\n", " ") + "...")
+    print(f"\nCitation IDs: {', '.join(result.citation_ids)}")
+
+
+if __name__ == "__main__":
+    main()
