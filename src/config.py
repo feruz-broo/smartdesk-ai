@@ -36,15 +36,28 @@ def overlap_for(chunk_size: int) -> int:
 
 CHUNK_OVERLAP_TOKENS = overlap_for(CHUNK_SIZE_TOKENS)  # 60
 
-# Upload to Pinecone (Step 2). The embedding model and index settings are chosen in Step 3.
+# Embedding model (Step 3). Chosen 2026-12-24; values checked with Pinecone's
+# get_model("llama-text-embed-v2"): dimensions 384/512/768/1024/2048 (default 1024),
+# up to 2048 tokens per text, up to 96 texts per request, metrics cosine/dotproduct.
+# Price: free on the Starter plan up to 5M tokens/month; $0.16 per 1M tokens on paid plans.
+EMBED_MODEL = "llama-text-embed-v2"
+EMBED_DIMENSION = 1024
+EMBED_METRIC = "cosine"
+EMBED_MAX_TEXTS_PER_REQUEST = 96
+# "NONE": a text that is too long raises an error instead of being cut silently.
+EMBED_TRUNCATE = "NONE"
+
+# Pinecone index (Step 3). Starter (free) plan: AWS us-east-1 only.
 PINECONE_INDEX_NAME = "smartdesk-kb"
+PINECONE_CLOUD = "aws"
+PINECONE_REGION = "us-east-1"
 # Two separate namespaces in the same index (Step 2 of the plan):
 #   dev  - the working copy: the app searches it, dev questions are tuned on it
 #   test - a sandbox for integration tests and experiments (e.g. chunk size 300);
 #          it can be refilled at any time without touching the app's data
 PINECONE_NAMESPACES = ("dev", "test")
 PINECONE_NAMESPACE = "dev"  # default for the app and for scripts/ingest.py
-UPSERT_BATCH_SIZE = 100  # chunks per embed + upsert request
+UPSERT_BATCH_SIZE = EMBED_MAX_TEXTS_PER_REQUEST  # chunks per embed + upsert request
 FETCH_BATCH_SIZE = 100  # ids per fetch request when reading stored hashes
 PINECONE_TIMEOUT_SECONDS = 30.0
 

@@ -5,18 +5,14 @@ Each record is stored as one vector:
     values   = embedding of the chunk text
     metadata = the 9 metadata fields + "text" (the chunk itself, for answers)
 
-The embedding function is passed in from outside. The embedding model is
-chosen in Step 3; until then upsert() refuses to run.
+The embedding function is passed in from outside (src/retrieval/embeddings.py,
+passage_embedder); without one, upsert() refuses to run.
 """
 
-from collections.abc import Callable
-
 from src import config
+from src.retrieval.embeddings import Embedder
 from src.retrieval.metadata import ChunkRecord
 from src.retrieval.sync import batched
-
-# Takes chunk texts, returns one vector per text, in the same order.
-Embedder = Callable[[list[str]], list[list[float]]]
 
 
 class PineconeStore:
@@ -51,7 +47,7 @@ class PineconeStore:
     def upsert(self, records: list[ChunkRecord], namespace: str) -> None:
         config.validate_namespace(namespace)
         if self.embed is None:
-            raise RuntimeError("no embedding model yet: it is chosen in Step 3 of the plan")
+            raise RuntimeError("no embedder given: pass passage_embedder(client) (Step 3)")
         values = self.embed([r.text for r in records])
         if len(values) != len(records):
             raise ValueError(f"embedder returned {len(values)} vectors for {len(records)} texts")
