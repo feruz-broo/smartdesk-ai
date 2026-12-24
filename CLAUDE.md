@@ -53,7 +53,9 @@ Target layout (create folders as each step needs them):
 - Lint / format: `ruff check .` / `ruff format .`
 - Test: `python -m pytest`
 - Rebuild manifest: `python scripts/build_manifest.py` (after adding or editing documents)
-- Ingest (after step 2 of the plan): `python scripts/ingest.py`
+- Chunk statistics: `python scripts/ingest.py [--chunk-size 300] [--show KB-VPN-002]`
+- Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
+- Ingest into Pinecone (later in step 2): `python scripts/ingest.py`
 - Run (after step 4 of the plan): `streamlit run app.py`
 
 ## Code conventions

@@ -12,6 +12,7 @@ from src.retrieval.chunking import (
     read_document,
     split_by_headings,
     split_by_tokens,
+    validate_chunk_settings,
 )
 
 KB_FILES = sorted(config.KB_DIR.glob("*.md"))
@@ -133,3 +134,22 @@ def test_whole_corpus(size, overlap):
                 assert any(line in c.text for c in chunks), (path, line)
         # Same input gives the same chunks (needed later for stable IDs).
         assert chunks == chunk_document(read_document(path), size, overlap)
+
+
+def test_overlap_is_12_percent_of_size():
+    assert config.overlap_for(300) == 36
+    assert config.overlap_for(500) == 60
+
+
+@pytest.mark.parametrize("size", config.CHUNK_SIZES_TO_COMPARE)
+def test_compared_settings_are_allowed(size):
+    validate_chunk_settings(size, config.overlap_for(size))  # does not raise
+
+
+@pytest.mark.parametrize(
+    "size, overlap",
+    [(200, 24), (700, 84), (500, 40), (500, 100)],  # size too small / too big, overlap 8% / 20%
+)
+def test_settings_outside_plan_range_are_rejected(size, overlap):
+    with pytest.raises(ValueError):
+        validate_chunk_settings(size, overlap)

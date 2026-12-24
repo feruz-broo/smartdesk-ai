@@ -5,7 +5,8 @@ then print chunk statistics. Upload to Pinecone is added later in Step 2.
 
 Run from the project root:
     python scripts/ingest.py
-    python scripts/ingest.py --chunk-size 300 --overlap 40
+    python scripts/ingest.py --chunk-size 300          (overlap = 12% of the size)
+    python scripts/ingest.py --show KB-VPN-002          (print one document's chunks)
 """
 
 import argparse
@@ -17,15 +18,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config
-from src.retrieval.chunking import chunk_document, read_document
+from src.retrieval.chunking import chunk_document, read_document, validate_chunk_settings
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--chunk-size", type=int, default=config.CHUNK_SIZE_TOKENS)
-    parser.add_argument("--overlap", type=int, default=config.CHUNK_OVERLAP_TOKENS)
+    parser.add_argument("--overlap", type=int, help="tokens; default: 12%% of the chunk size")
     parser.add_argument("--show", metavar="DOC_ID", help="print the chunks of one document")
     args = parser.parse_args()
+    if args.overlap is None:
+        args.overlap = config.overlap_for(args.chunk_size)
+    try:
+        validate_chunk_settings(args.chunk_size, args.overlap)
+    except ValueError as error:
+        parser.error(str(error))
 
     chunks = []
     paths = sorted(config.KB_DIR.glob("*.md"))

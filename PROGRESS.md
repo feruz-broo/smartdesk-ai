@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** Step 2b, compare chunk sizes 300 and 500
+**Next action:** Step 2c, chunk metadata, deterministic IDs, content hash
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -28,7 +28,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 1c. `data/service_status.json` (6 services, 4 status types)
 - [ ] 2. Ingestion script; two chunk sizes tested
   - [x] 2a. Read → normalize → split by headings → split by tokens → merge small sections (`src/retrieval/chunking.py`, 15 tests)
-  - [ ] 2b. Chunk size 300–600, overlap 10–15%, test 2 settings
+  - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
+  - [ ] 2b-quality. Recall@5 / MRR@10 for 300 vs 500: not done, needs Pinecone (Step 3) and dev questions
   - [ ] 2c. Chunk metadata, deterministic IDs, content hash
   - [ ] 2d. Batch upsert to Pinecone (`dev`, `test`), skip unchanged, delete stale
 - [ ] 3. Basic dense RAG with citations
@@ -87,6 +88,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 |---|---|---|
 | 2026-12-19 | Python 3.11 with pinned package versions | Reproducible setup is required |
 | 2026-12-24 | Chunking option B: merge neighbouring small sections of a document up to the size limit; every chunk starts with the document title | Sections alone were tiny (median 52 tokens) and 300/500 gave identical chunks; now 500 → 33 chunks, 300 → 47 |
+| 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 
 ## Work log
 
@@ -98,3 +100,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-22 | `data/manifest.csv` generated from document metadata | Service status file |
 | 2026-12-24 | `data/service_status.json` fixture: 6 services | Step 2: ingestion |
 | 2026-12-24 | Chunking: read, normalize, split by headings then tokens | Chunk size decision |
+| 2026-12-24 | Chunk settings limited to plan range; 300 vs 500 compared (47 vs 33 chunks) | Chunk metadata and IDs |

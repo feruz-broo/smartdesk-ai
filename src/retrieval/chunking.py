@@ -107,6 +107,20 @@ def split_by_headings(text: str) -> list[Section]:
     return sections
 
 
+def validate_chunk_settings(chunk_size: int, overlap_tokens: int) -> None:
+    """Raise ValueError if the settings are outside the range allowed by the plan."""
+    if not config.CHUNK_SIZE_MIN <= chunk_size <= config.CHUNK_SIZE_MAX:
+        raise ValueError(
+            f"chunk size {chunk_size} is outside {config.CHUNK_SIZE_MIN}-{config.CHUNK_SIZE_MAX}"
+        )
+    ratio = overlap_tokens / chunk_size
+    if not config.CHUNK_OVERLAP_MIN_RATIO <= ratio <= config.CHUNK_OVERLAP_MAX_RATIO:
+        raise ValueError(
+            f"overlap {overlap_tokens} is {ratio:.0%} of {chunk_size}; "
+            f"allowed {config.CHUNK_OVERLAP_MIN_RATIO:.0%}-{config.CHUNK_OVERLAP_MAX_RATIO:.0%}"
+        )
+
+
 def _hard_split(text: str, max_tokens: int) -> list[str]:
     """Cut text into token windows. Used only for a paragraph longer than max_tokens."""
     ids = get_encoder().encode(text)
