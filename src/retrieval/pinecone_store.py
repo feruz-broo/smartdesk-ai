@@ -64,17 +64,22 @@ class PineconeStore:
         self.index.delete(ids=ids, namespace=namespace, timeout=self.timeout)
 
 
-def open_index():
-    """Connect to the project's Pinecone index. Needs PINECONE_API_KEY in .env."""
+def open_client():
+    """Pinecone client (index access and the embedding model). Needs PINECONE_API_KEY in .env."""
     from pinecone import Pinecone
 
     key = config.get_secrets().pinecone_api_key.get_secret_value()
     if not key:
         raise RuntimeError("PINECONE_API_KEY is empty: put it in .env (see .env.example)")
-    client = Pinecone(api_key=key)
+    return Pinecone(api_key=key)
+
+
+def open_index(client=None):
+    """Connect to the project's Pinecone index."""
+    client = client or open_client()
     if not client.has_index(config.PINECONE_INDEX_NAME):
         raise RuntimeError(
             f"Pinecone index '{config.PINECONE_INDEX_NAME}' does not exist yet: "
-            "it is created in Step 3, after the embedding model is chosen"
+            "it is created in Step 3b (first upload)"
         )
     return client.Index(config.PINECONE_INDEX_NAME)
