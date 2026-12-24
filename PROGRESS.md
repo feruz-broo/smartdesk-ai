@@ -3,7 +3,7 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Step 1, knowledge base
+**Current stage:** Step 3, basic dense RAG
 **Next action:** Step 3b, create the Pinecone index and do the first real upload to `dev` (ask first)
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
@@ -37,7 +37,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
   - [ ] 3b. Create the index, first upload to `dev`
   - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Not run on real Pinecone yet: needs 3b
-  - [ ] 3d. Simple LLM answer with citations (DeepSeek)
+  - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; not run for real yet (needs the index from 3b)
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
 - [ ] Tag `v0.1`
@@ -99,6 +99,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Embedding model `llama-text-embed-v2` (Pinecone hosted), dimension 1024, metric cosine, truncate NONE; chosen by the student | Free on Starter up to 5M tokens/month (corpus ≈ 9.2k tokens per full upload) and Starter blocks instead of billing; 2048-token input fits 600-token chunks (multilingual-e5-large allows 507); no new API key; sparse model and reranker in the same service for steps 6–7. Alternatives checked: multilingual-e5-large ($0.08/1M), OpenAI text-embedding-3-small ($0.02/1M, new key). Quality to be confirmed with Recall@5 on dev questions |
 | 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
+| 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
 
 ## Work log
 
@@ -116,3 +117,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Namespaces `dev` and `test` enforced in code | Step 3: embedding model, index, first upload |
 | 2026-12-24 | Embedding model fixed: llama-text-embed-v2, 1024, cosine | Step 3b: index and first upload |
 | 2026-12-24 | Tool `search_knowledge_base` with filters and citation IDs (tested with fakes) | Step 3b: create index, first upload to `dev`, then try real search |
+| 2026-12-24 | Step 3d: simple answer with citations (`src/answer.py`, `src/providers/deepseek.py`, `scripts/ask.py`), tested with fakes | Step 3b: create index, first upload to `dev`, then try search and answer for real |
