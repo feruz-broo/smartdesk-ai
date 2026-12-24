@@ -2,9 +2,9 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** `data/manifest.csv` and `data/service_status.json`
+**Next action:** Step 3, choose the embedding model, create the Pinecone index, first real upload to `dev` (ask first: may cost money)
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -24,9 +24,15 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 ## Week 1: Foundation (`v0.1`)
 
 - [x] 1a. Knowledge base: 32 documents in `data/kb/`, conflicts listed in `data/README.md`
-- [ ] 1b. `data/manifest.csv`
-- [ ] 1c. `data/service_status.json`
+- [x] 1b. `data/manifest.csv` (32 rows, built by `scripts/build_manifest.py`)
+- [x] 1c. `data/service_status.json` (6 services, 4 status types)
 - [ ] 2. Ingestion script; two chunk sizes tested
+  - [x] 2a. Read → normalize → split by headings → split by tokens → merge small sections (`src/retrieval/chunking.py`, 15 tests)
+  - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
+  - [ ] 2b-quality. Recall@5 / MRR@10 for 300 vs 500: not done, needs Pinecone (Step 3) and dev questions
+  - [x] 2c. Chunk metadata (9 fields from the plan), deterministic IDs `KB-VPN-002#000`, content hash (`src/retrieval/metadata.py`)
+  - [x] 2d. Sync logic: deterministic IDs, batch upsert, skip unchanged (by hash), delete stale (`src/retrieval/sync.py`, `src/retrieval/pinecone_store.py`, tested with fakes). Real upload to Pinecone: not done, needs the embedding model and index (Step 3)
+  - [x] 2e. Separate namespaces `dev` and `test`: only these two are allowed (`config.validate_namespace`), `--namespace` in `ingest.py`; tested with fakes. Not filled yet (Step 3)
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
@@ -75,13 +81,18 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 | Date | Problem | Status |
 |---|---|---|
-| | | |
+| 2026-12-24 | Sections are small (median 52 tokens, max 169), so chunk sizes 300 and 500 give identical chunks (157). 35 chunks are under 30 tokens. Options: keep, or merge small neighbouring sections up to the size limit | solved 2026-12-24: option B (merge small sections) chosen by the student |
 
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-19 | Python 3.11 with pinned package versions | Reproducible setup is required |
+| 2026-12-24 | Chunking option B: merge neighbouring small sections of a document up to the size limit; every chunk starts with the document title | Sections alone were tiny (median 52 tokens) and 300/500 gave identical chunks; now 500 → 33 chunks, 300 → 47 |
+| 2026-12-24 | Chunk ID = `doc_id#index` (e.g. `KB-VPN-002#000`); content hash = sha256 of text + all metadata; `source` = file path as in the manifest | Same input always gives the same ID; a metadata-only change (new version) still triggers re-upload |
+| 2026-12-24 | Sync order: upsert new/changed first, then delete stale; refuse an empty chunk list or duplicate IDs; embedding function passed in, only new/changed chunks are embedded | No moment with chunks missing; a bug cannot wipe the namespace; unchanged chunks cost nothing to re-run |
+| 2026-12-24 | Namespaces: `dev` = working copy for the app and dev tuning; `test` = sandbox for integration tests and experiments; any other name (also the empty default) is refused | Experiments and tests cannot break the app's data; a typo cannot create a third namespace |
+| 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 
 ## Work log
 
@@ -90,3 +101,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-19 | Project documents, GitHub repository and `.venv` created | Folders, `.env.example`, logs |
 | 2026-12-22 | Folders, `.env.example`, cost ledger and AI-use log created | Step 1: knowledge base |
 | 2026-12-22 | Repo public, `main` protected; 32 knowledge base documents | Manifest, service status |
+| 2026-12-22 | `data/manifest.csv` generated from document metadata | Service status file |
+| 2026-12-24 | `data/service_status.json` fixture: 6 services | Step 2: ingestion |
+| 2026-12-24 | Chunking: read, normalize, split by headings then tokens | Chunk size decision |
+| 2026-12-24 | Chunk settings limited to plan range; 300 vs 500 compared (47 vs 33 chunks) | Chunk metadata and IDs |
+| 2026-12-24 | Chunk metadata, IDs and content hash | Pinecone upsert |
+| 2026-12-24 | Sync: batch upsert, skip unchanged by hash, delete stale; `ingest.py --plan` (read-only compare) | Namespaces `dev` and `test` |
+| 2026-12-24 | Namespaces `dev` and `test` enforced in code | Step 3: embedding model, index, first upload |

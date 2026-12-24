@@ -68,6 +68,21 @@ The same question is answered in more than one document, sometimes with differen
 - **Software not in Company Portal / `SW-403`:** KB-SW-001, KB-SW-002, KB-SW-004
 - **Lost phone:** KB-EMAIL-002, KB-PWD-004
 
+## Service status: `service_status.json`
+
+Synthetic fixture read by `lookup_service_status(service)`. No live integrations. Snapshot time: `as_of`.
+
+| Service | Status | Detail | Related |
+|---|---|---|---|
+| vpn | degraded | One of two gateways down | VPN-502, KB-VPN-002 |
+| wifi | maintenance | Access point upgrade, main office floor 3 | WIFI-204, KB-WIFI-002 |
+| email | operational | | |
+| printing | outage | Warehouse print server offline | PRN-320, KB-PRN-002 |
+| accounts | operational | Sign-in, password reset, MFA | |
+| company_portal | operational | Software installation | |
+
+Each service has `aliases` (lowercase) so that "Wi-Fi", "outlook" or "printer" map to a service. An unknown service name must return "unknown", never a guessed status.
+
 ## Not in the knowledge base (for out-of-scope tests)
 
 Travel policy, holidays, salaries, office parking, hardware purchase prices. The assistant must say it has no information instead of inventing an answer.

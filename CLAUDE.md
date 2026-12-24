@@ -45,6 +45,7 @@ Target layout (create folders as each step needs them):
 - Every external call has a timeout; no unbounded retries
 - Pass only 3–6 chunks to the LLM; cite only chunk IDs that were retrieved
 - `get_ticket` returns only the current user's tickets
+- Pinecone namespaces: `dev` (the app) and `test` (integration tests, experiments); nothing else
 
 ## Commands (PowerShell, from the project root)
 
@@ -52,7 +53,11 @@ Target layout (create folders as each step needs them):
 - Install: `python -m pip install -r requirements.txt`
 - Lint / format: `ruff check .` / `ruff format .`
 - Test: `python -m pytest`
-- Ingest (after step 2 of the plan): `python scripts/ingest.py`
+- Rebuild manifest: `python scripts/build_manifest.py` (after adding or editing documents)
+- Chunk statistics: `python scripts/ingest.py [--chunk-size 300] [--show KB-VPN-002]`
+- Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
+- Compare with Pinecone, change nothing: `python scripts/ingest.py --plan [--namespace dev]`
+- Upload to Pinecone (after step 3 picks the embedding model): sync logic in `src/retrieval/sync.py`
 - Run (after step 4 of the plan): `streamlit run app.py`
 
 ## Code conventions
