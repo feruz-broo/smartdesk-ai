@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** Step 2c, chunk metadata, deterministic IDs, content hash
+**Next action:** Step 2d, batch upsert to Pinecone (needs a Pinecone API key)
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -30,7 +30,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 2a. Read → normalize → split by headings → split by tokens → merge small sections (`src/retrieval/chunking.py`, 15 tests)
   - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
   - [ ] 2b-quality. Recall@5 / MRR@10 for 300 vs 500: not done, needs Pinecone (Step 3) and dev questions
-  - [ ] 2c. Chunk metadata, deterministic IDs, content hash
+  - [x] 2c. Chunk metadata (9 fields from the plan), deterministic IDs `KB-VPN-002#000`, content hash (`src/retrieval/metadata.py`)
   - [ ] 2d. Batch upsert to Pinecone (`dev`, `test`), skip unchanged, delete stale
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
@@ -88,6 +88,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 |---|---|---|
 | 2026-12-19 | Python 3.11 with pinned package versions | Reproducible setup is required |
 | 2026-12-24 | Chunking option B: merge neighbouring small sections of a document up to the size limit; every chunk starts with the document title | Sections alone were tiny (median 52 tokens) and 300/500 gave identical chunks; now 500 → 33 chunks, 300 → 47 |
+| 2026-12-24 | Chunk ID = `doc_id#index` (e.g. `KB-VPN-002#000`); content hash = sha256 of text + all metadata; `source` = file path as in the manifest | Same input always gives the same ID; a metadata-only change (new version) still triggers re-upload |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 
 ## Work log
@@ -101,3 +102,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | `data/service_status.json` fixture: 6 services | Step 2: ingestion |
 | 2026-12-24 | Chunking: read, normalize, split by headings then tokens | Chunk size decision |
 | 2026-12-24 | Chunk settings limited to plan range; 300 vs 500 compared (47 vs 33 chunks) | Chunk metadata and IDs |
+| 2026-12-24 | Chunk metadata, IDs and content hash | Pinecone upsert |

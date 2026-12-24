@@ -1,15 +1,16 @@
 """Ingest the knowledge base.
 
-Now (Step 2, part 1): read -> normalize -> split by headings -> split by tokens,
-then print chunk statistics. Upload to Pinecone is added later in Step 2.
+Now: read -> normalize -> split into chunks -> attach metadata, then print
+statistics. Upload to Pinecone is added later in Step 2.
 
 Run from the project root:
     python scripts/ingest.py
     python scripts/ingest.py --chunk-size 300          (overlap = 12% of the size)
-    python scripts/ingest.py --show KB-VPN-002          (print one document's chunks)
+    python scripts/ingest.py --show KB-VPN-002          (print one document's chunks and metadata)
 """
 
 import argparse
+import json
 import statistics
 import sys
 from pathlib import Path
@@ -18,7 +19,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config
-from src.retrieval.chunking import chunk_document, read_document, validate_chunk_settings
+from src.retrieval.chunking import count_tokens, read_document, validate_chunk_settings
+from src.retrieval.metadata import build_records
 
 
 def main() -> None:
@@ -34,25 +36,26 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
 
-    chunks = []
+    records = []
     paths = sorted(config.KB_DIR.glob("*.md"))
     for path in paths:
-        chunks.extend(chunk_document(read_document(path), args.chunk_size, args.overlap))
+        records.extend(build_records(read_document(path), args.chunk_size, args.overlap))
 
-    sizes = [c.token_count for c in chunks]
+    sizes = [count_tokens(r.text) for r in records]
     print(f"Chunk size {args.chunk_size} tokens, overlap {args.overlap}")
-    print(f"Documents: {len(paths)}  Chunks: {len(chunks)}")
+    print(f"Documents: {len(paths)}  Chunks: {len(records)}")
     print(
         f"Tokens per chunk: min {min(sizes)}, median {statistics.median(sizes):g}, max {max(sizes)}"
     )
     print(
-        f"Documents in more than one chunk: {len({c.doc_id for c in chunks if c.chunk_index > 0})}"
+        f"Documents in more than one chunk: {len({r.metadata.doc_id for r in records if not r.id.endswith('#000')})}"
     )
 
     if args.show:
-        for c in (c for c in chunks if c.doc_id == args.show):
-            print(f"\n--- {c.doc_id} #{c.chunk_index} [{c.section}] {c.token_count} tokens ---")
-            print(c.text)
+        for record in (r for r in records if r.metadata.doc_id == args.show):
+            print(f"\n--- {record.id} ---")
+            print(record.text)
+            print(json.dumps(record.metadata.model_dump(), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
