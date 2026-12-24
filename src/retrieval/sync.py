@@ -91,6 +91,7 @@ def sync_namespace(
     Upload comes first, so search never sees a moment with the old chunks
     deleted and the new ones not there yet. With dry_run, only plan.
     """
+    config.validate_namespace(namespace)
     if not records:
         # An empty list would mark every stored chunk as stale and delete them all.
         raise ValueError("no chunks to sync: refusing to empty the namespace")

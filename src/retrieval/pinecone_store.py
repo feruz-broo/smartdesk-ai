@@ -31,6 +31,7 @@ class PineconeStore:
         self.timeout = timeout
 
     def existing_hashes(self, namespace: str) -> dict[str, str]:
+        config.validate_namespace(namespace)
         ids = [
             item.id
             for page in self.index.list(namespace=namespace, timeout=self.timeout)
@@ -48,6 +49,7 @@ class PineconeStore:
         return hashes
 
     def upsert(self, records: list[ChunkRecord], namespace: str) -> None:
+        config.validate_namespace(namespace)
         if self.embed is None:
             raise RuntimeError("no embedding model yet: it is chosen in Step 3 of the plan")
         values = self.embed([r.text for r in records])
@@ -62,6 +64,7 @@ class PineconeStore:
         )
 
     def delete(self, ids: list[str], namespace: str) -> None:
+        config.validate_namespace(namespace)
         self.index.delete(ids=ids, namespace=namespace, timeout=self.timeout)
 
 

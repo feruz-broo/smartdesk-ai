@@ -212,3 +212,69 @@ def test_pinecone_store_checks_embedder_output():
     store = PineconeStore(FakeIndex({}), embed=lambda texts: [])
     with pytest.raises(ValueError, match="0 vectors"):
         store.upsert(build_records(make_doc("KB-T-001", "## A\nText.\n")), "test")
+
+
+# --- Namespaces: only dev and test ---
+
+
+def test_allowed_namespaces_are_dev_and_test():
+    assert config.PINECONE_NAMESPACES == ("dev", "test")
+    assert config.PINECONE_NAMESPACE == "dev"
+    for name in ("dev", "test"):
+        assert config.validate_namespace(name) == name
+
+
+@pytest.mark.parametrize("name", ["", "__default__", "prod", "Dev", "dev "])
+def test_other_namespaces_are_refused(name):
+    with pytest.raises(ValueError, match="not allowed"):
+        config.validate_namespace(name)
+
+
+def test_sync_refuses_unknown_namespace_before_touching_store():
+    store = FakeStore()
+    with pytest.raises(ValueError, match="not allowed"):
+        sync_namespace(store, corpus_records(), "")
+    assert store.data == {} and store.upsert_calls == []
+
+
+def test_pinecone_store_refuses_unknown_namespace():
+    index = FakeIndex({"A#000": {"content_hash": "h"}})
+    store = PineconeStore(index, embed=lambda texts: [[0.0] for _ in texts])
+    records = build_records(make_doc("KB-T-001", "## A\nText.\n"))
+    for call in (
+        lambda: store.existing_hashes("prod"),
+        lambda: store.upsert(records, "prod"),
+        lambda: store.delete(["A#000"], "prod"),
+    ):
+        with pytest.raises(ValueError, match="not allowed"):
+            call()
+    assert index.upserted == [] and index.deleted == []
+
+
+def test_dev_and_test_are_kept_apart():
+    """Syncing a different chunk size into test leaves dev as it was."""
+
+    class TwoNamespaceStore:
+        def __init__(self) -> None:
+            self.spaces = {"dev": FakeStore(), "test": FakeStore()}
+
+        def existing_hashes(self, namespace):
+            return self.spaces[namespace].existing_hashes(namespace)
+
+        def upsert(self, records, namespace):
+            self.spaces[namespace].upsert(records, namespace)
+
+        def delete(self, ids, namespace):
+            self.spaces[namespace].delete(ids, namespace)
+
+    store = TwoNamespaceStore()
+    sync_namespace(store, corpus_records(), "dev")  # default size 500
+    dev_before = dict(store.spaces["dev"].data)
+
+    small = []
+    for path in sorted(config.KB_DIR.glob("*.md")):
+        small.extend(build_records(read_document(path), max_tokens=300, overlap_tokens=36))
+    sync_namespace(store, small, "test")
+
+    assert store.spaces["dev"].data == dev_before
+    assert len(store.spaces["test"].data) == len(small) != len(dev_before)

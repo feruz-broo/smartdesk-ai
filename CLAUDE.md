@@ -45,6 +45,7 @@ Target layout (create folders as each step needs them):
 - Every external call has a timeout; no unbounded retries
 - Pass only 3–6 chunks to the LLM; cite only chunk IDs that were retrieved
 - `get_ticket` returns only the current user's tickets
+- Pinecone namespaces: `dev` (the app) and `test` (integration tests, experiments); nothing else
 
 ## Commands (PowerShell, from the project root)
 

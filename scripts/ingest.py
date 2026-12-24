@@ -9,7 +9,7 @@ Run from the project root:
     python scripts/ingest.py
     python scripts/ingest.py --chunk-size 300          (overlap = 12% of the size)
     python scripts/ingest.py --show KB-VPN-002          (print one document's chunks and metadata)
-    python scripts/ingest.py --plan --namespace dev     (needs PINECONE_API_KEY and the index)
+    python scripts/ingest.py --plan --namespace dev     (dev or test; needs PINECONE_API_KEY and the index)
 """
 
 import argparse
@@ -33,7 +33,9 @@ def main() -> None:
     parser.add_argument("--overlap", type=int, help="tokens; default: 12%% of the chunk size")
     parser.add_argument("--show", metavar="DOC_ID", help="print the chunks of one document")
     parser.add_argument("--plan", action="store_true", help="compare with Pinecone, change nothing")
-    parser.add_argument("--namespace", default=config.PINECONE_NAMESPACE)
+    parser.add_argument(
+        "--namespace", default=config.PINECONE_NAMESPACE, choices=config.PINECONE_NAMESPACES
+    )
     args = parser.parse_args()
     if args.overlap is None:
         args.overlap = config.overlap_for(args.chunk_size)

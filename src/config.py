@@ -38,7 +38,12 @@ CHUNK_OVERLAP_TOKENS = overlap_for(CHUNK_SIZE_TOKENS)  # 60
 
 # Upload to Pinecone (Step 2). The embedding model and index settings are chosen in Step 3.
 PINECONE_INDEX_NAME = "smartdesk-kb"
-PINECONE_NAMESPACE = "dev"
+# Two separate namespaces in the same index (Step 2 of the plan):
+#   dev  - the working copy: the app searches it, dev questions are tuned on it
+#   test - a sandbox for integration tests and experiments (e.g. chunk size 300);
+#          it can be refilled at any time without touching the app's data
+PINECONE_NAMESPACES = ("dev", "test")
+PINECONE_NAMESPACE = "dev"  # default for the app and for scripts/ingest.py
 UPSERT_BATCH_SIZE = 100  # chunks per embed + upsert request
 FETCH_BATCH_SIZE = 100  # ids per fetch request when reading stored hashes
 PINECONE_TIMEOUT_SECONDS = 30.0
@@ -50,6 +55,14 @@ class Secrets(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
 
     pinecone_api_key: SecretStr = SecretStr("")
+
+
+def validate_namespace(namespace: str) -> str:
+    """Only dev and test are allowed; the empty default namespace is not."""
+    if namespace not in PINECONE_NAMESPACES:
+        allowed = ", ".join(PINECONE_NAMESPACES)
+        raise ValueError(f"namespace '{namespace}' is not allowed; use one of: {allowed}")
+    return namespace
 
 
 def get_secrets() -> Secrets:
