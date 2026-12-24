@@ -38,7 +38,9 @@ def main() -> None:
     print(
         f"Tokens per chunk: min {min(sizes)}, median {statistics.median(sizes):g}, max {max(sizes)}"
     )
-    print(f"Sections split by tokens: {len(chunks) - len({(c.doc_id, c.section) for c in chunks})}")
+    print(
+        f"Documents in more than one chunk: {len({c.doc_id for c in chunks if c.chunk_index > 0})}"
+    )
 
     if args.show:
         for c in (c for c in chunks if c.doc_id == args.show):

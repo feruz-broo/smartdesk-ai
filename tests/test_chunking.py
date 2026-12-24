@@ -84,14 +84,36 @@ def test_overlap_must_be_smaller_than_size():
         split_by_tokens("x " * 200, max_tokens=10, overlap_tokens=10)
 
 
-def test_every_chunk_starts_with_its_heading():
+def make_doc(text: str) -> Document:
+    return Document(path=Path("x.md"), metadata={"doc_id": "KB-T-1", "title": "T"}, text=text)
+
+
+def test_long_section_pieces_keep_title_and_heading():
     body = "## Steps\n\n" + "\n\n".join(f"Sentence number {i}. " * 8 for i in range(12))
-    doc = Document(path=Path("x.md"), metadata={"doc_id": "KB-T-1", "title": "T"}, text=body)
-    chunks = chunk_document(doc, max_tokens=80, overlap_tokens=8)
+    chunks = chunk_document(make_doc(body), max_tokens=80, overlap_tokens=8)
     assert len(chunks) > 1
-    assert all(c.text.startswith("## Steps\n\n") for c in chunks)
+    assert all(c.text.startswith("# T\n\n## Steps\n\n") for c in chunks)
     assert all(c.token_count <= 80 for c in chunks)
     assert [c.chunk_index for c in chunks] == list(range(len(chunks)))
+
+
+def test_small_sections_are_merged():
+    text = "# T\n\nIntro.\n\n## A\n\nText A.\n\n## B\n\nText B."
+    chunks = chunk_document(make_doc(text), max_tokens=100, overlap_tokens=10)
+    assert len(chunks) == 1
+    assert chunks[0].text == text  # title already first, so it is not added twice
+    assert chunks[0].section == "T; A; B"
+
+
+def test_merge_stops_at_limit_and_keeps_order():
+    sections = [f"## S{i}\n\n" + f"Fact {i}. " * 4 for i in range(6)]
+    chunks = chunk_document(make_doc("\n\n".join(sections)), max_tokens=80, overlap_tokens=8)
+    assert 1 < len(chunks) < 6
+    assert all(c.token_count <= 80 for c in chunks)
+    joined = "\n\n".join(c.text for c in chunks)
+    positions = [joined.index(f"## S{i}") for i in range(6)]
+    assert positions == sorted(positions)  # every section present, in order
+    assert all(c.text.startswith("# T\n\n") for c in chunks)
 
 
 @pytest.mark.parametrize("size, overlap", [(300, 40), (500, 60), (60, 8)])
@@ -103,5 +125,11 @@ def test_whole_corpus(size, overlap):
         assert chunks, path
         assert all(c.doc_id == doc.metadata["doc_id"] for c in chunks)
         assert all(0 < c.token_count <= size for c in chunks)
+        title_line = f"# {doc.metadata['title']}"
+        assert all(c.text.startswith(title_line) for c in chunks)
+        # No section is lost: every heading of the document is in some chunk.
+        for line in doc.text.split("\n"):
+            if line.startswith("## "):
+                assert any(line in c.text for c in chunks), (path, line)
         # Same input gives the same chunks (needed later for stable IDs).
         assert chunks == chunk_document(read_document(path), size, overlap)

@@ -5,6 +5,8 @@ Pipeline for one document:
     normalize_text  -> same characters and line endings everywhere
     split_by_headings -> one section per Markdown heading
     split_by_tokens -> long sections cut into pieces of at most N tokens
+    chunk_document  -> small neighbouring sections merged up to N tokens,
+                       document title added to every chunk
 """
 
 import re
@@ -42,7 +44,7 @@ class Section:
 @dataclass
 class Chunk:
     doc_id: str
-    section: str
+    section: str  # headings of the sections in the chunk, joined by '; '
     chunk_index: int  # position of the chunk inside its document, from 0
     text: str
     token_count: int
@@ -162,29 +164,66 @@ def split_by_tokens(text: str, max_tokens: int, overlap_tokens: int) -> list[str
     return pieces
 
 
+def _title_line(doc: Document) -> str:
+    return f"# {doc.metadata['title']}"
+
+
+def _render(title_line: str, pieces: list[tuple[str, str]]) -> str:
+    """Join pieces into chunk text. Add the document title if it is not already first."""
+    text = "\n\n".join(piece for _, piece in pieces)
+    return text if text.startswith(title_line) else f"{title_line}\n\n{text}"
+
+
 def chunk_document(
     doc: Document,
     max_tokens: int = config.CHUNK_SIZE_TOKENS,
     overlap_tokens: int = config.CHUNK_OVERLAP_TOKENS,
 ) -> list[Chunk]:
-    """Split one document: first by headings, then long sections by tokens.
+    """Split one document into chunks of at most max_tokens tokens.
 
-    Every chunk starts with its section heading, so a piece cut from the
-    middle of a long section still says what it is about.
+    1. Split by headings; cut a section that is too long by tokens.
+       Each piece keeps its section heading.
+    2. Merge neighbouring pieces of the document while they fit in max_tokens,
+       so short sections do not become tiny chunks.
+    3. Every chunk starts with the document title, so it is clear what it is about.
     """
-    chunks: list[Chunk] = []
+    title_line = _title_line(doc)
+    # Room left for a piece after the title line is added (+2 tokens of safety margin).
+    budget = max_tokens - count_tokens(f"{title_line}\n\n") - 2
+
+    # Step 1: pieces as (section heading, text), in document order.
+    pieces: list[tuple[str, str]] = []
     for section in split_by_headings(doc.text):
-        prefix = f"{section.heading_line}\n\n" if section.heading_line else ""
-        budget = max_tokens - count_tokens(prefix)
-        for piece in split_by_tokens(section.body, budget, min(overlap_tokens, budget // 2)):
-            text = prefix + piece
-            chunks.append(
-                Chunk(
-                    doc_id=doc.metadata["doc_id"],
-                    section=section.heading or doc.metadata["title"],
-                    chunk_index=len(chunks),
-                    text=text,
-                    token_count=count_tokens(text),
-                )
+        heading = f"{section.heading_line}\n\n" if section.heading_line else ""
+        piece_budget = budget - count_tokens(heading)
+        overlap = min(overlap_tokens, piece_budget // 2)
+        for piece in split_by_tokens(section.body, piece_budget, overlap):
+            pieces.append((section.heading or doc.metadata["title"], heading + piece))
+
+    # Step 2: merge neighbours while the chunk stays within max_tokens.
+    groups: list[list[tuple[str, str]]] = []
+    current: list[tuple[str, str]] = []
+    for piece in pieces:
+        if current and count_tokens(_render(title_line, [*current, piece])) > max_tokens:
+            groups.append(current)
+            current = [piece]
+        else:
+            current.append(piece)
+    if current:
+        groups.append(current)
+
+    # Step 3: build chunks.
+    chunks: list[Chunk] = []
+    for index, group in enumerate(groups):
+        text = _render(title_line, group)
+        headings = list(dict.fromkeys(heading for heading, _ in group))  # unique, in order
+        chunks.append(
+            Chunk(
+                doc_id=doc.metadata["doc_id"],
+                section="; ".join(headings),
+                chunk_index=index,
+                text=text,
+                token_count=count_tokens(text),
             )
+        )
     return chunks
