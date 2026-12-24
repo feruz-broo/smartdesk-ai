@@ -1,12 +1,15 @@
 """Ingest the knowledge base.
 
 Now: read -> normalize -> split into chunks -> attach metadata, then print
-statistics. Upload to Pinecone is added later in Step 2.
+statistics. With --plan, also compare with Pinecone (read only): which chunks
+are new, changed, unchanged or stale. The upload itself (src/retrieval/sync.py)
+is switched on in Step 3, once the embedding model is chosen.
 
 Run from the project root:
     python scripts/ingest.py
     python scripts/ingest.py --chunk-size 300          (overlap = 12% of the size)
     python scripts/ingest.py --show KB-VPN-002          (print one document's chunks and metadata)
+    python scripts/ingest.py --plan --namespace dev     (needs PINECONE_API_KEY and the index)
 """
 
 import argparse
@@ -21,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src import config
 from src.retrieval.chunking import count_tokens, read_document, validate_chunk_settings
 from src.retrieval.metadata import build_records
+from src.retrieval.sync import plan_sync
 
 
 def main() -> None:
@@ -28,6 +32,8 @@ def main() -> None:
     parser.add_argument("--chunk-size", type=int, default=config.CHUNK_SIZE_TOKENS)
     parser.add_argument("--overlap", type=int, help="tokens; default: 12%% of the chunk size")
     parser.add_argument("--show", metavar="DOC_ID", help="print the chunks of one document")
+    parser.add_argument("--plan", action="store_true", help="compare with Pinecone, change nothing")
+    parser.add_argument("--namespace", default=config.PINECONE_NAMESPACE)
     args = parser.parse_args()
     if args.overlap is None:
         args.overlap = config.overlap_for(args.chunk_size)
@@ -56,6 +62,26 @@ def main() -> None:
             print(f"\n--- {record.id} ---")
             print(record.text)
             print(json.dumps(record.metadata.model_dump(), indent=2, ensure_ascii=False))
+
+    if args.plan:
+        try:
+            show_plan(records, args.namespace)
+        except RuntimeError as error:
+            sys.exit(f"Cannot compare with Pinecone: {error}")
+
+
+def show_plan(records, namespace: str) -> None:
+    from src.retrieval.pinecone_store import PineconeStore, open_index
+
+    plan = plan_sync(records, PineconeStore(open_index()).existing_hashes(namespace))
+    print(f"\nPinecone namespace '{namespace}': {plan.summary()}")
+    for label, ids in [
+        ("new", [r.id for r in plan.new]),
+        ("changed", [r.id for r in plan.changed]),
+        ("stale", plan.stale),
+    ]:
+        if ids:
+            print(f"  {label}: {', '.join(ids)}")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,9 @@ Keys come from the environment (.env), never from this file.
 
 from pathlib import Path
 
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "data" / "kb"
 
@@ -32,3 +35,22 @@ def overlap_for(chunk_size: int) -> int:
 
 
 CHUNK_OVERLAP_TOKENS = overlap_for(CHUNK_SIZE_TOKENS)  # 60
+
+# Upload to Pinecone (Step 2). The embedding model and index settings are chosen in Step 3.
+PINECONE_INDEX_NAME = "smartdesk-kb"
+PINECONE_NAMESPACE = "dev"
+UPSERT_BATCH_SIZE = 100  # chunks per embed + upsert request
+FETCH_BATCH_SIZE = 100  # ids per fetch request when reading stored hashes
+PINECONE_TIMEOUT_SECONDS = 30.0
+
+
+class Secrets(BaseSettings):
+    """API keys, read from the environment or the local .env file."""
+
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+
+    pinecone_api_key: SecretStr = SecretStr("")
+
+
+def get_secrets() -> Secrets:
+    return Secrets()

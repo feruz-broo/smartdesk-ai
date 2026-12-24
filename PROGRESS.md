@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-24
 **Current stage:** Step 1, knowledge base
-**Next action:** Step 2d, batch upsert to Pinecone (needs a Pinecone API key)
+**Next action:** Step 2e, separate Pinecone namespaces `dev` and `test`
 **Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -31,7 +31,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
   - [ ] 2b-quality. Recall@5 / MRR@10 for 300 vs 500: not done, needs Pinecone (Step 3) and dev questions
   - [x] 2c. Chunk metadata (9 fields from the plan), deterministic IDs `KB-VPN-002#000`, content hash (`src/retrieval/metadata.py`)
-  - [ ] 2d. Batch upsert to Pinecone (`dev`, `test`), skip unchanged, delete stale
+  - [x] 2d. Sync logic: deterministic IDs, batch upsert, skip unchanged (by hash), delete stale (`src/retrieval/sync.py`, `src/retrieval/pinecone_store.py`, tested with fakes). Real upload to Pinecone: not done, needs the embedding model and index (Step 3)
+  - [ ] 2e. Separate namespaces `dev` and `test`
 - [ ] 3. Basic dense RAG with citations
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
@@ -89,6 +90,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-19 | Python 3.11 with pinned package versions | Reproducible setup is required |
 | 2026-12-24 | Chunking option B: merge neighbouring small sections of a document up to the size limit; every chunk starts with the document title | Sections alone were tiny (median 52 tokens) and 300/500 gave identical chunks; now 500 → 33 chunks, 300 → 47 |
 | 2026-12-24 | Chunk ID = `doc_id#index` (e.g. `KB-VPN-002#000`); content hash = sha256 of text + all metadata; `source` = file path as in the manifest | Same input always gives the same ID; a metadata-only change (new version) still triggers re-upload |
+| 2026-12-24 | Sync order: upsert new/changed first, then delete stale; refuse an empty chunk list or duplicate IDs; embedding function passed in, only new/changed chunks are embedded | No moment with chunks missing; a bug cannot wipe the namespace; unchanged chunks cost nothing to re-run |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 
 ## Work log
@@ -103,3 +105,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Chunking: read, normalize, split by headings then tokens | Chunk size decision |
 | 2026-12-24 | Chunk settings limited to plan range; 300 vs 500 compared (47 vs 33 chunks) | Chunk metadata and IDs |
 | 2026-12-24 | Chunk metadata, IDs and content hash | Pinecone upsert |
+| 2026-12-24 | Sync: batch upsert, skip unchanged by hash, delete stale; `ingest.py --plan` (read-only compare) | Namespaces `dev` and `test` |
