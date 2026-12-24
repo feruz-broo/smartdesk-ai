@@ -2,14 +2,15 @@
 
 Now: read -> normalize -> split into chunks -> attach metadata, then print
 statistics. With --plan, also compare with Pinecone (read only): which chunks
-are new, changed, unchanged or stale. The upload itself (src/retrieval/sync.py)
-is switched on in Step 3, once the embedding model is chosen.
+are new, changed, unchanged or stale. With --upload, create the index if it is
+missing and sync: upload new and changed chunks, delete stale ones.
 
 Run from the project root:
     python scripts/ingest.py
     python scripts/ingest.py --chunk-size 300          (overlap = 12% of the size)
     python scripts/ingest.py --show KB-VPN-002          (print one document's chunks and metadata)
     python scripts/ingest.py --plan --namespace dev     (dev or test; needs PINECONE_API_KEY and the index)
+    python scripts/ingest.py --upload --namespace dev   (embeds changed chunks: uses free embedding tokens)
 """
 
 import argparse
@@ -33,6 +34,9 @@ def main() -> None:
     parser.add_argument("--overlap", type=int, help="tokens; default: 12%% of the chunk size")
     parser.add_argument("--show", metavar="DOC_ID", help="print the chunks of one document")
     parser.add_argument("--plan", action="store_true", help="compare with Pinecone, change nothing")
+    parser.add_argument(
+        "--upload", action="store_true", help="create the index if missing and sync"
+    )
     parser.add_argument(
         "--namespace", default=config.PINECONE_NAMESPACE, choices=config.PINECONE_NAMESPACES
     )
@@ -71,6 +75,12 @@ def main() -> None:
         except RuntimeError as error:
             sys.exit(f"Cannot compare with Pinecone: {error}")
 
+    if args.upload:
+        try:
+            upload(records, args.namespace)
+        except RuntimeError as error:
+            sys.exit(f"Cannot upload: {error}")
+
 
 def show_plan(records, namespace: str) -> None:
     from src.retrieval.pinecone_store import PineconeStore, open_index
@@ -84,6 +94,26 @@ def show_plan(records, namespace: str) -> None:
     ]:
         if ids:
             print(f"  {label}: {', '.join(ids)}")
+
+
+def upload(records, namespace: str) -> None:
+    from src.retrieval.embeddings import passage_embedder
+    from src.retrieval.pinecone_store import (
+        PineconeStore,
+        create_index_if_missing,
+        open_client,
+        open_index,
+    )
+    from src.retrieval.sync import sync_namespace
+
+    client = open_client()
+    if create_index_if_missing(client):
+        print(f"\nCreated Pinecone index '{config.PINECONE_INDEX_NAME}'")
+    store = PineconeStore(open_index(client), passage_embedder(client))
+    plan = sync_namespace(store, records, namespace)
+    embedded = sum(count_tokens(r.text) for r in plan.to_upsert)
+    print(f"\nSynced namespace '{namespace}': {plan.summary()}")
+    print(f"Embedded about {embedded} tokens (free Starter limit: 5M per month)")
 
 
 if __name__ == "__main__":

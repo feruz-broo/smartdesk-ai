@@ -62,6 +62,10 @@ PINECONE_NAMESPACE = "dev"  # default for the app and for scripts/ingest.py
 UPSERT_BATCH_SIZE = EMBED_MAX_TEXTS_PER_REQUEST  # chunks per embed + upsert request
 FETCH_BATCH_SIZE = 100  # ids per fetch request when reading stored hashes
 PINECONE_TIMEOUT_SECONDS = 30.0
+PINECONE_CREATE_TIMEOUT_SECONDS = 180  # wait this long for a new index to become ready
+# Deletion protection: the index cannot be deleted until this is switched off
+# in the Pinecone console (an extra guard on top of "ask twice").
+PINECONE_DELETION_PROTECTION = "enabled"
 
 # search_knowledge_base (Step 3). 5 results by default, to match Recall@5;
 # up to 25 so that reranking (Step 7) can ask for 15-25 candidates.

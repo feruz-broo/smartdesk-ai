@@ -4,8 +4,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-24
 **Current stage:** Step 3, basic dense RAG
-**Next action:** Step 3b, create the Pinecone index and do the first real upload to `dev` (ask first)
-**Spent so far:** nothing recorded (planning budget about $25, instructor approval pending)
+**Next action:** try `scripts/ask.py` with real DeepSeek (first paid call), then Step 4 (Streamlit chat)
+**Spent so far:** $0 (Pinecone free tier only; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
 
@@ -35,9 +35,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 2e. Separate namespaces `dev` and `test`: only these two are allowed (`config.validate_namespace`), `--namespace` in `ingest.py`; tested with fakes. Not filled yet (Step 3)
 - [ ] 3. Basic dense RAG with citations
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
-  - [ ] 3b. Create the index, first upload to `dev`
-  - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Not run on real Pinecone yet: needs 3b
-  - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; not run for real yet (needs the index from 3b)
+  - [x] 3b. Index `smartdesk-kb` created (serverless aws us-east-1, 1024, cosine, deletion protection on); 33 chunks uploaded to `dev` with `ingest.py --upload`; re-run plan shows unchanged 33; real searches return the right documents first
+  - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Checked on real Pinecone after 3b
+  - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; not run with real DeepSeek yet
 - [ ] 4. Basic Streamlit chat
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
 - [ ] Tag `v0.1`
@@ -118,3 +118,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Embedding model fixed: llama-text-embed-v2, 1024, cosine | Step 3b: index and first upload |
 | 2026-12-24 | Tool `search_knowledge_base` with filters and citation IDs (tested with fakes) | Step 3b: create index, first upload to `dev`, then try real search |
 | 2026-12-24 | Step 3d: simple answer with citations (`src/answer.py`, `src/providers/deepseek.py`, `scripts/ask.py`), tested with fakes | Step 3b: create index, first upload to `dev`, then try search and answer for real |
+| 2026-12-24 | Step 3b: index created, 33 chunks in `dev` (~9.2k embedding tokens, free); real search checked | Try `ask.py` with DeepSeek, then Step 4 |
