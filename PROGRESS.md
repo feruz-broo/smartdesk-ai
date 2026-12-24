@@ -3,9 +3,9 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Step 3, basic dense RAG
-**Next action:** try `scripts/ask.py` with real DeepSeek (first paid call), then Step 4 (Streamlit chat)
-**Spent so far:** $0 (Pinecone free tier only; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
+**Current stage:** Step 4 done; next is Step 5
+**Next action:** try the chat (`streamlit run app.py`), then Step 5 (architecture diagram, 3 GPU offers)
+**Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
 
@@ -37,8 +37,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
   - [x] 3b. Index `smartdesk-kb` created (serverless aws us-east-1, 1024, cosine, deletion protection on); 33 chunks uploaded to `dev` with `ingest.py --upload`; re-run plan shows unchanged 33; real searches return the right documents first
   - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Checked on real Pinecone after 3b
-  - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; not run with real DeepSeek yet
-- [ ] 4. Basic Streamlit chat
+  - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; run once by the student with real DeepSeek (VPN-403 question: correct answer citing KB-VPN-002#000, 2174/173 tokens)
+- [x] 4. Basic Streamlit chat: `app.py` (UI only) + `src/chat.py`; `st.chat_message`, `st.chat_input` (max 1000 chars), history in `st.session_state`, "New chat" button, sources and session cost shown; 7 tests incl. Streamlit `AppTest`. Each question is answered on its own (no memory yet, comes in Step 8)
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
 - [ ] Tag `v0.1`
 
@@ -100,6 +100,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 | 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
+| 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
 
 ## Work log
 
@@ -119,3 +120,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Tool `search_knowledge_base` with filters and citation IDs (tested with fakes) | Step 3b: create index, first upload to `dev`, then try real search |
 | 2026-12-24 | Step 3d: simple answer with citations (`src/answer.py`, `src/providers/deepseek.py`, `scripts/ask.py`), tested with fakes | Step 3b: create index, first upload to `dev`, then try search and answer for real |
 | 2026-12-24 | Step 3b: index created, 33 chunks in `dev` (~9.2k embedding tokens, free); real search checked | Try `ask.py` with DeepSeek, then Step 4 |
+| 2026-12-24 | Step 4: Streamlit chat with history and "New chat" | Step 5: architecture diagram, GPU comparison |

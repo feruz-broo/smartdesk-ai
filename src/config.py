@@ -94,6 +94,9 @@ DEEPSEEK_PRICE_OUTPUT_PER_M = 1.20
 # Answer (Step 3d): pass only 3-6 chunks to the LLM (limit from CLAUDE.md).
 ANSWER_MAX_CHUNKS = 5
 
+# Chat UI (Step 4): a very long question costs more tokens, so cap its length.
+CHAT_MAX_QUESTION_CHARS = 1000
+
 
 class Secrets(BaseSettings):
     """API keys, read from the environment or the local .env file."""
