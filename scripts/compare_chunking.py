@@ -81,11 +81,11 @@ neighbouring sections of a document up to the size limit, document title first i
 
 {table}
 
-## Not measured yet
+## Retrieval quality
 
-Retrieval quality (Recall@5, MRR@10) for each setting. It needs the chunks in
-Pinecone (Step 3) and the dev questions. Until then the choice in `src/config.py`
-(`CHUNK_SIZE_TOKENS = {config.CHUNK_SIZE_TOKENS}`) is provisional.
+Measured on the dev cases with `scripts/eval_chunk_sizes.py`: see
+`docs/chunk_size_quality.md`. Current choice in `src/config.py`:
+`CHUNK_SIZE_TOKENS = {config.CHUNK_SIZE_TOKENS}`.
 """,
         encoding="utf-8",
         newline="\n",
