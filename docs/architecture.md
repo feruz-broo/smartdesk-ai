@@ -134,7 +134,7 @@ sequenceDiagram
 | Component | Role | Where | Status |
 |---|---|---|---|
 | Streamlit | chat UI only, no business logic | `app.py`, `src/chat.py` | done (Step 4) |
-| LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8), tested with a fake LLM |
+| LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8) |
 | Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | node and fallback path done, rules planned (Step 14) |
 | Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | simple client done (Step 3d); common interface in Step 10 |

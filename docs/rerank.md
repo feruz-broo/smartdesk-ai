@@ -84,7 +84,7 @@ Code: `src/retrieval/rewrite.py`, used by `answer_question`.
 - DEV-24 ("I got an error code.") scores 0.63 and is not caught. Asking back is the job of the `classify` node (Step 8).
 - The nearest scores are 0.248 and 0.273, so the limit is not robust.
 
-**Benefit not measured.** The dev cases have no question where the first search misses the document, so they cannot show an improvement in Recall@5. The rewrite was tested only with fakes; no real DeepSeek call was made.
+**Benefit not measured.** The dev cases have no question where the first search misses the document, so they cannot show an improvement in Recall@5. With real DeepSeek it ran twice in the Step 8 check ([graph.md](graph.md)) and gave sensible queries both times.
 
 ## Not done yet
 
