@@ -36,7 +36,10 @@ class FakeIndex:
         rows = [
             (vid, md)
             for vid, md in self.vectors.items()
-            if all(md.get(k) == cond["$eq"] for k, cond in (filter or {}).items())
+            if all(
+                md.get(k) == cond["$eq"] if "$eq" in cond else md.get(k) not in cond["$nin"]
+                for k, cond in (filter or {}).items()
+            )
         ]
         matches = [
             SimpleNamespace(id=vid, score=self.scores.get(vid, 0.1), metadata=md)

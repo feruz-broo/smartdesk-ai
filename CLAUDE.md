@@ -58,8 +58,8 @@ Target layout (create folders as each step needs them):
 - Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
 - Compare with Pinecone, change nothing: `python scripts/ingest.py --plan [--namespace dev]`
 - Upload to Pinecone (creates the index if missing, embeds only changed chunks): `python scripts/ingest.py --upload [--namespace dev]`
-- Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3] [--mode reranked|hybrid|dense|sparse]` (reranked is the default and what the app uses: 1 of 500 free rerank requests a month; sparse = BM25, local, no key)
-- Compare dense / hybrid / rerank on the dev cases (24 rerank requests per run): `python scripts/eval_rerank.py [--csv evals/results/rerank_dev.csv]`
+- Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3] [--mode reranked|hybrid|dense|sparse]` (reranked is the default and what the app uses: 1 of 500 free rerank requests a month; sparse = BM25, local, no key; outdated documents are hidden unless `--include-outdated`, `--version` or `--doc-id`)
+- Compare dense / hybrid / rerank / cleaned on the dev cases (48 rerank requests per run): `python scripts/eval_rerank.py [--csv evals/results/rerank_cleaned_dev.csv]`
 - Compare chunk sizes 300/500 on the dev cases (needs 300 in namespace `test`): `python scripts/eval_chunk_sizes.py [--csv evals/results/chunk_sizes_dev.csv]`
 - Tune hybrid weights on the dev cases only (free, read-only): `python scripts/tune_hybrid.py [--csv evals/results/hybrid_weights_dev.csv]`
 - Ask with an answer and citations (one paid DeepSeek call): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`

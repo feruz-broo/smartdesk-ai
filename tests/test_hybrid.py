@@ -56,7 +56,10 @@ class FakeDenseIndex:
         for place, chunk_id in enumerate(self.order[:top_k]):
             r = by_id[chunk_id]
             metadata = {**r.metadata.model_dump(), "text": r.text}
-            if filter and any(metadata.get(k) != c["$eq"] for k, c in filter.items()):
+            if any(
+                metadata.get(k) != c["$eq"] if "$eq" in c else metadata.get(k) in c["$nin"]
+                for k, c in (filter or {}).items()
+            ):
                 continue
             matches.append(SimpleNamespace(id=chunk_id, score=0.5 - place * 0.1, metadata=metadata))
         return SimpleNamespace(matches=matches)

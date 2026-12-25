@@ -29,6 +29,11 @@ def main() -> None:
     parser.add_argument("--category", choices=config.KB_CATEGORIES)
     parser.add_argument("--doc-id")
     parser.add_argument("--version")
+    parser.add_argument(
+        "--include-outdated",
+        action="store_true",
+        help="reranked mode only: also search superseded and obsolete documents",
+    )
     parser.add_argument("--top-k", type=int, default=config.SEARCH_TOP_K)
     parser.add_argument(
         "--mode",
@@ -49,7 +54,11 @@ def main() -> None:
             result = search_knowledge_base_sparse(args.query, filters, args.top_k)
         elif args.mode == "reranked":
             result = search_knowledge_base_reranked(
-                args.query, filters, args.top_k, namespace=args.namespace
+                args.query,
+                filters,
+                args.top_k,
+                namespace=args.namespace,
+                include_outdated=args.include_outdated,
             )
         elif args.mode == "hybrid":
             result = search_knowledge_base_hybrid(
