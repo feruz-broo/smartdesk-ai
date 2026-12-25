@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "data" / "kb"
+EVALS_DIR = ROOT / "evals"  # evaluation cases (Step 19) and results
 # The 6 categories used in document metadata (data/manifest.csv).
 KB_CATEGORIES = ("vpn", "wifi", "email", "printers", "passwords", "software")
 
