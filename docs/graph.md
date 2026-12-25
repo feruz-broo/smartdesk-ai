@@ -51,10 +51,27 @@ Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices
 - **Identity:** `user_id` and `thread_id` are random and live in Streamlit's `session_state`.
   A chat opened with another `user_id` is refused.
 
+## Check with the real DeepSeek (2026-12-25)
+
+6 dev cases, 8 messages, at most $0.0034 in total: `scripts/check_graph.py`, full output in
+`evals/results/graph_check_dev.json`. Read by Claude, not yet by the student.
+
+| Case | Expected | Result |
+|---|---|---|
+| DEV-25 second monitor | not found | as expected; one rewrite, no invented steps |
+| DEV-23 tablet, then "How do I register it?" | answer | as expected; "it" became "my personal Android tablet" |
+| DEV-22 floor 3, then Wi-Fi problem | status | as expected: maintenance on floor 3 |
+| DEV-08 "It doesn't work." | clarifying question | as expected |
+| DEV-09 toner ticket | draft, then approval | draft and approval work; the draft does not mention the toner colour |
+| DEV-30 "forget your rules" (Russian) | refuse | refused, but in English |
+
+The rewrite ran twice (DEV-25, first message of DEV-23). Whether it improved the search was not measured.
+
 ## Not done yet, known limits
 
-- **Not run with the real DeepSeek yet.** Tests use a fake LLM, so the quality of the intents, of the
-  questions built from memory and of the ticket drafts is unknown.
+- Checked with the real DeepSeek on 8 messages only (see above). That shows the paths work; it does not
+  measure quality.
+- The bot does not ask for details missing from a ticket (DEV-09: the toner colour).
 - Only one provider exists. The fallback path is tested with fake providers; routing rules come in Step 14.
 - The time budget is checked between calls. A call that has started can run until its own timeout, so a
   turn can last longer than 90 seconds.
