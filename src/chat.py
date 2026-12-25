@@ -1,17 +1,21 @@
-"""Step 4: chat logic for the Streamlit app.
+"""Chat logic for the Streamlit app: runs the graph for one user and one chat.
 
 No Streamlit here, so it is easy to test. app.py only draws what this returns.
-
-For now every question is answered on its own: the chat history is shown on
-screen but not sent to the model. Memory between turns comes with LangGraph.
 """
 
-from collections.abc import Callable
+import uuid
 
-from openai import OpenAIError
+from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import Command
 from pydantic import BaseModel
 
-from src.answer import Answer, answer_question
+from src import config
+from src.graph.build import build_graph, open_checkpointer
+from src.graph.state import new_turn
+
+WAITING_TEXT = "Here is the ticket draft. Nothing is saved until you approve it."
+DECIDE_FIRST_TEXT = "Please approve or reject the ticket draft first."
+NOTHING_TO_DECIDE_TEXT = "This draft is not waiting for a decision any more."
 
 
 class ChatMessage(BaseModel):
@@ -20,26 +24,82 @@ class ChatMessage(BaseModel):
     citations: list[str] = []
     cost_usd: float = 0.0
     error: bool = False
+    ticket_draft: dict | None = None  # set: the chat waits for Approve or Reject
+    idempotency_key: str | None = None  # which draft the buttons belong to
+    details: str = ""  # diagnostics: intent, model, attempts
 
 
-def reply_to(question: str, ask: Callable[[str], Answer] = answer_question) -> ChatMessage:
-    """Answer one question. Errors become a chat message, not a crash."""
-    try:
-        answer = ask(question)
-    except RuntimeError as error:  # our own messages, e.g. "DEEPSEEK_API_KEY is empty"
-        return ChatMessage(role="assistant", content=f"Cannot answer: {error}", error=True)
-    except OpenAIError as error:  # show only the error type: provider text may echo request data
+def new_id() -> str:
+    """A random ID that nobody can guess, for a user or a chat."""
+    return uuid.uuid4().hex
+
+
+class ChatService:
+    def __init__(self, graph: CompiledStateGraph):
+        self.graph = graph
+
+    def _state(self, thread_id: str, user_id: str):
+        """The saved chat. A chat belongs to the user who started it."""
+        snapshot = self.graph.get_state(run_config(thread_id))
+        if snapshot.values and snapshot.values["user_id"] != user_id:
+            raise PermissionError("this chat belongs to another user")
+        return snapshot
+
+    def ask(self, thread_id: str, user_id: str, message: str) -> ChatMessage:
+        """Answer one message, or return a ticket draft that waits for approval."""
+        if self._state(thread_id, user_id).interrupts:
+            return ChatMessage(role="assistant", content=DECIDE_FIRST_TEXT, error=True)
+        return self._run(thread_id, new_turn(thread_id, user_id, message))
+
+    def decide(self, thread_id: str, user_id: str, key: str, approve: bool) -> ChatMessage:
+        """Continue the stopped graph with the user's decision about draft `key`."""
+        snapshot = self._state(thread_id, user_id)
+        if not snapshot.interrupts or snapshot.values["idempotency_key"] != key:
+            return ChatMessage(role="assistant", content=NOTHING_TO_DECIDE_TEXT, error=True)
+        decision = "approve" if approve else "reject"
+        already_paid = snapshot.values["cost_estimate"]  # shown with the draft
+        reply = self._run(thread_id, Command(resume={"decision": decision, "idempotency_key": key}))
+        return reply.model_copy(update={"cost_usd": reply.cost_usd - already_paid})
+
+    def _run(self, thread_id: str, graph_input) -> ChatMessage:
+        self.graph.invoke(graph_input, run_config(thread_id))
+        snapshot = self.graph.get_state(run_config(thread_id))
+        state = snapshot.values
+        waiting = bool(snapshot.interrupts)
         return ChatMessage(
             role="assistant",
-            content=f"Cannot answer: DeepSeek error ({type(error).__name__}). Try again later.",
-            error=True,
+            content=WAITING_TEXT if waiting else state["answer"],
+            citations=state["citation_ids"],
+            cost_usd=state["cost_estimate"],
+            error=bool(state["error"]),
+            ticket_draft=state["ticket_draft"] if waiting else None,
+            idempotency_key=state["idempotency_key"] if waiting else None,
+            details=describe(state),
         )
-    return ChatMessage(
-        role="assistant",
-        content=answer.text,
-        citations=answer.citations,
-        cost_usd=answer.cost_usd,
-    )
+
+
+def run_config(thread_id: str) -> dict:
+    return {
+        "configurable": {"thread_id": thread_id},
+        "recursion_limit": config.GRAPH_RECURSION_LIMIT,
+    }
+
+
+def describe(state: dict) -> str:
+    """One line of diagnostics for the UI."""
+    used, tokens = state["attempts"], state["token_usage"]
+    parts = [f"intent: {state['intent'] or '-'}"]
+    if state["route_reason"]:
+        parts.append(f"model: {state['route_reason']}")
+    if state["rewritten_query"]:
+        parts.append(f"second search: {state['rewritten_query']}")
+    parts.append(f"read calls: {used['read_calls']}/{config.MAX_READ_CALLS}")
+    parts.append(f"tokens: {tokens['prompt_tokens']} in, {tokens['completion_tokens']} out")
+    return " · ".join(parts)
+
+
+def open_service() -> ChatService:
+    return ChatService(build_graph(checkpointer=open_checkpointer()))
 
 
 def total_cost(messages: list[ChatMessage]) -> float:

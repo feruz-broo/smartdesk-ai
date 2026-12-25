@@ -3,7 +3,7 @@
 Step 5 of [Smart_desk.md](../Smart_desk.md). GitHub draws the diagrams below from the Mermaid text.
 
 **Green** = built and checked. **Grey, dashed** = planned; the step number shows when it comes.
-In Step 8 the graph part will also be exported from code (`graph.get_graph().draw_mermaid()`), so it cannot drift from the real graph.
+The exact graph, exported from the code, is in [graph_diagram.md](graph_diagram.md); its paths are explained in [graph.md](graph.md).
 
 ## 1. Target architecture
 
@@ -73,32 +73,31 @@ flowchart TB
 
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
     classDef planned fill:#f2f2f2,stroke:#888,stroke-dasharray:5 4,color:#444
-    class chat,search,pinecone,deepseek,kb,ingest done
-    class classify,retrieve,router,generate,draft,approval,finish,qwen,status,create,getticket,statusfile,sqlite,langsmith planned
+    class chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite done
+    class router,qwen,langsmith planned
 ```
 
 Notes:
 - The graph saves a checkpoint to SQLite after every node (memory between turns); LangSmith traces every node. Only one arrow of each is drawn to keep the picture readable.
-- `data/service_status.json` already exists (Step 1c); the tool that reads it comes in Step 9.
+- The router node exists but has only one provider to choose; its rules come in Step 14.
 - Pinecone is green: dense search, hybrid search (BM25 runs locally) and rerank work.
 - The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn (Step 14).
 
-## 2. What works today (after Step 4)
+## 2. The simple path (Step 4, before LangGraph)
 
-No LangGraph yet: one straight path, each question answered on its own.
+One straight path, each question answered on its own. The chat now uses the graph; only `scripts/ask.py` still works this way.
 
 ```mermaid
 flowchart LR
-    user(["User"]) --> app["app.py<br/>Streamlit chat"]
-    app --> chatpy["src/chat.py<br/>reply, errors, cost"]
-    chatpy --> answer["src/answer.py<br/>prompt + citation check"]
+    user(["User"]) --> app["scripts/ask.py"]
+    app --> answer["src/answer.py<br/>prompt + citation check"]
     answer --> search["search_knowledge_base<br/>top 5 chunks"]
     search --> pinecone[("Pinecone<br/>namespace dev, 33 chunks")]
     answer --> deepseek["DeepSeek API<br/>deepseek-flash"]
     answer --> app
 
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
-    class app,chatpy,answer,search,pinecone,deepseek done
+    class app,answer,search,pinecone,deepseek done
 ```
 
 ## 3. Ticket with approval (Step 8–9)
@@ -135,13 +134,13 @@ sequenceDiagram
 | Component | Role | Where | Status |
 |---|---|---|---|
 | Streamlit | chat UI only, no business logic | `app.py`, `src/chat.py` | done (Step 4) |
-| LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | planned (Step 8) |
-| Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | planned (Step 14) |
+| LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8), tested with a fake LLM |
+| Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | node and fallback path done, rules planned (Step 14) |
 | Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | simple client done (Step 3d); common interface in Step 10 |
 | Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
-| Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | search done (Step 3c); others in Step 9 |
-| SQLite | tickets and graph checkpoints | local file, not in Git | planned (Steps 8–9) |
+| Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | done (Steps 3c, 8) |
+| SQLite | tickets and graph checkpoints | `data/*.db`, not in Git | done (Step 8) |
 | LangSmith | traces of every run, secrets redacted | settings in `src/config.py` | planned (Step 17) |
 | Ingestion | chunk, hash, embed, sync | `scripts/ingest.py`, `src/retrieval/` | done (Steps 2–3b) |
 

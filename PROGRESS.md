@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-25
-**Current stage:** Week 2: Steps 6 and 7 (hybrid search, rerank, filters, query rewrite) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Re-check BM25 weight and chunk size on the 30 dev cases, then Step 8 (LangGraph).
+**Current stage:** Week 2: Steps 6–8 (search, rerank, LangGraph) done, the graph not yet run with real DeepSeek; Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Try the graph with real DeepSeek (paid, under 1 cent, needs the student's yes); re-check BM25 weight and chunk size on the 30 dev cases; then Step 10.
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -52,10 +52,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 6c. Weights tuned on the dev cases only: dense 1.0, BM25 0.5 (`scripts/tune_hybrid.py`, `evals/results/hybrid_weights_dev.csv`)
 - [x] 7. Reranking and one query rewrite
   - [x] 7a. Rerank 20 hybrid candidates with Pinecone `bge-reranker-v2-m3`, top 5 to the LLM, hybrid order as fallback (`src/retrieval/rerank.py`, `docs/rerank.md`)
-  - [x] 7b. Outdated documents left out by default, category/version filters, deduplication (`src/retrieval/cleanup.py`, `docs/rerank.md`); choosing the category automatically belongs to Step 8
+  - [x] 7b. Outdated documents left out by default, category/version filters, deduplication (`src/retrieval/cleanup.py`, `docs/rerank.md`); the category is not chosen automatically (reason in `docs/graph.md`)
   - [x] 7c. At most one query rewrite when the best rerank score is below 0.25 (`src/retrieval/rewrite.py`, `docs/rerank.md`); tested with fakes only, real DeepSeek call not made yet
-- [ ] 8. LangGraph graph with memory and approval
-- [ ] 9. Service status and ticket tools
+- [x] 8. LangGraph graph with memory and approval (`src/graph/`, `docs/graph.md`, diagram exported from code); tested with a fake LLM only, no real DeepSeek run yet
+- [x] 9. Service status and ticket tools (`src/tools/service_status.py`, `src/tools/tickets.py`), built together with Step 8 because the graph needs them
 - [ ] 10. DeepSeek provider
 - [ ] 11. All user stories checked
 - [ ] Tag `v0.2`
@@ -155,3 +155,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 7a: rerank in search, answers and chat; measured on dev | Step 7b: version filter and deduplication |
 | 2026-12-25 | Step 7b: outdated documents filtered out, deduplication | Step 7c: one query rewrite |
 | 2026-12-25 | Step 7c: one query rewrite when the evidence is weak | Re-check BM25 weight and chunk size, then Step 8 |
+| 2026-12-25 | Step 8: LangGraph graph, memory, approval, limits; Step 9 tools | Real DeepSeek check, then Step 10 |

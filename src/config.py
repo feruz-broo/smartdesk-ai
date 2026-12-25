@@ -137,6 +137,27 @@ ANSWER_MAX_CHUNKS = 5
 # Chat UI (Step 4): a very long question costs more tokens, so cap its length.
 CHAT_MAX_QUESTION_CHARS = 1000
 
+# LangGraph (Step 8, docs/graph.md). Limits per user turn, from CLAUDE.md.
+MAX_REWRITES = 1
+MAX_FALLBACKS = 1
+MAX_READ_CALLS = 2  # searches, status lookups and ticket lookups together
+MAX_WRITES = 1
+# Total budget of one turn. Checked before every LLM call and search, so a call that
+# has already started can still run until its own timeout.
+TURN_BUDGET_SECONDS = 90.0
+TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
+GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 12
+HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
+HISTORY_MESSAGE_CHARS = 500  # each one is cut to this length
+# Order in which the router tries providers. Qwen joins in Steps 13-14.
+PROVIDER_ORDER = ("deepseek",)
+
+# Local SQLite files (Steps 8-9), created on first use, never in Git.
+CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
+TICKETS_DB = ROOT / "data" / "tickets.db"
+SQLITE_TIMEOUT_SECONDS = 5.0
+SERVICE_STATUS_FILE = ROOT / "data" / "service_status.json"
+
 # Qwen on Vast.ai (Step 5b: GPU choice). Sizes from the Hugging Face API, 2026-12-25.
 QWEN_GGUF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"
 QWEN_GGUF_SIZE_GB = {"UD-Q4_K_M": 35.18, "UD-Q5_K_M": 42.38, "UD-Q6_K": 50.95}
