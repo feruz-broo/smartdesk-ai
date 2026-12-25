@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-25
 **Current stage:** Week 2: Step 6 (hybrid search) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 7 (rerank and one query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases.
+**Next action:** Step 7b (version filter, deduplication) and 7c (query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases.
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -51,6 +51,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 6b. Fusion choice: dense + BM25 merged with RRF (`docs/hybrid_search.md`); the answer and the chat use it
   - [x] 6c. Weights tuned on the dev cases only: dense 1.0, BM25 0.5 (`scripts/tune_hybrid.py`, `evals/results/hybrid_weights_dev.csv`)
 - [ ] 7. Reranking and one query rewrite
+  - [x] 7a. Rerank 20 hybrid candidates with Pinecone `bge-reranker-v2-m3`, top 5 to the LLM, hybrid order as fallback (`src/retrieval/rerank.py`, `docs/rerank.md`)
+  - [ ] 7b. Category/version filters (drop outdated documents), deduplication
+  - [ ] 7c. At most one query rewrite when the evidence is weak
 - [ ] 8. LangGraph graph with memory and approval
 - [ ] 9. Service status and ticket tools
 - [ ] 10. DeepSeek provider
@@ -119,6 +122,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Evaluation cases in YAML (`evals/dev_cases.yaml`, `evals/heldout_cases.yaml`), checked by Pydantic; held-out frozen by a sha256 fingerprint of the content (`evals/heldout.sha256`) and a test; retrieval metrics use all user turns joined as the query | Readable for the student; comments and formatting can change without breaking the freeze, but any change to a case fails the test. Cases were written by Claude from the KB and include version/obsolete traps, 2 Russian questions, ticket approval/idempotency/isolation and one fault-injection case |
 | 2026-12-25 | RRF weights dense 1.0 / BM25 0.5 | Tuned on 8 dev cases: 1.0/1.0 ranked the right chunk 2nd in 2 cases; 1.0/0.5 ranked all 8 first. Tie-break "closest to the start" added after the first run (documented in `docs/hybrid_search.md`). Weak evidence: every setting had Recall@5 = 1.0 on dev |
 | 2026-12-25 | 30 dev cases instead of 10; BM25 weight 0.5 and chunk size 500 kept until a re-check after Step 7 | On 24 measurable cases the rules now pick weight 0.25 (Recall@5 1.000 vs 0.979, same as dense only) and size 300, but the gaps are one or two cases and Step 7 changes the order again. Details in `docs/hybrid_search.md` and `docs/chunk_size_quality.md` |
+| 2026-12-25 | Rerank with `bge-reranker-v2-m3` on 20 candidates, 5 to the LLM; used in the app although our own rule said no | Free (500 requests a month, blocked above that). Dev: Recall@5 0.979 → 1.000, MRR@10 0.917 → 0.875. The rule needed both not to fall; kept because the assignment requires reranking. Details in `docs/rerank.md` |
 
 ## Work log
 
@@ -146,3 +150,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 19a: 50 eval cases frozen; Step 6c: weights tuned on dev (1.0 / 0.5) | Step 7 |
 | 2026-12-25 | Step 2b quality: 300 vs 500 on dev (tie, 500 kept); Step 2 and Step 3 checked off | Step 7 |
 | 2026-12-25 | 20 dev cases added (30 total); weights and chunk size re-checked, settings unchanged | Step 7, then re-check both settings |
+| 2026-12-25 | Step 7a: rerank in search, answers and chat; measured on dev | Step 7b: version filter and deduplication |

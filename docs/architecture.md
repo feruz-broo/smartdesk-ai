@@ -80,7 +80,7 @@ flowchart TB
 Notes:
 - The graph saves a checkpoint to SQLite after every node (memory between turns); LangSmith traces every node. Only one arrow of each is drawn to keep the picture readable.
 - `data/service_status.json` already exists (Step 1c); the tool that reads it comes in Step 9.
-- Pinecone is green for dense search; hybrid search and rerank come in Steps 6–7.
+- Pinecone is green: dense search, hybrid search (BM25 runs locally) and rerank work.
 - The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn (Step 14).
 
 ## 2. What works today (after Step 4)
@@ -139,7 +139,7 @@ sequenceDiagram
 | Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | planned (Step 14) |
 | Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | simple client done (Step 3d); common interface in Step 10 |
-| Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense search done (Step 3); hybrid + rerank in Steps 6–7 |
+| Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
 | Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | search done (Step 3c); others in Step 9 |
 | SQLite | tickets and graph checkpoints | local file, not in Git | planned (Steps 8–9) |
 | LangSmith | traces of every run, secrets redacted | settings in `src/config.py` | planned (Step 17) |

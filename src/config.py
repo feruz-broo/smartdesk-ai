@@ -94,6 +94,18 @@ HYBRID_CANDIDATES = 20
 HYBRID_DENSE_WEIGHT = 1.0
 HYBRID_SPARSE_WEIGHT = 0.5
 
+# Rerank (Step 7): the best RERANK_CANDIDATES hybrid results are scored again
+# together with the question; only the top ANSWER_MAX_CHUNKS go to the LLM.
+# Checked 2026-12-25 (docs.pinecone.io, pinecone.io/pricing, get_model): multilingual,
+# 1024 tokens per question + chunk, 100 chunks per request. Starter plan: 500 requests
+# a month and 60 a minute, blocked (not billed) above that; $2 per 1,000 on Standard.
+RERANK_MODEL = "bge-reranker-v2-m3"
+RERANK_CANDIDATES = 20  # the plan says 15-25
+# "END": a pair that is too long is cut for scoring only; the LLM still gets the whole chunk.
+RERANK_TRUNCATE = "END"
+RERANK_TIMEOUT_SECONDS = 10.0
+RERANK_MAX_RETRIES = 1
+
 
 # DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
 # Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,

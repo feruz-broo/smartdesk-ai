@@ -1,7 +1,8 @@
 """Try search_knowledge_base from the terminal.
 
 Run from the project root:
-    python scripts/search.py "VPN-403 error"                  # hybrid (default), as the app
+    python scripts/search.py "VPN-403 error"                  # reranked (default), as the app
+    python scripts/search.py "VPN-403 error" --mode hybrid    # without the reranker
     python scripts/search.py "VPN-403 error" --mode dense     # dense only: needs PINECONE_API_KEY
     python scripts/search.py "printer jam" --category printers --top-k 3
     python scripts/search.py "SW-403" --mode sparse           # BM25: local, free, no key
@@ -17,6 +18,7 @@ from src import config
 from src.tools.search_knowledge_base import (
     search_knowledge_base,
     search_knowledge_base_hybrid,
+    search_knowledge_base_reranked,
     search_knowledge_base_sparse,
 )
 
@@ -30,9 +32,10 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=config.SEARCH_TOP_K)
     parser.add_argument(
         "--mode",
-        choices=("hybrid", "dense", "sparse"),
-        default="hybrid",
-        help="hybrid = dense + BM25 with RRF (as the app); sparse = BM25 only, local",
+        choices=("reranked", "hybrid", "dense", "sparse"),
+        default="reranked",
+        help="reranked = hybrid + reranker (as the app, 1 of 500 free requests a month); "
+        "hybrid = dense + BM25 with RRF; sparse = BM25 only, local",
     )
     parser.add_argument(
         "--namespace", default=config.PINECONE_NAMESPACE, choices=config.PINECONE_NAMESPACES
@@ -44,6 +47,10 @@ def main() -> None:
     try:
         if args.mode == "sparse":
             result = search_knowledge_base_sparse(args.query, filters, args.top_k)
+        elif args.mode == "reranked":
+            result = search_knowledge_base_reranked(
+                args.query, filters, args.top_k, namespace=args.namespace
+            )
         elif args.mode == "hybrid":
             result = search_knowledge_base_hybrid(
                 args.query, filters, args.top_k, namespace=args.namespace
@@ -59,6 +66,8 @@ def main() -> None:
         f"Query: {result.query}  Mode: {result.mode}  "
         f"Namespace: {result.namespace}  Hits: {len(result.hits)}"
     )
+    if result.rerank_error:
+        print(f"Reranker unavailable ({result.rerank_error}): this is the hybrid order")
     for hit in result.hits:
         print(
             f"\n{hit.rank}. [{hit.citation_id}] score {hit.score:.4f}  {hit.title} (v{hit.version})"
