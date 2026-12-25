@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-25
-**Current stage:** Week 2: Step 6 (hybrid search) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 7c (one query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases.
+**Current stage:** Week 2: Steps 6 and 7 (hybrid search, rerank, filters, query rewrite) done; Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Re-check BM25 weight and chunk size on the 30 dev cases, then Step 8 (LangGraph).
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -50,10 +50,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 6a. Sparse/BM25 search (`src/retrieval/sparse.py`, `scripts/search.py --mode sparse`)
   - [x] 6b. Fusion choice: dense + BM25 merged with RRF (`docs/hybrid_search.md`); the answer and the chat use it
   - [x] 6c. Weights tuned on the dev cases only: dense 1.0, BM25 0.5 (`scripts/tune_hybrid.py`, `evals/results/hybrid_weights_dev.csv`)
-- [ ] 7. Reranking and one query rewrite
+- [x] 7. Reranking and one query rewrite
   - [x] 7a. Rerank 20 hybrid candidates with Pinecone `bge-reranker-v2-m3`, top 5 to the LLM, hybrid order as fallback (`src/retrieval/rerank.py`, `docs/rerank.md`)
   - [x] 7b. Outdated documents left out by default, category/version filters, deduplication (`src/retrieval/cleanup.py`, `docs/rerank.md`); choosing the category automatically belongs to Step 8
-  - [ ] 7c. At most one query rewrite when the evidence is weak
+  - [x] 7c. At most one query rewrite when the best rerank score is below 0.25 (`src/retrieval/rewrite.py`, `docs/rerank.md`); tested with fakes only, real DeepSeek call not made yet
 - [ ] 8. LangGraph graph with memory and approval
 - [ ] 9. Service status and ticket tools
 - [ ] 10. DeepSeek provider
@@ -124,6 +124,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | 30 dev cases instead of 10; BM25 weight 0.5 and chunk size 500 kept until a re-check after Step 7 | On 24 measurable cases the rules now pick weight 0.25 (Recall@5 1.000 vs 0.979, same as dense only) and size 300, but the gaps are one or two cases and Step 7 changes the order again. Details in `docs/hybrid_search.md` and `docs/chunk_size_quality.md` |
 | 2026-12-25 | Rerank with `bge-reranker-v2-m3` on 20 candidates, 5 to the LLM; used in the app although our own rule said no | Free (500 requests a month, blocked above that). Dev: Recall@5 0.979 → 1.000, MRR@10 0.917 → 0.875. The rule needed both not to fall; kept because the assignment requires reranking. Details in `docs/rerank.md` |
 | 2026-12-25 | The app searches only `current` documents; the outdated list comes from `data/kb`, not from Pinecone metadata | No re-upload needed. Dev: outdated chunks in the top 5 fell 17 → 0, MRR@10 0.875 → 0.938, Recall@5 stayed 1.000. Old documents are still found by `doc_id` or `version` |
+| 2026-12-25 | Weak evidence = best rerank score below 0.25; then one LLM rewrite and one more search | Below 0.25 are 5 of 6 dev cases without an answer and 2 of 24 with one. Chosen after seeing the scores. No loop in the code, so never more than one rewrite |
 
 ## Work log
 
@@ -153,3 +154,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | 20 dev cases added (30 total); weights and chunk size re-checked, settings unchanged | Step 7, then re-check both settings |
 | 2026-12-25 | Step 7a: rerank in search, answers and chat; measured on dev | Step 7b: version filter and deduplication |
 | 2026-12-25 | Step 7b: outdated documents filtered out, deduplication | Step 7c: one query rewrite |
+| 2026-12-25 | Step 7c: one query rewrite when the evidence is weak | Re-check BM25 weight and chunk size, then Step 8 |

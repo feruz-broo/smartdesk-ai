@@ -14,6 +14,7 @@ from src.answer import (
 )
 from src.providers import deepseek
 from src.providers.deepseek import ChatResult, Usage
+from src.retrieval.rewrite import REWRITE_PROMPT
 from src.tools.search_knowledge_base import SearchFilters, SearchHit, SearchResult
 
 
@@ -129,12 +130,13 @@ def test_llm_says_not_found():
     assert answer.prompt_tokens == 1000  # the call still happened and is counted
 
 
-def test_no_hits_does_not_call_llm():
-    answer, llm, _ = ask("should not be used", hits=[])
-    assert llm.messages is None
+def test_no_hits_asks_llm_only_for_a_rewrite():
+    answer, llm, search = ask("vpn access denied", hits=[])
+    assert llm.messages[0]["content"] == REWRITE_PROMPT  # the last call: no answer was asked for
+    assert len(search.calls) == 2  # the question and one rewritten query
     assert not answer.found
     assert answer.text == NOT_FOUND_TEXT
-    assert answer.cost_usd == 0.0
+    assert answer.cost_usd == pytest.approx(0.00042)  # only the rewrite call
 
 
 def test_filters_and_namespace_are_passed():

@@ -106,6 +106,13 @@ RERANK_TRUNCATE = "END"
 RERANK_TIMEOUT_SECONDS = 10.0
 RERANK_MAX_RETRIES = 1
 
+# Query rewrite (Step 7c): if the best chunk scores below EVIDENCE_MIN_SCORE (reranker
+# scale 0-1), the LLM rewrites the question once and we search again.
+# Chosen on the 30 dev cases after looking at their scores (scripts/eval_evidence.py):
+# below 0.25 are 5 of the 6 cases without an answer in the KB and 2 of the 24 with one.
+EVIDENCE_MIN_SCORE = 0.25
+REWRITE_MAX_CHARS = 200  # a longer reply is not a search query
+
 
 # DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
 # Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,
