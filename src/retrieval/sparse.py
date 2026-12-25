@@ -125,16 +125,24 @@ class BM25Index:
             total += self.idf[word] * tf * (self.k1 + 1) / (tf + norm)
         return total
 
-    def search(self, query: str, top_k: int, filters: dict | None = None) -> list[SparseHit]:
+    def search(
+        self,
+        query: str,
+        top_k: int,
+        filters: dict | None = None,
+        exclude_doc_ids: list[str] | None = None,
+    ) -> list[SparseHit]:
         """Best chunks first. `filters`: {"category": "vpn", ...}, exact match on metadata.
 
-        Chunks with score 0 (no shared words) are not returned.
+        Chunks of the documents in `exclude_doc_ids` are skipped. Chunks with score 0 (no shared words) are not returned.
         """
         query_tokens = tokenize(query)
         filters = {k: v for k, v in (filters or {}).items() if v is not None}
         hits = []
         for i, record in enumerate(self.records):
             metadata = record.metadata.model_dump()
+            if metadata["doc_id"] in (exclude_doc_ids or ()):
+                continue
             if any(metadata.get(k) != v for k, v in filters.items()):
                 continue
             score = self.score(query_tokens, i)
