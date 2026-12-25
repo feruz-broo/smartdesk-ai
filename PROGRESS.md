@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Week 1 done except tag `v0.1`
-**Next action:** tag `v0.1`, then Week 2, Step 6 (hybrid search). Before tuning search: freeze the 50 eval cases (Step 19)
+**Current stage:** Week 2, Step 6 (hybrid search): 6a sparse/BM25 done
+**Next action:** Step 6b: choose fusion (one Pinecone hybrid index, or dense + BM25 with RRF) and explain why. Before tuning weights: freeze the 50 eval cases (Step 19). Tag `v0.1` still not done
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -47,6 +47,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 ## Week 2: Advanced agent (`v0.2`)
 
 - [ ] 6. Hybrid search
+  - [x] 6a. Sparse/BM25 search (`src/retrieval/sparse.py`, `scripts/search.py --mode sparse`)
+  - [ ] 6b. Fusion choice (Pinecone hybrid or RRF) with the reason
+  - [ ] 6c. Weights tuned on the 10 dev cases only
 - [ ] 7. Reranking and one query rewrite
 - [ ] 8. LangGraph graph with memory and approval
 - [ ] 9. Service status and ticket tools
@@ -106,6 +109,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
 | 2026-12-25 | GPU: one 48 GB card, on-demand; first choice the cheapest 48 GB offer by real price (Quadro RTX 8000 $0.296/h at the snapshot), else RTX A6000; exact machine chosen at rental time | Smallest class that runs Q4_K_M and Q5_K_M fully on the GPU (Step 15 needs the same hardware); costs about the same as a 24 GB 3090 that would need slow CPU offload; 80 GB is 3× the price. Estimate ≈ 16 GPU hours ≈ $5–10 |
 | 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
+| 2026-12-25 | Sparse search = BM25 computed locally in Python from `data/kb` (k1 1.5, b 0.75); codes like `VPN-403` kept whole and also split into `vpn`, `403`; small English stopword list | Free, no key, nothing to re-upload; same chunk IDs as Pinecone. A Pinecone sparse index or hybrid (dotproduct) index would mean a new index. Whole codes separate `VPN-403` from `SW-403`; the parts still match "VPN error 403". Fusion method still open (Step 6b) |
 
 ## Work log
 
@@ -128,3 +132,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Step 4: Streamlit chat with history and "New chat" | Step 5: architecture diagram, GPU comparison |
 | 2026-12-25 | Step 5a: architecture diagram | Step 5b: GPU comparison |
 | 2026-12-25 | Step 5b: GPU comparison, 48 GB class chosen | Tag `v0.1`, Step 6 |
+| 2026-12-25 | Step 6a: sparse/BM25 search, 10 tests | Step 6b: fusion choice |
