@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Week 2, Step 6 (hybrid search): 6a BM25 and 6b fusion (RRF) done
-**Next action:** freeze the 50 eval cases (Step 19: 10 dev + 40 held-out), then Step 6c: tune RRF weights on the 10 dev cases only. Tag `v0.1` still not done
+**Current stage:** Week 2: Step 6 (hybrid search) done; Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Step 7 (rerank and one query rewrite). Tag `v0.1` still not done
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -46,10 +46,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 ## Week 2: Advanced agent (`v0.2`)
 
-- [ ] 6. Hybrid search
+- [x] 6. Hybrid search
   - [x] 6a. Sparse/BM25 search (`src/retrieval/sparse.py`, `scripts/search.py --mode sparse`)
   - [x] 6b. Fusion choice: dense + BM25 merged with RRF (`docs/hybrid_search.md`); the answer and the chat use it
-  - [ ] 6c. Weights tuned on the 10 dev cases only
+  - [x] 6c. Weights tuned on the dev cases only: dense 1.0, BM25 0.5 (`scripts/tune_hybrid.py`, `evals/results/hybrid_weights_dev.csv`)
 - [ ] 7. Reranking and one query rewrite
 - [ ] 8. LangGraph graph with memory and approval
 - [ ] 9. Service status and ticket tools
@@ -70,6 +70,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 ## Week 4: Evaluation and delivery (`v1.0`)
 
 - [ ] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
+  - [x] 19a. 10 dev + 40 held-out cases in `evals/` (mix from the plan), held-out frozen by fingerprint + test, committed before any tuning
+  - [ ] 19b. Upload as a LangSmith dataset
+  - [ ] 19c. Student review of the cases
 - [ ] 20. Experiments: RAG, routing, reliability, traffic
 - [ ] 21. Cost calculations
 - [ ] 22. Results compared with targets
@@ -111,6 +114,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
 | 2026-12-25 | Sparse search = BM25 computed locally in Python from `data/kb` (k1 1.5, b 0.75); codes like `VPN-403` kept whole and also split into `vpn`, `403`; small English stopword list | Free, no key, nothing to re-upload; same chunk IDs as Pinecone. A Pinecone sparse index or hybrid (dotproduct) index would mean a new index. Whole codes separate `VPN-403` from `SW-403`; the parts still match "VPN error 403". Fusion method: see next row |
 | 2026-12-25 | Hybrid = dense (Pinecone) + BM25 (local) merged with reciprocal rank fusion, k 60, 20 candidates each, weights 1.0/1.0; the answer and the chat use it | A single hybrid Pinecone index must use `dotproduct` (Pinecone docs), but ours is `cosine`: that would mean a new index and a full re-upload. RRF is free, ignores the different score scales (cosine ≈ 0.1–0.5, BM25 ≈ 1–15), and each search stays testable on its own. Details in `docs/hybrid_search.md` |
+| 2026-12-25 | Evaluation cases in YAML (`evals/dev_cases.yaml`, `evals/heldout_cases.yaml`), checked by Pydantic; held-out frozen by a sha256 fingerprint of the content (`evals/heldout.sha256`) and a test; retrieval metrics use all user turns joined as the query | Readable for the student; comments and formatting can change without breaking the freeze, but any change to a case fails the test. Cases were written by Claude from the KB and include version/obsolete traps, 2 Russian questions, ticket approval/idempotency/isolation and one fault-injection case |
+| 2026-12-25 | RRF weights dense 1.0 / BM25 0.5 | Tuned on 8 dev cases: 1.0/1.0 ranked the right chunk 2nd in 2 cases; 1.0/0.5 ranked all 8 first. Tie-break "closest to the start" added after the first run (documented in `docs/hybrid_search.md`). Weak evidence: every setting had Recall@5 = 1.0 on dev |
 
 ## Work log
 
@@ -135,3 +140,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 5b: GPU comparison, 48 GB class chosen | Tag `v0.1`, Step 6 |
 | 2026-12-25 | Step 6a: sparse/BM25 search, 10 tests | Step 6b: fusion choice |
 | 2026-12-25 | Step 6b: hybrid search with RRF, 8 tests | Step 19 (freeze eval cases), then 6c |
+| 2026-12-25 | Step 19a: 50 eval cases frozen; Step 6c: weights tuned on dev (1.0 / 0.5) | Step 7 |

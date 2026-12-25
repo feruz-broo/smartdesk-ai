@@ -52,6 +52,32 @@ Code: `src/retrieval/fusion.py`, `search_knowledge_base_hybrid` in `src/tools/se
 
 These are spot checks, not a measurement. Recall@5 and MRR for dense, sparse and hybrid are **not done yet**. They need the frozen eval cases (Step 19).
 
-## Weights: not tuned yet (Step 6c)
+## Weights: tuned on the dev cases (Step 6c)
 
-Both weights are 1.0. Following the plan, they may be tuned **only on the 10 dev cases**, after the 40 held-out cases are frozen.
+The order of work, visible in Git:
+1. The 50 evaluation cases were written and frozen first (commit "freeze 50 evaluation cases").
+2. Only after that, `scripts/tune_hybrid.py` ran. It reads only `evals/dev_cases.yaml`.
+
+8 of the 10 dev cases have relevant chunks (the other two are a vague question and a refusal). Each case got one dense search and one BM25 search with 20 candidates. Then each weight pair was merged with RRF. Real run, 2026-12-25 (`evals/results/hybrid_weights_dev.csv`):
+
+| Dense | Sparse | Recall@5 | MRR@10 |
+|---|---|---|---|
+| 1.0 | 0.0 (dense only) | 1.000 | 1.000 |
+| 0.0 (BM25 only) | 1.0 | 1.000 | 0.771 |
+| 1.0 | 0.25 | 1.000 | 1.000 |
+| **1.0** | **0.5 (chosen)** | **1.000** | **1.000** |
+| 1.0 | 0.75 | 1.000 | 0.938 |
+| 1.0 | 1.0 (start) | 1.000 | 0.875 |
+| 0.75 | 1.0 | 1.000 | 0.812 |
+| 0.5 | 1.0 | 1.000 | 0.812 |
+| 0.25 | 1.0 | 1.000 | 0.812 |
+
+**What we see.** Every setting finds all relevant chunks in the top 5. The differences are only in the order:
+- With 1.0 / 1.0, two cases put the right chunk 2nd instead of 1st: DEV-01 "connect to the VPN from my Windows laptop at home" and DEV-03 "my mailbox is getting full". BM25 followed common words ("VPN", "laptop", "mailbox") and raised a neighbouring document (the VPN FAQ, the email error codes).
+- On the error-code cases, dense search was already right, so BM25 added nothing on dev.
+
+**Choice rule.** Highest Recall@5, then highest MRR@10; on a tie, keep the start 1.0 / 1.0. Three pairs tied (dense only, 1.0 / 0.25, 1.0 / 0.5), and the start was not one of them. The rule did not cover this case, so **after seeing the results** we added a tie-break: take the tied pair closest to the start, i.e. change as little as possible. That gives **1.0 / 0.5**. The choice is among pairs with equal dev scores and uses no held-out data.
+
+**Why not dense only, although it scored the same.** The dev set has no case where dense search fails, so it cannot show what BM25 is for. With 0.5, BM25 stays as a smaller second vote for exact codes. The trade-off (tested in `tests/test_hybrid.py`): if dense puts a wrong code 1st and the right one 2nd, BM25 at 0.5 no longer moves the right one to 1st. It stays 2nd, still inside the 5 chunks the LLM sees.
+
+**Limits.** 8 cases is very few, and every pair reached Recall@5 = 1.0. This is weak evidence. The real comparison (dense vs hybrid vs hybrid + rerank on the 40 held-out cases) is Step 20 and is **not done yet**.

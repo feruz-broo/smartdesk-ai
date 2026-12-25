@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT / "data" / "kb"
+EVALS_DIR = ROOT / "evals"  # evaluation cases (Step 19) and results
 # The 6 categories used in document metadata (data/manifest.csv).
 KB_CATEGORIES = ("vpn", "wifi", "email", "printers", "passwords", "software")
 
@@ -83,11 +84,13 @@ BM25_B = 0.75  # how much long chunks are penalized (0 = not at all, 1 = fully)
 # reciprocal rank fusion (RRF): score = sum of weight / (RRF_K + rank).
 # k=60 is the value from the original RRF paper and Pinecone's RRF guide.
 # Each search returns HYBRID_CANDIDATES chunks before the merge.
-# Weights 1.0 / 1.0 = both searches count the same; tune only on the 10 dev cases (6c).
+# Weights tuned on the 10 dev cases only (Step 6c, scripts/tune_hybrid.py, 2026-12-25):
+# 1.0 / 1.0 put the right chunk 2nd in 2 of 8 cases (BM25 followed common words);
+# 1.0 / 0.5 ranked all 8 first and keeps BM25 as a smaller second vote for exact codes.
 RRF_K = 60
 HYBRID_CANDIDATES = 20
 HYBRID_DENSE_WEIGHT = 1.0
-HYBRID_SPARSE_WEIGHT = 1.0
+HYBRID_SPARSE_WEIGHT = 0.5
 
 
 # DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
