@@ -73,6 +73,12 @@ SEARCH_TOP_K = 5
 SEARCH_MAX_TOP_K = 25
 SEARCH_MAX_QUERY_CHARS = 1000
 
+# Sparse / BM25 search (Step 6): exact words and error codes (VPN-403 vs SW-403).
+# Built in memory from data/kb, so it is free and needs no key.
+# k1 and b are the usual textbook defaults; tune them only on the 10 dev cases.
+BM25_K1 = 1.5  # how fast repeats of a word stop adding score
+BM25_B = 0.75  # how much long chunks are penalized (0 = not at all, 1 = fully)
+
 
 # DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
 # Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,
