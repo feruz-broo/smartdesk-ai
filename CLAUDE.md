@@ -58,7 +58,7 @@ Target layout (create folders as each step needs them):
 - Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
 - Compare with Pinecone, change nothing: `python scripts/ingest.py --plan [--namespace dev]`
 - Upload to Pinecone (creates the index if missing, embeds only changed chunks): `python scripts/ingest.py --upload [--namespace dev]`
-- Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3] [--mode sparse]` (sparse = BM25, local, no key)
+- Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3] [--mode hybrid|dense|sparse]` (hybrid is the default and what the app uses; sparse = BM25, local, no key)
 - Ask with an answer and citations (one paid DeepSeek call): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (each question is one paid DeepSeek call)
 - Live Vast.ai GPU offers, free and read-only: `python scripts/vast_offers.py [--vram 48] [--csv docs/gpu_offers_snapshot.csv]`
