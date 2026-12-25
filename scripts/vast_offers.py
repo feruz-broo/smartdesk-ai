@@ -109,7 +109,7 @@ def main() -> None:
 
     if args.csv and rows:
         with args.csv.open("w", encoding="utf-8", newline="") as file:
-            writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
         print(f"Saved {len(rows)} rows to {args.csv}")
