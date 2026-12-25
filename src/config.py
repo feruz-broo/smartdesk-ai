@@ -79,6 +79,16 @@ SEARCH_MAX_QUERY_CHARS = 1000
 BM25_K1 = 1.5  # how fast repeats of a word stop adding score
 BM25_B = 0.75  # how much long chunks are penalized (0 = not at all, 1 = fully)
 
+# Hybrid search (Step 6b): dense (Pinecone) + sparse (BM25) merged with
+# reciprocal rank fusion (RRF): score = sum of weight / (RRF_K + rank).
+# k=60 is the value from the original RRF paper and Pinecone's RRF guide.
+# Each search returns HYBRID_CANDIDATES chunks before the merge.
+# Weights 1.0 / 1.0 = both searches count the same; tune only on the 10 dev cases (6c).
+RRF_K = 60
+HYBRID_CANDIDATES = 20
+HYBRID_DENSE_WEIGHT = 1.0
+HYBRID_SPARSE_WEIGHT = 1.0
+
 
 # DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
 # Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,

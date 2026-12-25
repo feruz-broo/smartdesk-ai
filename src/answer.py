@@ -1,7 +1,7 @@
 """Step 3d: simple RAG answer with citations (DeepSeek for now).
 
 Steps:
-1. search_knowledge_base(question) -> top chunks (only ANSWER_MAX_CHUNKS go to the LLM).
+1. hybrid search (dense + BM25, Step 6b) -> top chunks (only ANSWER_MAX_CHUNKS go to the LLM).
 2. No chunks -> "not found" answer, the LLM is not called.
 3. Build the prompt: rules + sources, each marked with its citation ID.
 4. Ask the LLM. It must cite like [KB-VPN-002#000] or reply NOT_FOUND.
@@ -19,7 +19,11 @@ from pydantic import BaseModel
 
 from src import config
 from src.providers.deepseek import ChatResult, chat
-from src.tools.search_knowledge_base import SearchFilters, SearchHit, search_knowledge_base
+from src.tools.search_knowledge_base import (
+    SearchFilters,
+    SearchHit,
+    search_knowledge_base_hybrid,
+)
 
 NOT_FOUND = "NOT_FOUND"
 NOT_FOUND_TEXT = (
@@ -99,7 +103,7 @@ def answer_question(
     filters: SearchFilters | dict | None = None,
     *,
     namespace: str = config.PINECONE_NAMESPACE,
-    search: Search = search_knowledge_base,
+    search: Search = search_knowledge_base_hybrid,
     llm: Llm = chat,
 ) -> Answer:
     """Search, ask the LLM, check citations. `search` and `llm` are for tests."""
