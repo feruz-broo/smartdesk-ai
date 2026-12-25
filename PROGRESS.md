@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-25
 **Current stage:** Week 2: Step 6 (hybrid search) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 7 (rerank and one query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases. Tag `v0.1` still not done
+**Next action:** Step 7 (rerank and one query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases.
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -42,7 +42,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 5. Architecture diagram and comparison of at least 3 GPU offers
   - [x] 5a. Architecture diagram (`docs/architecture.md`, Mermaid): target architecture with built/planned parts marked, what works today, ticket approval sequence, component table
   - [x] 5b. 5 live Vast.ai offers compared (24/32/48/48/80 GB) in `docs/gpu_comparison.md`; real price = GPU + 100 GB disk, download cost counted; `scripts/vast_offers.py` (read-only, no key); nothing rented
-- [ ] Tag `v0.1`
+- [x] Tag `v0.1` (2026-12-25, on `main` after PR #16; also contains Step 6 and the frozen eval cases)
 
 ## Week 2: Advanced agent (`v0.2`)
 
