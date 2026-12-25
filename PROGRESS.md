@@ -88,6 +88,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | Date | Problem | Status |
 |---|---|---|
 | 2026-12-25 | Plan says Qwen Q4 weights ≈ 17.5 GB → 24 GB VRAM. Real `UD-Q4_K_M` files are 35.2 GB (32.8 GiB); even the smallest useful quant (IQ2_M, 24.8 GiB) does not fit 24 GB | solved 2026-12-25: 48 GB GPU class chosen (`docs/gpu_comparison.md`); fits Q4 and Q5 for Step 15 |
+| 2026-12-25 | GPU money (Vast.ai credits, ≈ $5–10) deferred by the student until Week 3 (Step 13). Before that, ask the instructor: (1) budget approval, (2) are GPU credits provided by the course, (3) is a smaller model allowed if needed | open: decide before Step 12 |
 | 2026-12-24 | Sections are small (median 52 tokens, max 169), so chunk sizes 300 and 500 give identical chunks (157). 35 chunks are under 30 tokens. Options: keep, or merge small neighbouring sections up to the size limit | solved 2026-12-24: option B (merge small sections) chosen by the student |
 
 ## Decisions
