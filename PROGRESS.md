@@ -2,9 +2,9 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 **Current stage:** Week 2: Step 6 (hybrid search) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 7 (rerank and one query rewrite). Tag `v0.1` still not done
+**Next action:** Step 7 (rerank and one query rewrite), then re-check BM25 weight and chunk size on the 30 dev cases. Tag `v0.1` still not done
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -71,6 +71,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 - [ ] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
   - [x] 19a. 10 dev + 40 held-out cases in `evals/` (mix from the plan), held-out frozen by fingerprint + test, committed before any tuning
+  - [x] 19a+. 20 more dev cases (DEV-11 ... DEV-30), added after 6c and 2b; now 30 dev + 40 held-out, held-out unchanged
   - [ ] 19b. Upload as a LangSmith dataset
   - [ ] 19c. Student review of the cases
 - [ ] 20. Experiments: RAG, routing, reliability, traffic
@@ -117,6 +118,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Hybrid = dense (Pinecone) + BM25 (local) merged with reciprocal rank fusion, k 60, 20 candidates each, weights 1.0/1.0; the answer and the chat use it | A single hybrid Pinecone index must use `dotproduct` (Pinecone docs), but ours is `cosine`: that would mean a new index and a full re-upload. RRF is free, ignores the different score scales (cosine ≈ 0.1–0.5, BM25 ≈ 1–15), and each search stays testable on its own. Details in `docs/hybrid_search.md` |
 | 2026-12-25 | Evaluation cases in YAML (`evals/dev_cases.yaml`, `evals/heldout_cases.yaml`), checked by Pydantic; held-out frozen by a sha256 fingerprint of the content (`evals/heldout.sha256`) and a test; retrieval metrics use all user turns joined as the query | Readable for the student; comments and formatting can change without breaking the freeze, but any change to a case fails the test. Cases were written by Claude from the KB and include version/obsolete traps, 2 Russian questions, ticket approval/idempotency/isolation and one fault-injection case |
 | 2026-12-25 | RRF weights dense 1.0 / BM25 0.5 | Tuned on 8 dev cases: 1.0/1.0 ranked the right chunk 2nd in 2 cases; 1.0/0.5 ranked all 8 first. Tie-break "closest to the start" added after the first run (documented in `docs/hybrid_search.md`). Weak evidence: every setting had Recall@5 = 1.0 on dev |
+| 2026-12-25 | 30 dev cases instead of 10; BM25 weight 0.5 and chunk size 500 kept until a re-check after Step 7 | On 24 measurable cases the rules now pick weight 0.25 (Recall@5 1.000 vs 0.979, same as dense only) and size 300, but the gaps are one or two cases and Step 7 changes the order again. Details in `docs/hybrid_search.md` and `docs/chunk_size_quality.md` |
 
 ## Work log
 
@@ -143,3 +145,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 6b: hybrid search with RRF, 8 tests | Step 19 (freeze eval cases), then 6c |
 | 2026-12-25 | Step 19a: 50 eval cases frozen; Step 6c: weights tuned on dev (1.0 / 0.5) | Step 7 |
 | 2026-12-25 | Step 2b quality: 300 vs 500 on dev (tie, 500 kept); Step 2 and Step 3 checked off | Step 7 |
+| 2026-12-25 | 20 dev cases added (30 total); weights and chunk size re-checked, settings unchanged | Step 7, then re-check both settings |

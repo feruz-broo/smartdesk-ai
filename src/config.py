@@ -28,7 +28,8 @@ CHUNK_OVERLAP_RATIO = 0.12
 # The two settings compared in Step 2 (scripts/compare_chunking.py).
 CHUNK_SIZES_TO_COMPARE = (300, 500)
 
-# Current choice, confirmed 2026-12-25: 300 and 500 tie on the dev cases (docs/chunk_size_quality.md).
+# Current choice: 300 and 500 tied on the first 10 dev cases; on 30 cases 300 was
+# slightly ahead. Kept at 500 until the re-check after Step 7 (docs/chunk_size_quality.md).
 CHUNK_SIZE_TOKENS = 500
 
 
@@ -76,7 +77,7 @@ SEARCH_MAX_QUERY_CHARS = 1000
 
 # Sparse / BM25 search (Step 6): exact words and error codes (VPN-403 vs SW-403).
 # Built in memory from data/kb, so it is free and needs no key.
-# k1 and b are the usual textbook defaults; tune them only on the 10 dev cases.
+# k1 and b are the usual textbook defaults; tune them only on the dev cases.
 BM25_K1 = 1.5  # how fast repeats of a word stop adding score
 BM25_B = 0.75  # how much long chunks are penalized (0 = not at all, 1 = fully)
 
@@ -84,9 +85,10 @@ BM25_B = 0.75  # how much long chunks are penalized (0 = not at all, 1 = fully)
 # reciprocal rank fusion (RRF): score = sum of weight / (RRF_K + rank).
 # k=60 is the value from the original RRF paper and Pinecone's RRF guide.
 # Each search returns HYBRID_CANDIDATES chunks before the merge.
-# Weights tuned on the 10 dev cases only (Step 6c, scripts/tune_hybrid.py, 2026-12-25):
+# Weights tuned on the first 10 dev cases only (Step 6c, scripts/tune_hybrid.py, 2026-12-25):
 # 1.0 / 1.0 put the right chunk 2nd in 2 of 8 cases (BM25 followed common words);
 # 1.0 / 0.5 ranked all 8 first and keeps BM25 as a smaller second vote for exact codes.
+# On 30 dev cases 1.0 / 0.25 was slightly better; re-check after Step 7 (docs/hybrid_search.md).
 RRF_K = 60
 HYBRID_CANDIDATES = 20
 HYBRID_DENSE_WEIGHT = 1.0

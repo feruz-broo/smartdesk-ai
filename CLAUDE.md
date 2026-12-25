@@ -16,7 +16,7 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
   - Anything other than a clear "yes" means stop. One approval never covers a later action.
   - Applies to: deleting the project, a folder or several files; rewriting or restructuring a large part of the code; deleting the GitHub repository or a branch; force-push, `git reset --hard` or other history rewrites; deleting a database or Pinecone index/namespace.
   - Small edits and new files for the current step do not need this.
-- **Do not tune on held-out questions.** Use only the 10 dev cases; the 40 held-out cases are frozen before tuning.
+- **Do not tune on held-out questions.** Use only the 30 dev cases; the 40 held-out cases are frozen before tuning.
 
 ## Where things are
 

@@ -81,3 +81,25 @@ The order of work, visible in Git:
 **Why not dense only, although it scored the same.** The dev set has no case where dense search fails, so it cannot show what BM25 is for. With 0.5, BM25 stays as a smaller second vote for exact codes. The trade-off (tested in `tests/test_hybrid.py`): if dense puts a wrong code 1st and the right one 2nd, BM25 at 0.5 no longer moves the right one to 1st. It stays 2nd, still inside the 5 chunks the LLM sees.
 
 **Limits.** 8 cases is very few, and every pair reached Recall@5 = 1.0. This is weak evidence. The real comparison (dense vs hybrid vs hybrid + rerank on the 40 held-out cases) is Step 20 and is **not done yet**.
+
+## Re-check on 30 dev cases (2026-12-25)
+
+20 dev cases (DEV-11 ... DEV-30) were added after the weights above were chosen, because 10 cases could not separate the settings. 24 of the 30 have relevant chunks. Real run with the same script and rule (`evals/results/hybrid_weights_dev30.csv`):
+
+| Dense | Sparse | Recall@5 | MRR@10 |
+|---|---|---|---|
+| 1.0 | 0.0 (dense only) | 1.000 | 0.938 |
+| 0.0 (BM25 only) | 1.0 | 0.938 | 0.646 |
+| 1.0 | 0.25 (picked by the rule) | 1.000 | 0.938 |
+| **1.0** | **0.5 (in use)** | **0.979** | **0.917** |
+| 1.0 | 0.75 | 0.979 | 0.896 |
+| 1.0 | 1.0 | 0.979 | 0.854 |
+| 0.75 | 1.0 | 0.979 | 0.812 |
+| 0.5 | 1.0 | 0.979 | 0.799 |
+| 0.25 | 1.0 | 0.979 | 0.736 |
+
+- **0.5 is no longer the best pair.** It loses to 0.25 on two cases. DEV-12 (contractor VPN access): the second relevant chunk, KB-VPN-001, leaves the top 5. DEV-19 (`MAIL-AUTH-01`): the right chunk is 2nd instead of 1st.
+- **BM25 has not shown a benefit on dev.** 1.0 / 0.25 scores the same as dense only.
+- **Outdated documents still come first** in DEV-11 (password policy v1) and DEV-15 (printer by IP, 2021), with both 0.25 and 0.5. A version filter (Step 7) should address this.
+
+**Decision: keep 1.0 / 0.5 for now, although the rule picks 0.25.** The gap is two cases, and Step 7 (rerank, version filter) will change the order again. The weights must be re-checked after Step 7; that is **not done yet**.

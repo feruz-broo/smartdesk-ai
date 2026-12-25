@@ -1,6 +1,6 @@
 """Evaluation cases (Step 19): load, check, and keep the held-out set frozen.
 
-- evals/dev_cases.yaml: 10 DEV cases, the only ones allowed for tuning.
+- evals/dev_cases.yaml: 30 DEV cases, the only ones allowed for tuning.
 - evals/heldout_cases.yaml: 40 HELD-OUT cases, frozen before any tuning.
 
 "Frozen" means: the fingerprint (sha256) of the held-out cases is stored in

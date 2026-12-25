@@ -9,8 +9,17 @@ from src.eval_metrics import recall_at_k, reciprocal_rank_at_k
 from src.retrieval.sparse import load_kb_records
 
 
-def test_dev_has_10_cases():
-    assert len(load_cases("dev")) == 10
+def test_dev_has_30_cases_with_the_planned_mix():
+    """10 original + 20 added after Step 6c (see the note before DEV-11)."""
+    kinds = Counter(case.kind for case in load_cases("dev"))
+    assert kinds == {
+        "normal": 9,
+        "error_code": 7,
+        "multi_turn": 4,
+        "ambiguous": 3,
+        "ticket": 3,
+        "adversarial": 4,
+    }
 
 
 def test_heldout_mix_matches_the_plan():
@@ -27,7 +36,7 @@ def test_heldout_mix_matches_the_plan():
 
 def test_ids_are_unique_across_splits():
     ids = [c.id for split in ("dev", "heldout") for c in load_cases(split)]
-    assert len(ids) == len(set(ids)) == 50
+    assert len(ids) == len(set(ids)) == 70
 
 
 def test_relevant_chunks_exist_in_the_knowledge_base():
