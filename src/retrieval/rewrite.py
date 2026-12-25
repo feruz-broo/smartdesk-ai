@@ -66,6 +66,19 @@ def check_rewrite(question: str, reply: str) -> str | None:
     return " ".join([query, *lost])
 
 
+def rewrite_query(
+    question: str, llm: Callable[[list[dict]], ChatResult]
+) -> tuple[str | None, Usage]:
+    """One LLM call: the new query (None if it is not usable) and its token usage."""
+    reply = llm(
+        [
+            {"role": "system", "content": REWRITE_PROMPT},
+            {"role": "user", "content": question},
+        ]
+    )
+    return check_rewrite(question, reply.text), reply.usage
+
+
 def find_evidence(
     question: str,
     search: Callable[[str], SearchResult],
@@ -77,24 +90,18 @@ def find_evidence(
         return Evidence(first, weak=False)
 
     try:
-        reply = llm(
-            [
-                {"role": "system", "content": REWRITE_PROMPT},
-                {"role": "user", "content": first.query},
-            ]
-        )
+        query, usage = rewrite_query(first.query, llm)
     except OpenAIError:
         return Evidence(first, weak=True)  # the rewrite only helps; go on without it
-    query = check_rewrite(first.query, reply.text)
     if query is None:
-        return Evidence(first, weak=True, usage=reply.usage)
+        return Evidence(first, weak=True, usage=usage)
 
     second = search(query)
     return Evidence(
         result=second if is_better(second, first) else first,
         weak=is_weak(first) and is_weak(second),
         rewritten_query=query,
-        usage=reply.usage,
+        usage=usage,
     )
 
 

@@ -1,0 +1,66 @@
+# LangGraph graph (Step 8)
+
+The graph decides what happens with each message. Diagram drawn from the code:
+[graph_diagram.md](graph_diagram.md) (a test fails if it no longer matches).
+
+Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices),
+`src/graph/prompts.py` (prompts and reply schemas), `src/graph/build.py` (edges, checkpointer),
+`src/chat.py` (runs the graph for one user and chat).
+
+## Paths
+
+| Message | Path |
+|---|---|
+| IT question | classify → retrieve → assess → router → generate → validate → finish |
+| IT question, weak evidence | ... assess → rewrite → retrieve → assess → router ... (once) |
+| Nothing found | ... assess → finish: "not found", no answer call |
+| "Is the VPN down?" | classify → service_status → finish (no second LLM call) |
+| "Open a ticket" | classify → ticket_draft → approval (**stops here**) → create_ticket or finish |
+| "Show T-000001" | classify → ticket_lookup → finish (own tickets only) |
+| Unclear / not IT | classify → finish: a clarifying question / a refusal |
+| Error, timeout or limit | any step → recover → finish |
+
+## How approval works
+
+1. `ticket_draft` prepares a draft and fixes its idempotency key. Nothing is saved to the ticket database.
+2. `approval` calls `interrupt()`: the graph stops and its state is stored in SQLite.
+3. Only the Approve button sends `{"decision": "approve", "idempotency_key": <this draft>}`.
+   Any other value is a rejection. Writing "yes, approve" in the chat does nothing.
+4. `create_ticket` checks `approval_state == "approved"` again. The key is UNIQUE in the database,
+   so a repeated run returns the same ticket.
+
+## Limits per turn
+
+| Limit | Value | Where |
+|---|---|---|
+| Query rewrites | 1 | `spend()` |
+| Provider fallbacks | 1 | `spend()` |
+| Read calls (searches, status, ticket lookup) | 2 | `spend()` |
+| Writes | 1 | `spend()` |
+| Time / cost | 90 s / $0.01 | `check_budget()` before searches and LLM calls |
+| Nodes per run | 20 | LangGraph `recursion_limit` |
+
+## Choices
+
+- **Structured JSON instead of native tool calling.** The LLM returns an intent, Pydantic checks it,
+  the code picks the next node. An unreadable reply means "knowledge": search only, nothing is written.
+- **Memory:** the last 6 messages (500 characters each) go to `classify`, which turns "How do I register
+  it?" into a full question. That question is used for the first search; it does not count as the one
+  rewrite. A query with an error code nobody mentioned is refused.
+- **No automatic category filter:** a wrong guess would hide the right document, and it was not measured.
+- **Identity:** `user_id` and `thread_id` are random and live in Streamlit's `session_state`.
+  A chat opened with another `user_id` is refused.
+
+## Not done yet, known limits
+
+- **Not run with the real DeepSeek yet.** Tests use a fake LLM, so the quality of the intents, of the
+  questions built from memory and of the ticket drafts is unknown.
+- Only one provider exists. The fallback path is tested with fake providers; routing rules come in Step 14.
+- The time budget is checked between calls. A call that has started can run until its own timeout, so a
+  turn can last longer than 90 seconds.
+- A browser page reload starts as a new user, so older chats and tickets are not reachable from the UI.
+  They stay in SQLite; real sign-in belongs to Step 18.
+- A ticket request does not search the knowledge base, so urgent advice (DEV-26: "change your password
+  now") is not shown with the draft.
+- Fixed texts (refusal, "not found", status) are in English only.
+- `scripts/ask.py` still uses the simple path from Step 3 without the graph.
