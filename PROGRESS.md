@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Step 4 done; next is Step 5
-**Next action:** try the chat (`streamlit run app.py`), then Step 5 (architecture diagram, 3 GPU offers)
+**Current stage:** Step 5, week 1 documents
+**Next action:** Step 5b: compare at least 3 Vast.ai GPU offers (no rental), then tag `v0.1`
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -40,6 +40,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; run once by the student with real DeepSeek (VPN-403 question: correct answer citing KB-VPN-002#000, 2174/173 tokens)
 - [x] 4. Basic Streamlit chat: `app.py` (UI only) + `src/chat.py`; `st.chat_message`, `st.chat_input` (max 1000 chars), history in `st.session_state`, "New chat" button, sources and session cost shown; 7 tests incl. Streamlit `AppTest`. Each question is answered on its own (no memory yet, comes in Step 8)
 - [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
+  - [x] 5a. Architecture diagram (`docs/architecture.md`, Mermaid): target architecture with built/planned parts marked, what works today, ticket approval sequence, component table
+  - [ ] 5b. Comparison of at least 3 Vast.ai GPU offers: not done
 - [ ] Tag `v0.1`
 
 ## Week 2: Advanced agent (`v0.2`)
@@ -121,3 +123,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Step 3d: simple answer with citations (`src/answer.py`, `src/providers/deepseek.py`, `scripts/ask.py`), tested with fakes | Step 3b: create index, first upload to `dev`, then try search and answer for real |
 | 2026-12-24 | Step 3b: index created, 33 chunks in `dev` (~9.2k embedding tokens, free); real search checked | Try `ask.py` with DeepSeek, then Step 4 |
 | 2026-12-24 | Step 4: Streamlit chat with history and "New chat" | Step 5: architecture diagram, GPU comparison |
+| 2026-12-25 | Step 5a: architecture diagram | Step 5b: GPU comparison |
