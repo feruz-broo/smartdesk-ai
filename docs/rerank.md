@@ -60,8 +60,34 @@ The right chunk moved from 2nd to 1st place in DEV-03, DEV-11 and DEV-15; no cas
 - An outdated line inside a `current` document is not caught: KB-VPN-003 still says a VPN session lasts 24 hours, and KB-PWD-005 still says 5 attempts / 15 minutes. The correct values are 12 hours and 10 attempts / 30 minutes.
 - Held-out case HO-24 lists the obsolete KB-WIFI-005 as a relevant chunk, so the app will lose recall there. The case stays frozen and the filter was not changed for it.
 
+## One rewritten query (Step 7c)
+
+Code: `src/retrieval/rewrite.py`, used by `answer_question`.
+
+1. If the best chunk scores below 0.25 (or nothing is found), the evidence is weak.
+2. DeepSeek rewrites the question once as a short English search query.
+3. The app searches again and keeps the result whose best chunk scores higher.
+4. The answer is given to the user's own question, not to the rewritten one.
+
+**At most one rewrite.** The code has no loop, and a test checks it. A question therefore costs at most 2 DeepSeek calls, 2 rerank requests and 2 searches.
+
+**Checks on the LLM's reply.** A rewrite with an error code the user did not mention is rejected, and a lost code is put back. If the rewrite call fails, the first result is used. If the reranker is unavailable, its scores are missing, so only an empty result counts as weak.
+
+**Why 0.25** (`scripts/eval_evidence.py`, `evals/results/evidence_dev.csv`, 2026-12-25). The limit was chosen after looking at the scores of the 30 dev cases:
+
+| Dev cases | Below 0.25 |
+|---|---|
+| no answer in the knowledge base (6) | 5: DEV-08, 10, 25, 28, 30 |
+| answer in the knowledge base (24) | 2: DEV-15, 29 |
+
+- In DEV-15 and DEV-29 the right document is already first, so there the rewrite is only an extra cost.
+- DEV-24 ("I got an error code.") scores 0.63 and is not caught. Asking back is the job of the `classify` node (Step 8).
+- The nearest scores are 0.248 and 0.273, so the limit is not robust.
+
+**Benefit not measured.** The dev cases have no question where the first search misses the document, so they cannot show an improvement in Recall@5. The rewrite was tested only with fakes; no real DeepSeek call was made.
+
 ## Not done yet
 
-- One query rewrite when the evidence is weak (Step 7c).
+- A real test of the query rewrite with DeepSeek (paid).
 - Re-checking the BM25 weight and chunk size after Step 7.
 - Dense vs hybrid vs hybrid + rerank on the 40 held-out cases, with answer quality (Step 20).

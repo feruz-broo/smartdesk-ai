@@ -4,7 +4,8 @@ Run from the project root (needs PINECONE_API_KEY, DEEPSEEK_API_KEY and the inde
     python scripts/ask.py "How do I fix VPN error 403?"
     python scripts/ask.py "Printer shows paper jam" --category printers
 
-Each run is one paid DeepSeek call (about $0.001 or less).
+Each run is one paid DeepSeek call, or two if the question had to be rewritten
+(about $0.001 or less).
 """
 
 import argparse
@@ -35,6 +36,8 @@ def main() -> None:
         sys.exit(f"Cannot answer: {error}")
 
     print(answer.text)
+    if answer.rewritten_query:
+        print(f"\nSecond search with: {answer.rewritten_query}")
     print(f"\nCitations: {', '.join(answer.citations) or '-'}")
     if answer.invalid_citations:
         print(f"Removed (not retrieved): {', '.join(answer.invalid_citations)}")

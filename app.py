@@ -3,7 +3,8 @@
 Run from the project root:
     streamlit run app.py
 
-Each question is one paid DeepSeek call (about $0.001 or less).
+Each question is one paid DeepSeek call, or two if it had to be rewritten
+(about $0.001 or less).
 """
 
 import streamlit as st

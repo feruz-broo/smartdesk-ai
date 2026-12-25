@@ -2,8 +2,9 @@
 
 Steps:
 1. hybrid search finds 20 candidates, a reranker orders them (Steps 6b, 7);
-   only the top ANSWER_MAX_CHUNKS go to the LLM.
-2. No chunks -> "not found" answer, the LLM is not called.
+   only the top ANSWER_MAX_CHUNKS go to the LLM. Weak evidence -> the question is
+   rewritten and searched ONE more time (Step 7c, src/retrieval/rewrite.py).
+2. Still no chunks -> "not found" answer, the LLM is not asked for one.
 3. Build the prompt: rules + sources, each marked with its citation ID.
 4. Ask the LLM. It must cite like [KB-VPN-002#000] or reply NOT_FOUND.
 5. Check citations in code: IDs that were not retrieved are removed.
@@ -20,6 +21,7 @@ from pydantic import BaseModel
 
 from src import config
 from src.providers.deepseek import ChatResult, chat
+from src.retrieval.rewrite import find_evidence
 from src.tools.search_knowledge_base import (
     SearchFilters,
     SearchHit,
@@ -63,7 +65,9 @@ class Answer(BaseModel):
     model: str = ""
     prompt_tokens: int = 0
     completion_tokens: int = 0
-    cost_usd: float = 0.0
+    cost_usd: float = 0.0  # all LLM calls of this question together
+    rewritten_query: str | None = None  # set if a second search was made
+    weak_evidence: bool = False  # even the best chunk scored low
 
 
 def format_sources(hits: list[SearchHit]) -> str:
@@ -108,24 +112,34 @@ def answer_question(
     llm: Llm = chat,
 ) -> Answer:
     """Search, ask the LLM, check citations. `search` and `llm` are for tests."""
-    result = search(question, filters, config.ANSWER_MAX_CHUNKS, namespace=namespace)
-    hits = result.hits[: config.ANSWER_MAX_CHUNKS]
+    evidence = find_evidence(
+        question,
+        lambda query: search(query, filters, config.ANSWER_MAX_CHUNKS, namespace=namespace),
+        llm,
+    )
+    question = question.strip()  # the user's words, never the rewritten query
+    hits = evidence.result.hits[: config.ANSWER_MAX_CHUNKS]
     answer = Answer(
-        question=result.query,
+        question=question,
         text=NOT_FOUND_TEXT,
         found=False,
         citations=[],
         invalid_citations=[],
         chunks_used=[hit.citation_id for hit in hits],
+        prompt_tokens=evidence.usage.prompt_tokens,
+        completion_tokens=evidence.usage.completion_tokens,
+        cost_usd=evidence.usage.cost_usd,
+        rewritten_query=evidence.rewritten_query,
+        weak_evidence=evidence.weak,
     )
     if not hits:
-        return answer  # nothing to answer from: no LLM call
+        return answer  # nothing to answer from
 
-    reply = llm(build_messages(result.query, hits))
+    reply = llm(build_messages(question, hits))
     answer.model = reply.model
-    answer.prompt_tokens = reply.usage.prompt_tokens
-    answer.completion_tokens = reply.usage.completion_tokens
-    answer.cost_usd = reply.usage.cost_usd
+    answer.prompt_tokens += reply.usage.prompt_tokens
+    answer.completion_tokens += reply.usage.completion_tokens
+    answer.cost_usd += reply.usage.cost_usd
 
     if reply.text.startswith(NOT_FOUND):
         return answer
