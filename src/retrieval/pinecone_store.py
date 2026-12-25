@@ -64,14 +64,17 @@ class PineconeStore:
         self.index.delete(ids=ids, namespace=namespace, timeout=self.timeout)
 
 
-def open_client():
-    """Pinecone client (index access and the embedding model). Needs PINECONE_API_KEY in .env."""
+def open_client(**options):
+    """Pinecone client (index, embedding, rerank). Needs PINECONE_API_KEY in .env.
+
+    `options` go to the client, e.g. timeout=10.
+    """
     from pinecone import Pinecone
 
     key = config.get_secrets().pinecone_api_key.get_secret_value()
     if not key:
         raise RuntimeError("PINECONE_API_KEY is empty: put it in .env (see .env.example)")
-    return Pinecone(api_key=key)
+    return Pinecone(api_key=key, **options)
 
 
 def open_index(client=None):

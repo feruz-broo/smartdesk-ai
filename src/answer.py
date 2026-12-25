@@ -1,7 +1,8 @@
 """Step 3d: simple RAG answer with citations (DeepSeek for now).
 
 Steps:
-1. hybrid search (dense + BM25, Step 6b) -> top chunks (only ANSWER_MAX_CHUNKS go to the LLM).
+1. hybrid search finds 20 candidates, a reranker orders them (Steps 6b, 7);
+   only the top ANSWER_MAX_CHUNKS go to the LLM.
 2. No chunks -> "not found" answer, the LLM is not called.
 3. Build the prompt: rules + sources, each marked with its citation ID.
 4. Ask the LLM. It must cite like [KB-VPN-002#000] or reply NOT_FOUND.
@@ -22,7 +23,7 @@ from src.providers.deepseek import ChatResult, chat
 from src.tools.search_knowledge_base import (
     SearchFilters,
     SearchHit,
-    search_knowledge_base_hybrid,
+    search_knowledge_base_reranked,
 )
 
 NOT_FOUND = "NOT_FOUND"
@@ -103,7 +104,7 @@ def answer_question(
     filters: SearchFilters | dict | None = None,
     *,
     namespace: str = config.PINECONE_NAMESPACE,
-    search: Search = search_knowledge_base_hybrid,
+    search: Search = search_knowledge_base_reranked,
     llm: Llm = chat,
 ) -> Answer:
     """Search, ask the LLM, check citations. `search` and `llm` are for tests."""
