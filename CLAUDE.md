@@ -60,7 +60,7 @@ Target layout (create folders as each step needs them):
 - Upload to Pinecone (creates the index if missing, embeds only changed chunks): `python scripts/ingest.py --upload [--namespace dev]`
 - Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3]`
 - Ask with an answer and citations (one paid DeepSeek call): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
-- Run (after step 4 of the plan): `streamlit run app.py`
+- Run the chat: `streamlit run app.py` (each question is one paid DeepSeek call)
 
 ## Code conventions
 

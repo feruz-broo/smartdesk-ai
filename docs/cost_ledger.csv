@@ -1,2 +1,3 @@
 date,service,config,quantity,unit_rate,subtotal,purpose,evidence
 2026-12-24,Pinecone,Starter (free) serverless index smartdesk-kb; llama-text-embed-v2,9155,0,0,Step 3b first upload: 33 chunks embedded into namespace dev,scripts/ingest.py --upload output (free plan includes 5M embedding tokens/month)
+2026-12-24,DeepSeek,deepseek-flash (thinking off); peak prices $0.30 in / $1.20 out per 1M,2174 in + 173 out tokens,see config,0.00086,Step 3d first real answer (VPN-403 question) run by the student,scripts/ask.py output in the student's terminal (upper bound at peak price)

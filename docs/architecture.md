@@ -1,0 +1,150 @@
+# Architecture: SmartDesk AI
+
+Step 5 of [Smart_desk.md](../Smart_desk.md). GitHub draws the diagrams below from the Mermaid text.
+
+**Green** = built and checked. **Grey, dashed** = planned; the step number shows when it comes.
+In Step 8 the graph part will also be exported from code (`graph.get_graph().draw_mermaid()`), so it cannot drift from the real graph.
+
+## 1. Target architecture
+
+```mermaid
+flowchart TB
+    user(["User in a browser"])
+
+    subgraph ui["Streamlit: app.py"]
+        chat["Chat UI<br/>history, New chat,<br/>Approve / Reject buttons"]
+    end
+
+    subgraph lg["LangGraph: src/graph/"]
+        classify["classify<br/>check input, find intent"]
+        retrieve["retrieve → assess<br/>enough evidence? max 1 query rewrite"]
+        router{"router<br/>rule-based model choice"}
+        generate["generate → validate<br/>cite only retrieved chunk IDs"]
+        draft["ticket_draft"]
+        approval[["approval<br/>interrupt(): wait for the user"]]
+        finish["end / recover<br/>answer, sources, metrics, errors"]
+    end
+
+    subgraph providers["LLM providers: src/providers/"]
+        qwen["Qwen GGUF<br/>llama.cpp on a Vast.ai GPU<br/>API key + HTTPS"]
+        deepseek["DeepSeek API<br/>deepseek-flash"]
+    end
+
+    subgraph tools["Tools: src/tools/"]
+        search["search_knowledge_base"]
+        status["lookup_service_status"]
+        create["create_ticket<br/>idempotency key: no duplicates"]
+        getticket["get_ticket<br/>own tickets only"]
+    end
+
+    pinecone[("Pinecone index smartdesk-kb<br/>namespaces dev / test<br/>hybrid search + rerank")]
+    statusfile[("data/service_status.json")]
+    sqlite[("SQLite<br/>tickets + graph checkpoints")]
+    langsmith["LangSmith<br/>traces, secrets redacted"]
+
+    subgraph offline["Offline: scripts/ingest.py"]
+        kb["data/kb/*.md<br/>32 synthetic documents"] --> ingest["chunk → hash → embed<br/>llama-text-embed-v2"]
+    end
+
+    user <--> chat
+    chat <--> classify
+    classify -->|"knowledge"| retrieve
+    classify -->|"status"| status
+    classify -->|"ticket"| draft
+    classify -->|"unclear / out of scope"| finish
+    classify -->|"my ticket?"| getticket
+    retrieve --> search
+    search --> pinecone
+    status --> statusfile
+    retrieve --> router
+    router --> generate
+    generate <-->|"chosen model"| qwen
+    generate <-->|"chosen model"| deepseek
+    qwen -.->|"error or timeout: 1 fallback"| deepseek
+    generate --> finish
+    draft --> approval
+    approval -->|"approved, once"| create
+    approval -->|"rejected"| finish
+    create --> sqlite
+    getticket --> sqlite
+    approval -.->|"checkpoint: state saved while waiting"| sqlite
+    finish -.->|"trace of the whole run"| langsmith
+    ingest --> pinecone
+
+    classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
+    classDef planned fill:#f2f2f2,stroke:#888,stroke-dasharray:5 4,color:#444
+    class chat,search,pinecone,deepseek,kb,ingest done
+    class classify,retrieve,router,generate,draft,approval,finish,qwen,status,create,getticket,statusfile,sqlite,langsmith planned
+```
+
+Notes:
+- The graph saves a checkpoint to SQLite after every node (memory between turns); LangSmith traces every node. Only one arrow of each is drawn to keep the picture readable.
+- `data/service_status.json` already exists (Step 1c); the tool that reads it comes in Step 9.
+- Pinecone is green for dense search; hybrid search and rerank come in Steps 6–7.
+- The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn (Step 14).
+
+## 2. What works today (after Step 4)
+
+No LangGraph yet: one straight path, each question answered on its own.
+
+```mermaid
+flowchart LR
+    user(["User"]) --> app["app.py<br/>Streamlit chat"]
+    app --> chatpy["src/chat.py<br/>reply, errors, cost"]
+    chatpy --> answer["src/answer.py<br/>prompt + citation check"]
+    answer --> search["search_knowledge_base<br/>top 5 chunks"]
+    search --> pinecone[("Pinecone<br/>namespace dev, 33 chunks")]
+    answer --> deepseek["DeepSeek API<br/>deepseek-flash"]
+    answer --> app
+
+    classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
+    class app,chatpy,answer,search,pinecone,deepseek done
+```
+
+## 3. Ticket with approval (Step 8–9)
+
+The approval rule is enforced by code, not by the LLM: `create_ticket` can only run after the graph resumes with "approve".
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant S as Streamlit
+    participant G as LangGraph
+    participant DB as SQLite
+
+    U->>S: "Create a ticket: VPN still fails"
+    S->>G: run(thread_id, message)
+    G->>G: classify → ticket_draft
+    G-->>S: interrupt(): draft for approval
+    S-->>U: shows draft + Approve / Reject
+    alt Approve
+        U->>S: Approve
+        S->>G: resume("approve")
+        G->>DB: create_ticket(..., idempotency_key)
+        DB-->>G: ticket ID (same key again = same ticket, no duplicate)
+        G-->>S: "Ticket T-… created"
+    else Reject
+        U->>S: Reject
+        S->>G: resume("reject")
+        G-->>S: "No ticket created"
+    end
+```
+
+## 4. Components
+
+| Component | Role | Where | Status |
+|---|---|---|---|
+| Streamlit | chat UI only, no business logic | `app.py`, `src/chat.py` | done (Step 4) |
+| LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | planned (Step 8) |
+| Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | planned (Step 14) |
+| Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
+| DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | simple client done (Step 3d); common interface in Step 10 |
+| Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense search done (Step 3); hybrid + rerank in Steps 6–7 |
+| Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | search done (Step 3c); others in Step 9 |
+| SQLite | tickets and graph checkpoints | local file, not in Git | planned (Steps 8–9) |
+| LangSmith | traces of every run, secrets redacted | settings in `src/config.py` | planned (Step 17) |
+| Ingestion | chunk, hash, embed, sync | `scripts/ingest.py`, `src/retrieval/` | done (Steps 2–3b) |
+
+## 5. Limits per user turn (from CLAUDE.md)
+
+1 query rewrite, 1 provider fallback, 2 read-tool calls, 1 approved write; a timeout on every external call; 3–6 chunks sent to the LLM.

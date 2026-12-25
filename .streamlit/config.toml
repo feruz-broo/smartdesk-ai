@@ -1,0 +1,3 @@
+# Streamlit settings (no secrets here: keys go to .env or Streamlit Secrets).
+[browser]
+gatherUsageStats = false
