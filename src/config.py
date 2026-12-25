@@ -28,7 +28,7 @@ CHUNK_OVERLAP_RATIO = 0.12
 # The two settings compared in Step 2 (scripts/compare_chunking.py).
 CHUNK_SIZES_TO_COMPARE = (300, 500)
 
-# Current choice. Provisional: confirm with retrieval quality (Recall@5) in Step 3.
+# Current choice, confirmed 2026-12-25: 300 and 500 tie on the dev cases (docs/chunk_size_quality.md).
 CHUNK_SIZE_TOKENS = 500
 
 

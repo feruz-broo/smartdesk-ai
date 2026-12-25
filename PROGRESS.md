@@ -26,14 +26,14 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 1a. Knowledge base: 32 documents in `data/kb/`, conflicts listed in `data/README.md`
 - [x] 1b. `data/manifest.csv` (32 rows, built by `scripts/build_manifest.py`)
 - [x] 1c. `data/service_status.json` (6 services, 4 status types)
-- [ ] 2. Ingestion script; two chunk sizes tested
+- [x] 2. Ingestion script; two chunk sizes tested
   - [x] 2a. Read → normalize → split by headings → split by tokens → merge small sections (`src/retrieval/chunking.py`, 15 tests)
   - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
-  - [ ] 2b-quality. Recall@5 / MRR@10 for 300 vs 500: not done, needs Pinecone (Step 3) and dev questions
+  - [x] 2b-quality. Recall@5 / MRR@10 for 300 vs 500 on the dev cases (`scripts/eval_chunk_sizes.py`, `docs/chunk_size_quality.md`): a tie (1.0 / 1.0 for both), 500 kept; 300 sends ~32% fewer tokens. 300 chunks uploaded to namespace `test` with the student's approval
   - [x] 2c. Chunk metadata (9 fields from the plan), deterministic IDs `KB-VPN-002#000`, content hash (`src/retrieval/metadata.py`)
   - [x] 2d. Sync logic: deterministic IDs, batch upsert, skip unchanged (by hash), delete stale (`src/retrieval/sync.py`, `src/retrieval/pinecone_store.py`, tested with fakes). Real upload to Pinecone: not done, needs the embedding model and index (Step 3)
   - [x] 2e. Separate namespaces `dev` and `test`: only these two are allowed (`config.validate_namespace`), `--namespace` in `ingest.py`; tested with fakes. Not filled yet (Step 3)
-- [ ] 3. Basic dense RAG with citations
+- [x] 3. Basic dense RAG with citations
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
   - [x] 3b. Index `smartdesk-kb` created (serverless aws us-east-1, 1024, cosine, deletion protection on); 33 chunks uploaded to `dev` with `ingest.py --upload`; re-run plan shows unchanged 33; real searches return the right documents first
   - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Checked on real Pinecone after 3b
@@ -109,6 +109,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Embedding model `llama-text-embed-v2` (Pinecone hosted), dimension 1024, metric cosine, truncate NONE; chosen by the student | Free on Starter up to 5M tokens/month (corpus ≈ 9.2k tokens per full upload) and Starter blocks instead of billing; 2048-token input fits 600-token chunks (multilingual-e5-large allows 507); no new API key; sparse model and reranker in the same service for steps 6–7. Alternatives checked: multilingual-e5-large ($0.08/1M), OpenAI text-embedding-3-small ($0.02/1M, new key). Quality to be confirmed with Recall@5 on dev questions |
 | 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
+| 2026-12-25 | Chunk size 500 confirmed | Dev cases: 300 and 500 both Recall@5 1.0 / MRR@10 1.0 (by document); the rule fixed before the run keeps 500 on a tie. 300 would send ~32% fewer tokens (≈ $0.00014 less per answer); reconsider after Step 20 |
 | 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
 | 2026-12-25 | GPU: one 48 GB card, on-demand; first choice the cheapest 48 GB offer by real price (Quadro RTX 8000 $0.296/h at the snapshot), else RTX A6000; exact machine chosen at rental time | Smallest class that runs Q4_K_M and Q5_K_M fully on the GPU (Step 15 needs the same hardware); costs about the same as a 24 GB 3090 that would need slow CPU offload; 80 GB is 3× the price. Estimate ≈ 16 GPU hours ≈ $5–10 |
 | 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
@@ -141,3 +142,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 6a: sparse/BM25 search, 10 tests | Step 6b: fusion choice |
 | 2026-12-25 | Step 6b: hybrid search with RRF, 8 tests | Step 19 (freeze eval cases), then 6c |
 | 2026-12-25 | Step 19a: 50 eval cases frozen; Step 6c: weights tuned on dev (1.0 / 0.5) | Step 7 |
+| 2026-12-25 | Step 2b quality: 300 vs 500 on dev (tie, 500 kept); Step 2 and Step 3 checked off | Step 7 |
