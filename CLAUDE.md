@@ -61,6 +61,7 @@ Target layout (create folders as each step needs them):
 - Try search: `python scripts/search.py "VPN-403 error" [--category vpn] [--top-k 3]`
 - Ask with an answer and citations (one paid DeepSeek call): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (each question is one paid DeepSeek call)
+- Live Vast.ai GPU offers, free and read-only: `python scripts/vast_offers.py [--vram 48] [--csv docs/gpu_offers_snapshot.csv]`
 
 ## Code conventions
 
