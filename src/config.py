@@ -97,6 +97,14 @@ ANSWER_MAX_CHUNKS = 5
 # Chat UI (Step 4): a very long question costs more tokens, so cap its length.
 CHAT_MAX_QUESTION_CHARS = 1000
 
+# Qwen on Vast.ai (Step 5b: GPU choice). Sizes from the Hugging Face API, 2026-12-25.
+QWEN_GGUF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"
+QWEN_GGUF_SIZE_GB = {"UD-Q4_K_M": 35.18, "UD-Q5_K_M": 42.38, "UD-Q6_K": 50.95}
+VAST_SEARCH_URL = "https://console.vast.ai/api/v0/bundles/"  # public offer search, no key
+VAST_TIMEOUT_SECONDS = 30.0
+VAST_DISK_GB = 100  # Q4 + Q5 files for the Step 15 benchmark + system
+VAST_MIN_RELIABILITY = 0.98
+
 
 class Secrets(BaseSettings):
     """API keys, read from the environment or the local .env file."""

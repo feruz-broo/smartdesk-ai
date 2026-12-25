@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-24
-**Current stage:** Step 5, week 1 documents
-**Next action:** Step 5b: compare at least 3 Vast.ai GPU offers (no rental), then tag `v0.1`
+**Current stage:** Week 1 done except tag `v0.1`
+**Next action:** tag `v0.1`, then Week 2, Step 6 (hybrid search). Before tuning search: freeze the 50 eval cases (Step 19)
 **Spent so far:** under $0.001 (one DeepSeek question; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -39,9 +39,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Checked on real Pinecone after 3b
   - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; run once by the student with real DeepSeek (VPN-403 question: correct answer citing KB-VPN-002#000, 2174/173 tokens)
 - [x] 4. Basic Streamlit chat: `app.py` (UI only) + `src/chat.py`; `st.chat_message`, `st.chat_input` (max 1000 chars), history in `st.session_state`, "New chat" button, sources and session cost shown; 7 tests incl. Streamlit `AppTest`. Each question is answered on its own (no memory yet, comes in Step 8)
-- [ ] 5. Architecture diagram and comparison of at least 3 GPU offers
+- [x] 5. Architecture diagram and comparison of at least 3 GPU offers
   - [x] 5a. Architecture diagram (`docs/architecture.md`, Mermaid): target architecture with built/planned parts marked, what works today, ticket approval sequence, component table
-  - [ ] 5b. Comparison of at least 3 Vast.ai GPU offers: not done
+  - [x] 5b. 5 live Vast.ai offers compared (24/32/48/48/80 GB) in `docs/gpu_comparison.md`; real price = GPU + 100 GB disk, download cost counted; `scripts/vast_offers.py` (read-only, no key); nothing rented
 - [ ] Tag `v0.1`
 
 ## Week 2: Advanced agent (`v0.2`)
@@ -87,6 +87,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 | Date | Problem | Status |
 |---|---|---|
+| 2026-12-25 | Plan says Qwen Q4 weights ≈ 17.5 GB → 24 GB VRAM. Real `UD-Q4_K_M` files are 35.2 GB (32.8 GiB); even the smallest useful quant (IQ2_M, 24.8 GiB) does not fit 24 GB | solved 2026-12-25: 48 GB GPU class chosen (`docs/gpu_comparison.md`); fits Q4 and Q5 for Step 15 |
 | 2026-12-24 | Sections are small (median 52 tokens, max 169), so chunk sizes 300 and 500 give identical chunks (157). 35 chunks are under 30 tokens. Options: keep, or merge small neighbouring sections up to the size limit | solved 2026-12-24: option B (merge small sections) chosen by the student |
 
 ## Decisions
@@ -102,6 +103,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 | 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
+| 2026-12-25 | GPU: one 48 GB card, on-demand; first choice the cheapest 48 GB offer by real price (Quadro RTX 8000 $0.296/h at the snapshot), else RTX A6000; exact machine chosen at rental time | Smallest class that runs Q4_K_M and Q5_K_M fully on the GPU (Step 15 needs the same hardware); costs about the same as a 24 GB 3090 that would need slow CPU offload; 80 GB is 3× the price. Estimate ≈ 16 GPU hours ≈ $5–10 |
 | 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
 
 ## Work log
@@ -124,3 +126,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | Step 3b: index created, 33 chunks in `dev` (~9.2k embedding tokens, free); real search checked | Try `ask.py` with DeepSeek, then Step 4 |
 | 2026-12-24 | Step 4: Streamlit chat with history and "New chat" | Step 5: architecture diagram, GPU comparison |
 | 2026-12-25 | Step 5a: architecture diagram | Step 5b: GPU comparison |
+| 2026-12-25 | Step 5b: GPU comparison, 48 GB class chosen | Tag `v0.1`, Step 6 |
