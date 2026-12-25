@@ -74,12 +74,21 @@ def hybrid(query, dense_order, **kwargs):
     return result, index
 
 
-def test_hybrid_fixes_dense_mixing_up_codes():
+def test_hybrid_fixes_dense_mixing_up_codes(monkeypatch):
     # Dense puts the wrong code first (VPN-403 for "SW-403"); BM25 puts the right one first.
+    # With equal weights BM25 breaks the tie. (With the tuned 0.5 it would not: see next test.)
+    monkeypatch.setattr(config, "HYBRID_SPARSE_WEIGHT", 1.0)
     result, _ = hybrid("SW-403", ["KB-VPN-002#000", "KB-SW-004#000", "KB-EMAIL-001#000"])
     assert result.citation_ids[0] == "KB-SW-004#000"
     assert result.mode == "hybrid"
     assert result.namespace == "dev"
+
+
+def test_lower_sparse_weight_lets_dense_lead():
+    # The tuned weights (1.0 / 0.5): dense place 1 beats BM25 place 1.
+    assert (config.HYBRID_DENSE_WEIGHT, config.HYBRID_SPARSE_WEIGHT) == (1.0, 0.5)
+    result, _ = hybrid("SW-403", ["KB-VPN-002#000", "KB-SW-004#000", "KB-EMAIL-001#000"])
+    assert result.citation_ids[:2] == ["KB-VPN-002#000", "KB-SW-004#000"]
 
 
 def test_hybrid_keeps_dense_only_matches():
