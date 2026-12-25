@@ -1,4 +1,4 @@
-"""Compare chunk sizes 300 and 500 on the 10 DEV cases only (Step 2b quality).
+"""Compare chunk sizes 300 and 500 on the DEV cases only (Step 2b quality).
 
 Needs both sizes in Pinecone (free query embeddings only):
     500 in namespace dev  (python scripts/ingest.py --upload)

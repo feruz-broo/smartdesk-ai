@@ -1,0 +1,5 @@
+chunk_size,chunks,mode,recall_at_5,mrr_at_10,tokens_at_5
+500,33,dense,1.000,0.938,1463
+500,33,hybrid,0.979,0.917,1468
+300,47,dense,1.000,0.910,1001
+300,47,hybrid,1.000,0.938,1019

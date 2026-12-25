@@ -1,4 +1,4 @@
-"""Tune the hybrid search weights on the 10 DEV cases only (Step 6c).
+"""Tune the hybrid search weights on the DEV cases only (Step 6c).
 
 Run from the project root (needs PINECONE_API_KEY; one free query embedding per case):
     python scripts/tune_hybrid.py [--csv evals/results/hybrid_weights_dev.csv]

@@ -5,7 +5,7 @@ Statistics of both sizes (number of chunks, tokens per chunk) are in `docs/chunk
 ## How it was measured
 
 - Data: 500-token chunks in Pinecone namespace `dev` (33 chunks), 300-token chunks in namespace `test` (47 chunks). The 300 upload was approved by the student on 2026-12-25; it embedded 9,256 tokens, free on the Starter plan.
-- Cases: only the 10 dev cases (`evals/dev_cases.yaml`); 8 of them have relevant chunks. Held-out cases were not used.
+- Cases: only the 10 dev cases that existed then (`evals/dev_cases.yaml`); 8 of them have relevant chunks. Held-out cases were not used.
 - Chunk IDs differ between sizes, so a result counts if its chunk comes from a **document** that holds the answer.
 - Metrics on the chunk list as the LLM gets it:
   - Recall@5: share of relevant documents among the first 5 chunks
@@ -36,3 +36,19 @@ Statistics of both sizes (number of chunks, tokens per chunk) are in `docs/chunk
 - If Step 20 shows the same quality, 300 can be reconsidered for its lower token cost.
 
 The 300-token chunks stay in namespace `test` as an experiment. The app uses only `dev`.
+
+## Re-check on 30 dev cases (2026-12-25)
+
+The same script and rule on 30 dev cases, 24 of them with relevant chunks (`evals/results/chunk_sizes_dev30.csv`):
+
+| Size | Search | Recall@5 | MRR@10 | tokens@5 |
+|---|---|---|---|---|
+| 500 | dense | 1.000 | 0.938 | 1463 |
+| 500 | hybrid | 0.979 | 0.917 | 1468 |
+| 300 | dense | 1.000 | 0.910 | 1001 |
+| 300 | hybrid | 1.000 | 0.938 | 1019 |
+
+- By the rule (hybrid search), **300 now wins**, by a small margin. With dense search only, 500 has the higher MRR@10.
+- This used BM25 weight 0.5. The sizes were **not compared** at weight 0.25, which did better at 500 (`docs/hybrid_search.md`), so the lead of 300 may come from the weight.
+
+**Decision: keep 500 for now, although the rule picks 300.** Size and weight should be re-checked together after Step 7; that is **not done yet**.
