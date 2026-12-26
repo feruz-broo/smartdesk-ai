@@ -6,6 +6,28 @@ fetched 2026-12-25 07:04 UTC with `python scripts/vast_offers.py --csv docs/gpu_
 was rented between two runs one minute apart. So this document fixes the **GPU class and the selection rules**;
 the exact machine is chosen at rental time (Step 13) by re-running the script.
 
+> **Update 2026-12-26 (Step 12, [qwen_model_card.md](qwen_model_card.md)): the memory estimate below is too high.**
+> The second file of each variant is an n-gram table that llama.cpp can read from the disk. Only the first file must
+> be on the GPU: 23.7 GB (22.0 GiB) for Q4_K_M, 27.0 GB (25.2 GiB) for Q5_K_M. With a 32k context and buffers that is
+> about **25 GiB and 28 GiB**, a calculation, not a measurement.
+>
+> - **24 GB** is still too small for Q4_K_M fully on the GPU (UD-IQ4_XS, 20.5 GB, would fit).
+> - **32 GB** fits both variants by calculation, with little room to spare for Q5_K_M.
+> - **48 GB** stays the safe choice.
+>
+> **Second correction (Step 12c): the RTX 8000 chosen below cannot run our server.** The pinned llama.cpp image needs a
+> driver with CUDA 12.8 or newer, and the RTX 8000 offers had 12.6. `scripts/vast_offers.py` now hides such machines.
+> Offers that fit, 2026-12-26 12:39 UTC, real price with 100 GB disk:
+>
+> | Card | Memory | Price per hour | 16 hours | Note |
+> |---|---|---|---|---|
+> | Tesla V100 | 32 GB | $0.188–0.341 | $3.0–5.5 | from 2017; llama.cpp still builds for it, not tried by us |
+> | RTX 5000 Ada, RTX 4080S, RTX PRO 4500 | 32 GB | $0.393–0.454 | $6.3–7.3 | modern |
+> | **RTX A6000** | **48 GB** | **$0.428–0.589** | **$6.8–9.4** | **first choice** |
+>
+> Each new rental downloads the model again: $0.05–3 for both variants, depending on the machine. Realistic total for
+> 16 hours on an A6000: **about $7–11** (estimate). The text below is the original analysis from 2026-12-25.
+
 ## 1. How much memory the model needs
 
 **Correction to the plan.** The plan says "~17.5 GB weights at Q4, so ~24 GB VRAM". That is 35B parameters × 4 bits.

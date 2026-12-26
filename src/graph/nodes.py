@@ -43,7 +43,7 @@ from src.tools.search_knowledge_base import (
     search_knowledge_base_reranked,
 )
 from src.tools.service_status import lookup_service_status, service_ids
-from src.tools.tickets import TICKET_ID_RE, add_details, create_ticket, get_ticket
+from src.tools.tickets import TICKET_ID_RE, Ticket, add_details, create_ticket, get_ticket
 
 Llm = Callable[[list[dict]], ChatResult]
 
@@ -258,12 +258,11 @@ class Nodes:
         ticket = self.deps.get_ticket(ticket_id, user_id=state["user_id"])
         if ticket is None:
             return {"attempts": attempts, "answer": f"You have no ticket {ticket_id.upper()}."}
-        text = (
-            f"**{ticket.ticket_id}: {ticket.subject}**\n\n{ticket.description}\n\n"
-            f"Category: {ticket.category}. Priority: {ticket.priority}. "
-            f"Created: {ticket.created_at}."
-        )
-        return {"attempts": attempts, "answer": text, "ticket_id": ticket.ticket_id}
+        return {
+            "attempts": attempts,
+            "answer": show_ticket(ticket),
+            "ticket_id": ticket.ticket_id,
+        }
 
     @guarded
     def ticket_draft(self, state: State) -> dict:
@@ -313,7 +312,7 @@ class Nodes:
         return {
             "attempts": attempts,
             "ticket_id": ticket.ticket_id,
-            "answer": f"Ticket **{ticket.ticket_id}** is created: {ticket.subject}",
+            "answer": f"Your ticket is created.\n\n{show_ticket(ticket)}",
         }
 
     def recover(self, state: State) -> dict:
@@ -323,6 +322,15 @@ class Nodes:
     def finish(self, state: State) -> dict:
         """Remember the answer for the next questions."""
         return {"messages": [{"role": "assistant", "content": state["answer"]}]}
+
+
+def show_ticket(ticket: Ticket) -> str:
+    """The saved ticket, with the detail the user added before Approve."""
+    description = ticket.description.replace("\n", "\n\n")  # Markdown joins single lines
+    return (
+        f"**{ticket.ticket_id}: {ticket.subject}**\n\n{description}\n\n"
+        f"Category: {ticket.category}. Priority: {ticket.priority}. Created: {ticket.created_at}."
+    )
 
 
 def to_plain(result: SearchResult) -> dict:

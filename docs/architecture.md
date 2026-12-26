@@ -136,7 +136,7 @@ sequenceDiagram
 | Streamlit | chat UI only, no business logic | `app.py`, `src/chat.py` | done (Step 4) |
 | LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8) |
 | Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | node and fallback path done, rules planned (Step 14) |
-| Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
+| Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` ([deployment.md](deployment.md)) | scripts ready (Step 12), not rented yet (Step 13) |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | common interface done (Step 10a, `docs/providers.md`) |
 | Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
 | Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | done (Steps 3c, 8) |
