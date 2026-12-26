@@ -69,7 +69,8 @@ Target layout (create folders as each step needs them):
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`
-- Live Vast.ai GPU offers, free and read-only: `python scripts/vast_offers.py [--vram 48] [--csv docs/gpu_offers_snapshot.csv]`
+- Qwen server (`docs/deployment.md`): `python deploy/vast.py rent OFFER_ID [--hours 4]` (PAID, asks for "yes") → `start [--variant UD-Q5_K_M] [--public]` → `tunnel` → `status` → `destroy` (stops the payment; always run it after work)
+- Live Vast.ai GPU offers that can run our image, free and read-only: `python scripts/vast_offers.py [--vram 48] [--csv docs/gpu_offers_snapshot.csv]`
 
 ## Code conventions
 

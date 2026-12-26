@@ -50,6 +50,7 @@ Sources: [prices](https://api-docs.deepseek.com/quick_start/pricing), [rate limi
 
 ## Qwen (prepared in Step 12, not run yet)
 
+- How to rent, start and delete the server: [deployment.md](deployment.md).
 - Settings `QWEN_*` in `src/config.py`; facts and reasons in [qwen_model_card.md](qwen_model_card.md).
 - Address and key come from `.env` (`QWEN_BASE_URL`, `QWEN_API_KEY`). Only `https://` is accepted, except on this computer.
 - Tokens are free, the GPU is paid by the hour: `cost_usd` = duration of the call × hourly price. Idle hours go to the cost ledger.
