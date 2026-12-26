@@ -6,6 +6,18 @@ fetched 2026-12-25 07:04 UTC with `python scripts/vast_offers.py --csv docs/gpu_
 was rented between two runs one minute apart. So this document fixes the **GPU class and the selection rules**;
 the exact machine is chosen at rental time (Step 13) by re-running the script.
 
+> **Update 2026-12-26 (Step 12, [qwen_model_card.md](qwen_model_card.md)): the memory estimate below is too high.**
+> The second file of each variant is an n-gram table that llama.cpp can read from the disk. Only the first file must
+> be on the GPU: 23.7 GB (22.0 GiB) for Q4_K_M, 27.0 GB (25.2 GiB) for Q5_K_M. With a 32k context and buffers that is
+> about **25 GiB and 28 GiB**, a calculation, not a measurement.
+>
+> - **24 GB** is still too small for Q4_K_M fully on the GPU (UD-IQ4_XS, 20.5 GB, would fit).
+> - **32 GB** now fits both variants. Offers on 2026-12-26 12:24 UTC: Tesla V100 $0.188–0.341/h. The card is from
+>   2017, so first check that the pinned CUDA and llama.cpp builds still support it.
+> - **48 GB** stays the safe choice: RTX 8000 $0.322/h, RTX A6000 $0.428/h at the same time.
+>
+> The final choice is made when renting. The text below is the original analysis from 2026-12-25.
+
 ## 1. How much memory the model needs
 
 **Correction to the plan.** The plan says "~17.5 GB weights at Q4, so ~24 GB VRAM". That is 35B parameters × 4 bits.
