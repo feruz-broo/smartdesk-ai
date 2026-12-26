@@ -1,6 +1,4 @@
-"""Tests for the Step 3d answer and the DeepSeek client, with fakes (no network, no cost)."""
-
-from types import SimpleNamespace
+"""Tests for the Step 3d answer, with fakes (no network, no cost)."""
 
 import pytest
 
@@ -12,8 +10,7 @@ from src.answer import (
     build_messages,
     check_citations,
 )
-from src.providers import deepseek
-from src.providers.deepseek import ChatResult, Usage
+from src.providers.base import ChatResult, Usage
 from src.retrieval.rewrite import REWRITE_PROMPT
 from src.tools.search_knowledge_base import SearchFilters, SearchHit, SearchResult
 
@@ -62,7 +59,7 @@ class FakeLlm:
         return ChatResult(
             text=self.text,
             model="deepseek-flash",
-            usage=Usage(prompt_tokens=1000, completion_tokens=100),
+            usage=Usage(prompt_tokens=1000, completion_tokens=100, cost_usd=0.00042),
         )
 
 
@@ -149,7 +146,6 @@ def test_usage_and_cost_are_reported():
     answer, _, _ = ask("Fix [KB-VPN-001#000].")
     assert answer.model == "deepseek-flash"
     assert (answer.prompt_tokens, answer.completion_tokens) == (1000, 100)
-    # 1000 * 0.30/1M + 100 * 1.20/1M
     assert answer.cost_usd == pytest.approx(0.00042)
 
 
@@ -190,67 +186,3 @@ def test_check_citations_ignores_other_brackets():
     text, valid, invalid = check_citations("Press [Connect] [KB-VPN-001#000].", ["KB-VPN-001#000"])
     assert (valid, invalid) == (["KB-VPN-001#000"], [])
     assert text == "Press [Connect] [KB-VPN-001#000]."
-
-
-# --- DeepSeek client ---
-
-
-class FakeOpenAI:
-    def __init__(self, content="Answer [KB-VPN-001#000]", usage=None):
-        self.kwargs = None
-        self.content = content
-        self.usage = usage or SimpleNamespace(
-            prompt_tokens=900, completion_tokens=50, prompt_cache_hit_tokens=400
-        )
-        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
-
-    def create(self, **kwargs):
-        self.kwargs = kwargs
-        message = SimpleNamespace(content=self.content)
-        return SimpleNamespace(
-            model="deepseek-flash",
-            choices=[SimpleNamespace(message=message)],
-            usage=self.usage,
-        )
-
-
-def test_chat_sends_config_settings():
-    client = FakeOpenAI()
-    result = deepseek.chat([{"role": "user", "content": "hi"}], client=client)
-    assert client.kwargs["model"] == config.DEEPSEEK_MODEL
-    assert client.kwargs["temperature"] == config.DEEPSEEK_TEMPERATURE
-    assert client.kwargs["max_tokens"] == config.DEEPSEEK_MAX_TOKENS
-    assert client.kwargs["extra_body"] == {"thinking": {"type": "disabled"}}
-    assert result.text == "Answer [KB-VPN-001#000]"
-    assert result.usage == Usage(prompt_tokens=900, completion_tokens=50, cache_hit_tokens=400)
-
-
-def test_usage_cost_uses_cache_hit_price():
-    usage = Usage(prompt_tokens=900, completion_tokens=50, cache_hit_tokens=400)
-    expected = (400 * 0.006 + 500 * 0.30 + 50 * 1.20) / 1_000_000
-    assert usage.cost_usd == pytest.approx(expected)
-
-
-def test_chat_handles_empty_content_and_missing_cache_field():
-    client = FakeOpenAI(content=None, usage=SimpleNamespace(prompt_tokens=10, completion_tokens=0))
-    result = deepseek.chat([], client=client)
-    assert result.text == ""
-    assert result.usage.cache_hit_tokens == 0
-
-
-def test_open_client_without_key(monkeypatch):
-    monkeypatch.setattr(
-        config, "get_secrets", lambda: config.Secrets(_env_file=None, deepseek_api_key="")
-    )
-    with pytest.raises(RuntimeError, match="DEEPSEEK_API_KEY is empty"):
-        deepseek.open_client()
-
-
-def test_open_client_settings(monkeypatch):
-    monkeypatch.setattr(
-        config, "get_secrets", lambda: config.Secrets(_env_file=None, deepseek_api_key="sk-test")
-    )
-    client = deepseek.open_client()
-    assert str(client.base_url).rstrip("/") == config.DEEPSEEK_BASE_URL
-    assert client.max_retries == config.DEEPSEEK_MAX_RETRIES
-    assert client.timeout == config.DEEPSEEK_TIMEOUT_SECONDS

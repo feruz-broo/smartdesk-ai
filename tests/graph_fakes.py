@@ -5,7 +5,7 @@ import json
 from src import config
 from src.graph.nodes import Deps
 from src.graph.prompts import CLASSIFY_PROMPT, TICKET_PROMPT
-from src.providers.deepseek import ChatResult, Usage
+from src.providers.base import ChatResult, Usage
 from src.retrieval.rewrite import REWRITE_PROMPT
 from src.tools.tickets import create_ticket, get_ticket
 from tests.test_rewrite import result
@@ -17,6 +17,16 @@ DRAFT = {
     "category": "printers",
     "priority": "medium",
 }
+
+
+class FakeProvider:
+    """A provider whose invoke() is any function of the messages."""
+
+    def __init__(self, llm):
+        self.llm = llm
+
+    def invoke(self, messages, options=None):
+        return self.llm(messages)
 
 
 class World:
@@ -42,7 +52,7 @@ class World:
         if isinstance(reply, Exception):
             raise reply
         text = json.dumps(reply) if isinstance(reply, dict) else reply
-        return ChatResult(text=text, model="fake", usage=Usage(100, 10))
+        return ChatResult(text=text, model="fake", usage=Usage(100, 10, cost_usd=0.00004))
 
     def search(self, query):
         self.queries.append(query)
@@ -55,7 +65,7 @@ class World:
         return Deps(
             **{
                 "search": self.search,
-                "providers": {config.PROVIDER_ORDER[0]: self.llm},
+                "providers": {config.PROVIDER_ORDER[0]: FakeProvider(self.llm)},
                 "create_ticket": lambda **kw: create_ticket(**kw, path=self.tickets_db),
                 "get_ticket": lambda tid, **kw: get_ticket(tid, **kw, path=self.tickets_db),
                 **changes,

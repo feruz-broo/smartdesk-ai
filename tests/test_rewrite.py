@@ -1,16 +1,15 @@
 """Tests for the single query rewrite (Step 7c): fake search and LLM, no network, no cost."""
 
 import pytest
-from openai import OpenAIError
 
 from src import config
 from src.answer import answer_question
-from src.providers.deepseek import ChatResult, Usage
+from src.providers.base import ChatResult, ProviderError, Usage
 from src.retrieval.rewrite import check_rewrite, find_evidence, is_weak
 from src.tools.search_knowledge_base import SearchFilters, SearchResult
 from tests.test_answer import make_hit
 
-USAGE = Usage(prompt_tokens=100, completion_tokens=10)
+USAGE = Usage(prompt_tokens=100, completion_tokens=10, cost_usd=0.00004)
 
 
 def result(query, score, cid="KB-VPN-001#000", mode="reranked"):
@@ -70,7 +69,7 @@ def test_never_more_than_one_rewrite():
 
 
 def test_llm_error_keeps_the_first_result():
-    fakes = Fakes([(0.1,)], replies=[OpenAIError("down")])
+    fakes = Fakes([(0.1,)], replies=[ProviderError("deepseek", "timeout")])
     evidence = fakes.run()
     assert evidence.weak and evidence.result.citation_ids == ["KB-VPN-001#000"]
 

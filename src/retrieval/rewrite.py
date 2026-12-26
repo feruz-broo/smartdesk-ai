@@ -13,10 +13,8 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from openai import OpenAIError
-
 from src import config
-from src.providers.deepseek import ChatResult, Usage
+from src.providers.base import ChatResult, ProviderError, Usage
 from src.tools.search_knowledge_base import SearchResult
 
 # Error codes such as VPN-403 or MAIL-AUTH-01.
@@ -91,7 +89,7 @@ def find_evidence(
 
     try:
         query, usage = rewrite_query(first.query, llm)
-    except OpenAIError:
+    except ProviderError:
         return Evidence(first, weak=True)  # the rewrite only helps; go on without it
     if query is None:
         return Evidence(first, weak=True, usage=usage)
