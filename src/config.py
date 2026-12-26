@@ -140,7 +140,7 @@ DEEPSEEK_MAX_CONCURRENT_REQUESTS = 2500
 
 # Our own settings for one call.
 DEEPSEEK_THINKING = "disabled"  # no reasoning tokens: cheaper and faster for short answers
-DEEPSEEK_TEMPERATURE = 0.2  # low: stick to the sources
+DEEPSEEK_TEMPERATURE = 0.0  # as little randomness as possible; replies can still differ a bit
 DEEPSEEK_MAX_TOKENS = 800  # output limit for one answer
 DEEPSEEK_TIMEOUT_SECONDS = 60.0
 DEEPSEEK_MAX_RETRIES = 1  # one retry at most, never unbounded
@@ -150,6 +150,9 @@ HEALTH_TIMEOUT_SECONDS = 5.0
 
 # Answer (Step 3d): pass only 3-6 chunks to the LLM (limit from CLAUDE.md).
 ANSWER_MAX_CHUNKS = 5
+# Current policies added next to older documents (src/retrieval/policies.py).
+ANSWER_MAX_POLICIES = 2
+ANSWER_MAX_WITH_POLICY = 6  # search results and policies together
 
 # Chat UI (Step 4): a very long question costs more tokens, so cap its length.
 CHAT_MAX_QUESTION_CHARS = 1000
@@ -165,7 +168,7 @@ TURN_BUDGET_SECONDS = 90.0
 TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
 GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 12
 HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
-HISTORY_MESSAGE_CHARS = 500  # each one is cut to this length
+HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
 # Order in which the router tries providers. Qwen joins in Steps 13-14.
 PROVIDER_ORDER = ("deepseek",)
 
@@ -173,6 +176,7 @@ PROVIDER_ORDER = ("deepseek",)
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
 TICKETS_DB = ROOT / "data" / "tickets.db"
 SQLITE_TIMEOUT_SECONDS = 5.0
+TICKET_DETAILS_MAX_CHARS = 300  # the user's reply to the question under a ticket draft
 SERVICE_STATUS_FILE = ROOT / "data" / "service_status.json"
 
 # Qwen on Vast.ai (Step 5b: GPU choice). Sizes from the Hugging Face API, 2026-12-25.

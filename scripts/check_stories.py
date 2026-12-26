@@ -1,10 +1,10 @@
 """Step 11: check the required user stories with the real DeepSeek and Pinecone.
 
-PAID: about $0.001 per message, 13 messages. Run from the project root:
-    python scripts/check_stories.py --out evals/results/user_stories.json
+PAID: about $0.0005 per message, 18 messages; --repeat multiplies it. Run from the project root:
+    python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5
 
 The stories and what is expected are in evals/user_stories.yaml. Uses temporary
-databases; each ticket draft is approved twice, and one ticket must be saved.
+databases; LLM replies vary, so --repeat runs every story several times. Each ticket draft is approved twice, and one ticket must be saved.
 """
 
 import argparse
@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -31,6 +32,8 @@ def failed_checks(expected: dict, turn: dict, previous_answer: str | None) -> li
     answer = turn["answer"]
     documents = {citation.split("#")[0] for citation in turn["citations"]}
     draft = json.dumps(turn["ticket_draft"], ensure_ascii=False).lower()
+    question = (turn["ticket_question"] or "").lower()
+    saved = turn.get("saved_description", "")
     checks = {
         "no error": not turn["error"],
         "intent": turn["intent"] in expected.get("intent", [turn["intent"]]),
@@ -42,6 +45,16 @@ def failed_checks(expected: dict, turn: dict, previous_answer: str | None) -> li
         "says": "says" not in expected or any(text in answer for text in expected["says"]),
         "no_sources": not expected.get("no_sources") or not documents,
         "draft_has": all(word.lower() in draft for word in expected.get("draft_has", [])),
+        "asks_detail": "asks_detail" not in expected
+        or any(word in question for word in expected["asks_detail"]),
+        "no_question": not expected.get("no_question") or not question,
+        "saved_has": all(word in saved for word in expected.get("saved_has", [])),
+        "newer": all(
+            old not in answer or re.search(new, answer)
+            for old, new in expected.get("newer", {}).items()
+        ),
+        "russian": not expected.get("russian")
+        or len(re.findall("[а-яё]", answer.lower())) > len(re.findall("[a-z]", answer.lower())) / 2,
         # A draft appears only when asked for, and two approvals save one ticket.
         "one ticket": turn["tickets_saved"] == (1 if "draft_has" in expected else 0),
     }
@@ -51,32 +64,41 @@ def failed_checks(expected: dict, turn: dict, previous_answer: str | None) -> li
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--only", nargs="+", help="story IDs, for example US-1")
+    parser.add_argument("--repeat", type=int, default=1, help="runs of every story")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
     stories = yaml.safe_load((config.EVALS_DIR / "user_stories.yaml").read_text(encoding="utf-8"))
     stories = [story for story in stories if not args.only or story["id"] in args.only]
-    cases = [{**story, "turns": [t["message"] for t in story["turns"]]} for story in stories]
-    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=7) as pool:
-        results = list(pool.map(lambda case: run_case(case, Path(folder)), cases))
+    runs = [(story, run) for run in range(1, args.repeat + 1) for story in stories]
 
-    failures = 0
-    for story, result in zip(stories, results, strict=True):
+    def play(job: tuple[dict, int], folder: str) -> dict:
+        story, run = job
+        own_folder = Path(folder) / str(run)
+        own_folder.mkdir(exist_ok=True)
+        turns = [turn["message"] for turn in story["turns"]]
+        return {"run": run, **run_case({**story, "turns": turns}, own_folder)}
+
+    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda job: play(job, folder), runs))
+
+    passed = Counter()
+    for (story, run), result in zip(runs, results, strict=True):
         previous = None
         for expected, turn in zip(story["turns"], result["turns"], strict=True):
             turn["failed_checks"] = failed_checks(expected, turn, previous)
             previous = turn["answer"]
-            failures += bool(turn["failed_checks"])
-            mark = "FAIL " + ", ".join(turn["failed_checks"]) if turn["failed_checks"] else "ok"
-            print(f"\n[{result['id']}] {mark}\n> {turn['message']}\n{turn['answer']}")
-            if turn["ticket_draft"]:
-                print(json.dumps(turn["ticket_draft"], ensure_ascii=False, indent=2))
-                print(turn["after_approval"])
-    turns = [turn for result in results for turn in result["turns"]]
+            passed[story["id"], turn["message"]] += not turn["failed_checks"]
+            if turn["failed_checks"]:
+                print(f"FAIL {story['id']} run {run}: {', '.join(turn['failed_checks'])}")
+                print(f"> {turn['message']}\n{turn['answer']}\n")
     text = json.dumps(results, ensure_ascii=False, indent=2)
     args.out.write_text(text + "\n", encoding="utf-8", newline="\n")
-    cost = sum(turn["cost_usd"] for turn in turns)
-    print(f"\nPassed: {len(turns) - failures} of {len(turns)} messages, cost <= ${cost:.5f}")
+
+    for (story_id, message), count in passed.items():
+        print(f"{count}/{args.repeat}  {story_id}: {message}")
+    cost = sum(turn["cost_usd"] for result in results for turn in result["turns"])
+    print(f"Passed: {passed.total()} of {len(passed) * args.repeat}, cost <= ${cost:.5f}")
 
 
 if __name__ == "__main__":

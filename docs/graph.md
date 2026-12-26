@@ -24,7 +24,8 @@ Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices
 
 1. `ticket_draft` prepares a draft and fixes its idempotency key. Nothing is saved to the ticket database.
 2. `approval` calls `interrupt()`: the graph stops and its state is stored in SQLite.
-3. Only the Approve button sends `{"decision": "approve", "idempotency_key": <this draft>}`.
+3. Only the Approve button sends `{"decision": "approve", "idempotency_key": <this draft>}`, plus
+   `details` if the user answered the question about a missing detail.
    Any other value is a rejection. Writing "yes, approve" in the chat does nothing.
 4. `create_ticket` checks `approval_state == "approved"` again. The key is UNIQUE in the database,
    so a repeated run returns the same ticket.
@@ -44,7 +45,7 @@ Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices
 
 - **Structured JSON instead of native tool calling.** The LLM returns an intent, Pydantic checks it,
   the code picks the next node. An unreadable reply means "knowledge": search only, nothing is written.
-- **Memory:** the last 6 messages (500 characters each) go to `classify`, which turns "How do I register
+- **Memory:** the last 6 messages (500 characters each, a longer one loses its middle) go to `classify`, which turns "How do I register
   it?" into a full question. That question is used for the first search; it does not count as the one
   rewrite. A query with an error code nobody mentioned is refused.
 - **No automatic category filter:** a wrong guess would hide the right document, and it was not measured.
@@ -71,7 +72,6 @@ The rewrite ran twice (DEV-25, first message of DEV-23). Whether it improved the
 
 - Checked with the real DeepSeek on 8 messages only (see above). That shows the paths work; it does not
   measure quality.
-- The bot does not ask for details missing from a ticket (DEV-09: the toner colour).
 - Only one provider exists. The fallback path is tested with fake providers; routing rules come in Step 14.
 - The time budget is checked between calls. A call that has started can run until its own timeout, so a
   turn can last longer than 90 seconds.

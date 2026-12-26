@@ -1,9 +1,9 @@
 # User stories check (Step 11)
 
-Checked on 2026-12-26 with the real DeepSeek and Pinecone. Stories and checks:
+Checked on 2026-12-26 in two rounds with the real DeepSeek and Pinecone. Stories and checks:
 `evals/user_stories.yaml`. Answers: `evals/results/user_stories.json`.
 
-Run again (PAID, 13 messages, at most about $0.01, about 15 seconds):
+Run again (PAID, 18 messages, about $0.007; with `--repeat 5` about $0.035, under a minute):
 `python scripts/check_stories.py --out evals/results/user_stories.json`
 
 | Request | What the bot did | Languages |
@@ -29,16 +29,40 @@ providers and is **not done**: Step 14.
    one chose "ticket" 12 of 12. With an empty chat both ask what the problem is,
    as they should (12 of 12).
 
-Final run after both fixes: 13 of 13 messages. The 8 dev messages of Step 8 still
+Final run of the first round: 13 of 13 messages. The 8 dev messages of Step 8 still
 take the expected paths. The prompts were fixed on these same stories, so this is
 not an independent quality score; that is Step 20 with the held-out cases.
 
+## Second round: three weak spots (2026-12-26)
+
+1. **Missing ticket details.** The draft now comes with one question about a missing detail
+   ("Which toner colour is empty?") and an optional field above Approve. The user's words are added to
+   the description by code. The LLM does not see them, and Approve is still required.
+2. **Outdated number inside a current document.** KB-PWD-005 says 15 minutes, the newer policy says 30.
+   The documents stay as they are: this is an intentional conflict (`data/README.md`). Now, if a found
+   document is older than the current policy of its category, the policy is given to the LLM too
+   (`src/retrieval/policies.py`), at most 6 chunks in total. On the 24 dev cases with a known answer no
+   relevant chunk was pushed out.
+3. **Replies vary.** Temperature is 0 now, but texts still differ between runs. So
+   `--repeat 5` runs every story five times.
+
+Repeating showed problems that one run would hide. After each fix all stories were run 5 times:
+
+| Run | Passed | What was wrong |
+|---|---|---|
+| 1 | 73 of 75 | the email policy took the only place of the password policy |
+| 2 | 72 of 75 | no ticket offer after "That did not work" (2); one false alarm of the check itself |
+| 3 | 75 of 75 | reading found an English answer to a Russian message, and "Yes" to the offer was not covered |
+| 4 | 73 of 90 | the fix for "Yes" made "That did not work" open a draft too early |
+| 5 | **90 of 90** | final: `evals/results/user_stories.json` |
+
+90 of 90 does not mean the bot never fails. The prompts were fixed on these same stories. One of the
+held-out cases covers the same lock-time conflict, so it is no longer a fully independent test of that
+point; the held-out file was not changed and not run.
+
 ## Known limits
 
-- The checks look at paths, citations and words. Meaning was read by Claude,
-  not yet by the student.
-- LLM replies vary: one good run is not a guarantee.
-- Fixed texts (refusal, draft notice, ticket created) are in English even when the
-  user writes in Russian.
-- The answer about a locked account says 15 minutes (KB-PWD-005), while the newer
-  password policy says 30. This is a conflict between the documents, not invented.
+- The checks look at paths, citations and words. Meaning was read by Claude, not yet by the student.
+- Only one detail is asked for, and the user may skip it.
+- The policy rule needs `supersedes` in the metadata; it does not see other kinds of conflicts.
+- Fixed texts (refusal, draft notice, ticket created) are in English even when the user writes in Russian.

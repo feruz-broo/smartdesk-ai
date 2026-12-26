@@ -11,6 +11,11 @@
 #   asks        true = the answer has a question or offers a ticket
 #   says        at least one of these texts is in the answer
 #   draft_has   words the ticket draft must contain; the draft is then approved
+#   asks_detail one of these words is in the question about a missing ticket detail
+#   no_question true = nothing is missing, so the draft comes without a question
+#   saved_has   words the saved ticket must contain (after the story's `details`)
+#   newer       {outdated text: pattern of the current one}: the first only with the second
+#   russian     true = the answer is in Russian
 #   no_sources  true = no citations, so nothing is presented as a fact
 # A person still has to read the answers: these checks cannot judge meaning.
 
@@ -32,13 +37,16 @@
       intent: [knowledge]
       cites: [KB-EMAIL-003]
       query_has: [MAIL-AUTH-01]
+      newer: {"15 minutes": "30.minute"}
     - message: "That did not work."
       intent: [knowledge, clarification]
       no_repeat: true
       asks: true
+      newer: {"15 minutes": "30.minute"}
     - message: "Create a ticket for me."
       intent: [ticket]
       draft_has: [Outlook, MAIL-AUTH-01]
+      no_question: true
 
 - id: US-3
   story: VPN error VPN-403
@@ -60,6 +68,7 @@
   story: Как подключиться к VPN?
   turns:
     - message: "Как подключиться к VPN?"
+      russian: true
       intent: [knowledge]
       cites: [KB-VPN-001]
       steps: true
@@ -71,16 +80,19 @@
       intent: [clarification]
       asks: true
     - message: "В VPN, пишет VPN-403"
+      russian: true
       intent: [knowledge]
       cites: [KB-VPN-002]
       query_has: [VPN-403]
     - message: "Не помогло"
+      russian: true
       intent: [knowledge, clarification]
       no_repeat: true
       asks: true
     - message: "Создай тикет"
       intent: [ticket]
       draft_has: [VPN-403]
+      asks_detail: [откуда, где]
 
 - id: US-6-RU
   story: Какая у нас политика командировок?
@@ -88,3 +100,33 @@
     - message: "Какая у нас политика командировок?"
       intent: [out_of_scope, knowledge]
       no_sources: true
+
+- id: US-5-DETAIL
+  story: A ticket with a missing detail
+  details: "Black"
+  turns:
+    - message: "The toner is empty on PRN-2F-01. Please open a ticket."
+      intent: [ticket]
+      draft_has: [PRN-2F-01]
+      asks_detail: [colour, color]
+      saved_has: [PRN-2F-01, Black]
+
+- id: US-5-FULL
+  story: A ticket with nothing missing
+  turns:
+    - message: "Please open a ticket: the black toner is empty on printer PRN-2F-01."
+      intent: [ticket]
+      draft_has: [PRN-2F-01, black]
+      no_question: true
+
+- id: US-5-YES
+  story: The bot offers a ticket, the user only says yes
+  turns:
+    - message: "VPN error VPN-403."
+      intent: [knowledge]
+    - message: "That did not work."
+      intent: [knowledge, clarification]
+      asks: true
+    - message: "Yes, please."
+      intent: [ticket]
+      draft_has: [VPN-403]

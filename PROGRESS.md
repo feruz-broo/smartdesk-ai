@@ -5,7 +5,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 **Last updated:** 2026-12-26
 **Current stage:** Week 2: Steps 6–11 done; Step 19 cases written and frozen (LangSmith upload not done)
 **Next action:** Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
-**Spent so far:** about $0.033 (DeepSeek: one question, the graph check and the user stories check; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
+**Spent so far:** about $0.21 (DeepSeek: one question, the graph check and the user stories checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
 
@@ -59,7 +59,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 10. DeepSeek provider
   - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` in the Step 11 check
   - [x] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config (`src/config.py`, table in `docs/providers.md`); checked in the DeepSeek docs and with the real model list
-- [x] 11. User stories checked with real DeepSeek, 13 of 13 messages after two prompt fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" is left for Step 14
+- [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" is left for Step 14
 - [ ] Tag `v0.2`
 
 ## Week 3: Deployment
@@ -116,7 +116,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-24 | `search_knowledge_base`: Pydantic arguments (unknown filter fields refused), filters category/doc_id/version as `$eq`, top_k 5 by default and at most 25, `citation_id` = `chunk_id`, results sorted by score in code | Strict arguments stop bad LLM tool calls; 5 matches Recall@5; 25 leaves room for rerank candidates (Step 7); citations can only be IDs that were retrieved |
 | 2026-12-24 | Default chunk size 500, overlap 12% (provisional) | At 500 only 1 document is split, at 300 there are 15; final choice after Recall@5 in Step 3 |
 | 2026-12-25 | Chunk size 500 confirmed | Dev cases: 300 and 500 both Recall@5 1.0 / MRR@10 1.0 (by document); the rule fixed before the run keeps 500 on a tie. 300 would send ~32% fewer tokens (≈ $0.00014 less per answer); reconsider after Step 20 |
-| 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2, max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
+| 2026-12-24 | Answer LLM: DeepSeek `deepseek-flash`, thinking off, temperature 0.2 (0 since 2026-12-26), max 800 tokens, 5 chunks; citations checked in code | Cheapest current DeepSeek model ($0.30/$1.20 per 1M in/out at peak). Unknown citation IDs are removed; an answer with no valid citation is replaced by a "not found, create a ticket" message |
 | 2026-12-25 | GPU: one 48 GB card, on-demand; first choice the cheapest 48 GB offer by real price (Quadro RTX 8000 $0.296/h at the snapshot), else RTX A6000; exact machine chosen at rental time | Smallest class that runs Q4_K_M and Q5_K_M fully on the GPU (Step 15 needs the same hardware); costs about the same as a 24 GB 3090 that would need slow CPU offload; 80 GB is 3× the price. Estimate ≈ 16 GPU hours ≈ $5–10 |
 | 2026-12-24 | Chat: logic in `src/chat.py`, `app.py` only draws; history only in the browser session; earlier turns not sent to the LLM; provider errors shown by type only; Streamlit usage statistics off | Easy to test without a browser; memory belongs to LangGraph (Step 8); error text from the provider could echo request data; no data sent to Streamlit's telemetry |
 | 2026-12-25 | Sparse search = BM25 computed locally in Python from `data/kb` (k1 1.5, b 0.75); codes like `VPN-403` kept whole and also split into `vpn`, `403`; small English stopword list | Free, no key, nothing to re-upload; same chunk IDs as Pinecone. A Pinecone sparse index or hybrid (dotproduct) index would mean a new index. Whole codes separate `VPN-403` from `SW-403`; the parts still match "VPN error 403". Fusion method: see next row |
@@ -161,3 +161,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-26 | Step 10a: one provider interface, normalized errors, health check | Step 10b: document limits in the config |
 | 2026-12-26 | Step 10b: DeepSeek facts and limits in the config | Re-check BM25 weight and chunk size, then Step 11 |
 | 2026-12-26 | Step 11: user stories checked, two prompts fixed | Re-check BM25 weight and chunk size, then tag `v0.2` |
+| 2026-12-26 | Ticket details question, current policy next to older documents, temperature 0, repeated story runs | Re-check BM25 weight and chunk size (rerank requests of December are mostly used), then tag `v0.2` |

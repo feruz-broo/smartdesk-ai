@@ -65,7 +65,7 @@ Target layout (create folders as each step needs them):
 - Ask with an answer and citations (one paid DeepSeek call, two if the question is rewritten): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
 - Run dev cases through the whole graph (PAID, about $0.001 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
-- Check the user stories (PAID, 13 messages, up to $0.01): `python scripts/check_stories.py --out evals/results/user_stories.json [--only US-1]`
+- Check the user stories (PAID, 18 messages, about $0.007 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1]`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`

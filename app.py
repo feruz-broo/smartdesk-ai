@@ -34,7 +34,13 @@ def new_chat() -> None:
 
 
 def decide(key: str, approve: bool) -> None:
-    reply = service().decide(st.session_state.thread_id, st.session_state.user_id, key, approve)
+    reply = service().decide(
+        st.session_state.thread_id,
+        st.session_state.user_id,
+        key,
+        approve,
+        details=st.session_state.get(f"details-{key}", ""),
+    )
     st.session_state.messages.append(reply)
 
 
@@ -65,6 +71,12 @@ for message in st.session_state.messages:
 last = st.session_state.messages[-1] if st.session_state.messages else None
 waiting = last is not None and last.ticket_draft is not None
 if waiting:
+    if last.ticket_question:
+        st.text_input(  # optional: Approve works without it
+            f"{last.ticket_question} (optional, never write a password)",
+            key=f"details-{last.idempotency_key}",
+            max_chars=config.TICKET_DETAILS_MAX_CHARS,
+        )
     left, right = st.columns(2)
     left.button(
         "Approve", key="approve", type="primary", on_click=decide, args=(last.idempotency_key, True)

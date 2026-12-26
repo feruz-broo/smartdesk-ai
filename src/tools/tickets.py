@@ -54,6 +54,15 @@ class Ticket(TicketDraft):
     created_at: str
 
 
+def add_details(draft: dict, question: str | None, details: str) -> dict:
+    """The draft with the user's reply to the question about a missing detail."""
+    details = " ".join(details.split())[: config.TICKET_DETAILS_MAX_CHARS]
+    if not details:
+        return draft
+    extra = f"\n{question or ''} {details}".replace("\n ", "\n")
+    return {**draft, "description": draft["description"][: 2000 - len(extra)] + extra}
+
+
 def connect(path: Path) -> sqlite3.Connection:
     connection = sqlite3.connect(path, timeout=config.SQLITE_TIMEOUT_SECONDS)
     connection.row_factory = sqlite3.Row

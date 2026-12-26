@@ -29,11 +29,13 @@ from src.graph.prompts import (
     format_chat,
     parse_classification,
     parse_draft,
+    parse_question,
     standalone_query,
 )
 from src.graph.state import State
 from src.providers import open_providers
 from src.providers.base import ChatResult, Provider, ProviderError, Usage
+from src.retrieval.policies import with_current_policy
 from src.retrieval.rewrite import is_better, is_weak, rewrite_query
 from src.tools.search_knowledge_base import (
     SearchHit,
@@ -41,7 +43,7 @@ from src.tools.search_knowledge_base import (
     search_knowledge_base_reranked,
 )
 from src.tools.service_status import lookup_service_status, service_ids
-from src.tools.tickets import TICKET_ID_RE, create_ticket, get_ticket
+from src.tools.tickets import TICKET_ID_RE, add_details, create_ticket, get_ticket
 
 Llm = Callable[[list[dict]], ChatResult]
 
@@ -173,7 +175,8 @@ class Nodes:
     def assess(self, state: State) -> dict:
         """Is the evidence good enough?"""
         result = SearchResult.model_validate(state["search_result"])
-        chunks = [hit.model_dump() for hit in result.hits[: config.ANSWER_MAX_CHUNKS]]
+        hits = with_current_policy(result.hits[: config.ANSWER_MAX_CHUNKS])
+        chunks = [hit.model_dump() for hit in hits]
         update = {"weak_evidence": is_weak(result), "retrieved_chunks": chunks}
         if not chunks:
             update["answer"] = NOT_FOUND_TEXT  # used if a rewrite does not help either
@@ -270,6 +273,7 @@ class Nodes:
         reply = self.deps.helper_llm([{"role": "system", "content": TICKET_PROMPT}, *messages])
         return {
             "ticket_draft": parse_draft(reply.text, state["question"]).model_dump(),
+            "ticket_question": parse_question(reply.text),
             # One key per question, fixed BEFORE approval: a repeat cannot make a second ticket.
             "idempotency_key": f"{state['thread_id']}:{state['turn']}",
             "approval_state": "pending",
@@ -277,11 +281,22 @@ class Nodes:
         }
 
     def approval(self, state: State) -> dict:
-        """Stop and wait. Only an exact "approve" for this very draft counts as a yes."""
-        key = state["idempotency_key"]
-        decision = interrupt({"ticket_draft": state["ticket_draft"], "idempotency_key": key})
-        if decision == {"decision": "approve", "idempotency_key": key}:
+        """Stop and wait. Only an exact "approve" for this very draft counts as a yes.
+
+        The user may add a missing detail in their own words; the LLM does not touch it.
+        """
+        key, draft = state["idempotency_key"], state["ticket_draft"]
+        question = state.get("ticket_question")
+        decision = interrupt(
+            {"ticket_draft": draft, "ticket_question": question, "idempotency_key": key}
+        )
+        details = decision.get("details") if isinstance(decision, dict) else None
+        yes = {"decision": "approve", "idempotency_key": key}
+        if decision == yes:
             return {"approval_state": "approved"}
+        if isinstance(details, str) and decision == {**yes, "details": details}:
+            draft = add_details(draft, question, details)
+            return {"approval_state": "approved", "ticket_draft": draft}
         return {"approval_state": "rejected", "answer": REJECTED_TEXT}
 
     @guarded

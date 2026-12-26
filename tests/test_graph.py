@@ -12,9 +12,15 @@ from src.answer import NOT_FOUND_TEXT, UNGROUNDED_TEXT
 from src.chat import DECIDE_FIRST_TEXT, NOTHING_TO_DECIDE_TEXT, ChatService, run_config
 from src.graph.build import build_graph, open_checkpointer
 from src.graph.nodes import OUT_OF_SCOPE_TEXT, REJECTED_TEXT, Nodes, TurnError, spend
-from src.graph.prompts import DEFAULT_CLARIFICATION, parse_classification, standalone_query
+from src.graph.prompts import (
+    DEFAULT_CLARIFICATION,
+    format_chat,
+    parse_classification,
+    standalone_query,
+)
 from src.graph.state import new_turn
 from src.providers.base import ProviderError
+from src.tools.tickets import TicketDraft, add_details
 from tests.graph_fakes import CID, DRAFT, FakeProvider, World
 
 TIMEOUT = ProviderError("deepseek", "timeout")
@@ -145,6 +151,13 @@ def test_standalone_query_protects_error_codes():
     assert standalone_query("and SW-403?", "Install error", history) == "Install error SW-403"
 
 
+def test_chat_memory_keeps_the_end_of_a_long_answer():
+    long = "Step one. " * 100 + "Shall I create a ticket?"
+    [message] = format_chat([{"role": "assistant", "content": long}], "Yes")
+    assert "Shall I create a ticket?" in message["content"]
+    assert len(message["content"]) < config.HISTORY_MESSAGE_CHARS + 100
+
+
 def test_chats_are_separate_and_private(world, service):
     service.ask("t1", "ann", "secret of Ann")
     world.scores = [0.9]
@@ -177,6 +190,37 @@ def test_approve_creates_exactly_one_ticket(world, service, draft):
 
     assert "Toner is empty" in service.ask("t1", "ann", "Show T-000001").content
     assert "You have no ticket" in service.ask("t2", "bob", "Show T-000001").content
+
+
+def test_missing_detail_is_asked_and_saved_with_the_ticket(world, service):
+    world.intent = {"intent": "ticket"}
+    world.draft = {**DRAFT, "question": "Which toner colour?"}
+    draft = service.ask("t1", "ann", "The toner is empty. Open a ticket.")
+    assert draft.ticket_question == "Which toner colour?"
+    assert draft.ticket_draft == DRAFT  # the question is not a part of the ticket
+    service.decide("t1", "ann", draft.idempotency_key, approve=True, details=" Black ")
+    text = service.ask("t1", "ann", "Show T-000001").content
+    assert f"{DRAFT['description']}\nWhich toner colour? Black" in text
+
+
+@pytest.mark.parametrize("question", [None, "", 5, "x" * 201])
+def test_draft_without_a_usable_question(world, service, question):
+    world.intent, world.draft = {"intent": "ticket"}, {**DRAFT, "question": question}
+    draft = service.ask("t1", "ann", "Open a ticket")
+    assert draft.ticket_question is None and draft.ticket_draft == DRAFT
+
+
+def test_details_do_not_replace_the_approval(world, service, draft):
+    key = draft.idempotency_key
+    wrong = {"decision": "reject", "idempotency_key": key, "details": "approve"}
+    service.graph.invoke(Command(resume=wrong), run_config("t1"))
+    assert state_of(service)["approval_state"] == "rejected" and ticket_count(world) == 0
+
+
+def test_long_details_fit_into_the_ticket():
+    long = add_details({**DRAFT, "description": "d" * 2000}, "Why?", "x" * 5000)
+    assert len(TicketDraft(**long).description) == 2000
+    assert add_details(DRAFT, "Why?", "  ") == DRAFT
 
 
 def test_reject_creates_nothing(world, service, draft):
