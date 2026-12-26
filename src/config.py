@@ -4,6 +4,7 @@ Keys come from the environment (.env), never from this file.
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -166,11 +167,25 @@ MAX_WRITES = 1
 # has already started can still run until its own timeout.
 TURN_BUDGET_SECONDS = 90.0
 TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
-GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 12
+GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 13
 HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
 HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
-# Order in which the router tries providers. Qwen joins in Steps 13-14.
-PROVIDER_ORDER = ("deepseek",)
+
+# Model router (Step 14, src/router.py, docs/router.md). The first usable model in the list
+# gets the job, the next one is the reserve. Qwen takes part only if QWEN_BASE_URL is set.
+# NOT measured yet, a first guess to check in Step 20:
+# - routine answers: Qwen, because the rented GPU is paid by the hour anyway;
+# - the rest: DeepSeek, the only model we have checked on our own questions (Step 11).
+ROUTES = {
+    "helper": ("deepseek", "qwen"),
+    "routine": ("qwen", "deepseek"),
+    "complex": ("deepseek", "qwen"),
+}
+ROUTER_LONG_QUESTION_CHARS = 300  # a longer question counts as complex; a guess
+BREAKER_FAILURES = 2  # errors in a row before a model is paused
+BREAKER_PAUSE_SECONDS = 60.0
+CACHE_SECONDS = 3600.0  # so an edited document reaches everybody within an hour
+CACHE_MAX_ANSWERS = 200
 
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
@@ -182,10 +197,50 @@ SERVICE_STATUS_FILE = ROOT / "data" / "service_status.json"
 # Qwen on Vast.ai (Step 5b: GPU choice). Sizes from the Hugging Face API, 2026-12-25.
 QWEN_GGUF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"
 QWEN_GGUF_SIZE_GB = {"UD-Q4_K_M": 35.18, "UD-Q5_K_M": 42.38, "UD-Q6_K": 50.95}
+# The second file of each variant is the n-gram table ("engram"). It can stay on the disk, so the
+# GPU needs only the first file (docs/qwen_model_card.md).
+QWEN_GGUF_GPU_GB = {"UD-Q4_K_M": 23.66, "UD-Q5_K_M": 27.02, "UD-Q6_K": 29.19}
+QWEN_GGUF_REVISION = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"  # repository commit, 2026-12-09
+
+# Qwen calls (src/providers/qwen.py). First values, not measured: tune on dev cases in Step 13.
+QWEN_MODEL = "qwen4-35b-a3b"  # the name we give the server with --alias
+QWEN_THINKING = False
+QWEN_TEMPERATURE = 0.0  # the model card says 0.7 without thinking; we want steady answers
+QWEN_MAX_TOKENS = 800
+# Short and without retries: DeepSeek must still have time to answer (TURN_BUDGET_SECONDS).
+QWEN_TIMEOUT_SECONDS = 30.0
+QWEN_CONNECT_TIMEOUT_SECONDS = 5.0  # a switched-off server is noticed quickly
+QWEN_MAX_RETRIES = 0
+QWEN_GPU_USD_PER_HOUR = 0.428  # RTX A6000 48 GB on 2026-12-26; set the real price when renting
 VAST_SEARCH_URL = "https://console.vast.ai/api/v0/bundles/"  # public offer search, no key
+VAST_API_URL = "https://console.vast.ai/api"  # renting and deleting, needs VAST_API_KEY
 VAST_TIMEOUT_SECONDS = 30.0
 VAST_DISK_GB = 100  # Q4 + Q5 files for the Step 15 benchmark + system
 VAST_MIN_RELIABILITY = 0.98
+VAST_MAX_HOURS = 4.0  # the server deletes itself after this time, in case we forget it
+VAST_START_TIMEOUT_SECONDS = 900  # wait for a rented machine to load the image
+
+# Deployment (Step 12c, deploy/, docs/deployment.md). Checked 2026-12-26.
+# Ready llama.cpp server image, release v1.2.0 (2026-12-16), pinned by digest.
+QWEN_SERVER_IMAGE = (
+    "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.2.0"
+    "@sha256:e9f4537d3414ae273e082ca8c75fef8f317d741d4e81a86dc43316c1b2110e33"
+)
+QWEN_MIN_CUDA = 12.8  # the image is built for CUDA 12.8; an older driver cannot run it
+QWEN_CONTEXT_TOKENS = 16_384
+QWEN_FREE_VRAM_GB = 3  # room for the context and buffers, estimate
+QWEN_LOCAL_PORT = 8080
+# SHA-256 of the two files of each variant, from the Hugging Face API.
+QWEN_GGUF_SHA256 = {
+    "UD-Q4_K_M": (
+        "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    ),
+    "UD-Q5_K_M": (
+        "c771c1adb2327a9948a272853e727b2e416a2e8f05b1f2dd4dfc73a9cb05db5d",
+        "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+    ),
+}
 
 
 class Secrets(BaseSettings):
@@ -195,6 +250,11 @@ class Secrets(BaseSettings):
 
     pinecone_api_key: SecretStr = SecretStr("")
     deepseek_api_key: SecretStr = SecretStr("")
+    qwen_base_url: str = ""  # our llama-server, for example https://.../v1
+    qwen_api_key: SecretStr = SecretStr("")
+    vast_api_key: SecretStr = SecretStr("")
+    # Not a secret, but also read from .env: use only this model (experiments, Step 20).
+    provider_override: Literal["", "deepseek", "qwen"] = ""
 
 
 def validate_namespace(namespace: str) -> str:

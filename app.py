@@ -3,8 +3,8 @@
 Run from the project root:
     streamlit run app.py
 
-A knowledge question is two paid DeepSeek calls (find the intent, answer), three
-if the query had to be rewritten: usually about $0.001.
+A knowledge question is two model calls (find the intent, answer), three if the query
+had to be rewritten: usually about $0.001. The router chooses the model (src/router.py).
 """
 
 import streamlit as st
@@ -106,5 +106,5 @@ if question and question.strip():
 with st.sidebar:
     st.button("New chat", key="new_chat", on_click=new_chat, type="primary", icon="➕")
     st.caption(f"Questions in this chat: {count_questions(st.session_state.messages)}")
-    st.caption(f"DeepSeek cost in this chat: <= ${total_cost(st.session_state.messages):.5f}")
+    st.caption(f"Model cost in this chat: <= ${total_cost(st.session_state.messages):.5f}")
     st.caption("The assistant remembers the last messages of this chat.")

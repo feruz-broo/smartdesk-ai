@@ -69,4 +69,5 @@ def test_search_sends_filters_and_timeout(monkeypatch):
     assert query["type"] == "on-demand"
     assert query["gpu_ram"] == {"gte": 45 * 1024, "lte": 50 * 1024}
     assert query["disk_space"] == {"gte": config.VAST_DISK_GB}
+    assert query["cuda_max_good"] == {"gte": config.QWEN_MIN_CUDA}
     assert query["limit"] == 3

@@ -20,6 +20,7 @@ def build_graph(
     nodes = n.Nodes(deps)
     graph = StateGraph(State)
     for name in (
+        "quick_reply",
         "classify",
         "retrieve",
         "assess",
@@ -37,16 +38,15 @@ def build_graph(
     ):
         graph.add_node(name, getattr(nodes, name))
 
-    graph.add_edge(START, "classify")
+    graph.add_edge(START, "quick_reply")
+    graph.add_conditional_edges("quick_reply", n.after_quick_reply)
     graph.add_conditional_edges("classify", n.after_classify)
     # knowledge
     graph.add_conditional_edges("retrieve", n.error_or("assess"), ["assess", "recover"])
     graph.add_conditional_edges("assess", n.after_assess)
     graph.add_conditional_edges("rewrite", n.after_rewrite)
     graph.add_conditional_edges("router", n.error_or("generate"), ["generate", "recover"])
-    graph.add_conditional_edges(
-        "generate", n.after_generate(deps), ["validate", "router", "recover"]
-    )
+    graph.add_conditional_edges("generate", n.error_or("validate"), ["validate", "recover"])
     graph.add_edge("validate", "finish")
     # status and tickets
     for name in ("service_status", "ticket_lookup", "create_ticket"):

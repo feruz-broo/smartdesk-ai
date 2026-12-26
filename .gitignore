@@ -19,6 +19,9 @@ models/
 *.sqlite3
 *.sqlite3-*
 
+# The rented server: address and ID
+deploy/.state/
+
 # Private traces, logs and caches
 traces/
 logs/

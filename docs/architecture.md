@@ -73,15 +73,15 @@ flowchart TB
 
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
     classDef planned fill:#f2f2f2,stroke:#888,stroke-dasharray:5 4,color:#444
-    class chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite done
-    class router,qwen,langsmith planned
+    class router,chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite done
+    class qwen,langsmith planned
 ```
 
 Notes:
 - The graph saves a checkpoint to SQLite after every node (memory between turns); LangSmith traces every node. Only one arrow of each is drawn to keep the picture readable.
-- The router node exists but has only one provider to choose; its rules come in Step 14.
+- The router rules work (Step 14, [router.md](router.md)). Qwen takes part when `QWEN_BASE_URL` is set; no real server was used yet.
 - Pinecone is green: dense search, hybrid search (BM25 runs locally) and rerank work.
-- The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn (Step 14).
+- The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn. The picture shows it for the answer; the small jobs (intent, rewrite, draft) have the same fallback.
 
 ## 2. The simple path (Step 4, before LangGraph)
 
@@ -135,8 +135,8 @@ sequenceDiagram
 |---|---|---|---|
 | Streamlit | chat UI only, no business logic | `app.py`, `src/chat.py` | done (Step 4) |
 | LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8) |
-| Router | rule-based model choice, 1 fallback | `src/graph/`, `src/providers/` | node and fallback path done, rules planned (Step 14) |
-| Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` | planned (Steps 12–13); GPU choice in Step 5 |
+| Router | rule-based model choice, 1 fallback, pause after errors | `src/router.py`, `src/privacy.py`, `src/graph/nodes.py` | done with fake Qwen (Step 14, [router.md](router.md)) |
+| Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` ([deployment.md](deployment.md)) | scripts ready (Step 12), not rented yet (Step 13) |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | common interface done (Step 10a, `docs/providers.md`) |
 | Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
 | Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | done (Steps 3c, 8) |

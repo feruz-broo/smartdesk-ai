@@ -198,9 +198,10 @@ def test_missing_detail_is_asked_and_saved_with_the_ticket(world, service):
     draft = service.ask("t1", "ann", "The toner is empty. Open a ticket.")
     assert draft.ticket_question == "Which toner colour?"
     assert draft.ticket_draft == DRAFT  # the question is not a part of the ticket
-    service.decide("t1", "ann", draft.idempotency_key, approve=True, details=" Black ")
+    done = service.decide("t1", "ann", draft.idempotency_key, approve=True, details=" Black ")
+    assert "Which toner colour? Black" in done.content  # the user sees what was saved
     text = service.ask("t1", "ann", "Show T-000001").content
-    assert f"{DRAFT['description']}\nWhich toner colour? Black" in text
+    assert f"{DRAFT['description']}\n\nWhich toner colour? Black" in text
 
 
 @pytest.mark.parametrize("question", [None, "", 5, "x" * 201])
@@ -276,7 +277,8 @@ def test_provider_error_is_recovered(world, service):
 
 @pytest.mark.parametrize("backup_works", [True, False])
 def test_one_fallback_at_most(world, tmp_path, monkeypatch, backup_works):
-    monkeypatch.setattr(config, "PROVIDER_ORDER", ("deepseek", "backup", "third"))
+    order = ("deepseek", "backup", "third")
+    monkeypatch.setattr(config, "ROUTES", dict.fromkeys(config.ROUTES, order))
     world.answer = TIMEOUT
     used = []
 

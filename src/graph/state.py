@@ -9,6 +9,8 @@ import operator
 import time
 from typing import Annotated, Literal, TypedDict
 
+from src.privacy import hide_secrets
+
 Intent = Literal["knowledge", "status", "ticket", "clarification", "out_of_scope"]
 ApprovalState = Literal["none", "pending", "approved", "rejected"]
 
@@ -27,6 +29,21 @@ class TokenUsage(TypedDict):
     completion_tokens: int
 
 
+class LlmCall(TypedDict):
+    """One line of the routing log. No prompts and no answers here."""
+
+    job: str  # intent, rewrite, answer or draft
+    provider: str
+    reason: str
+    fallback: bool  # True: the reserve model after an error
+    status: str  # "ok" or the kind of error
+    seconds: float
+    prompt_tokens_estimate: int  # before the call: 4 characters are about 1 token
+    prompt_tokens: int
+    completion_tokens: int
+    cost_usd: float
+
+
 class State(TypedDict, total=False):
     # the whole chat
     thread_id: str
@@ -34,7 +51,7 @@ class State(TypedDict, total=False):
     messages: Annotated[list[dict], operator.add]  # nodes return only the new ones
     turn: int
     # the current question
-    question: str  # exactly what the user wrote
+    question: str  # what the user wrote, without secrets
     started_at: float
     intent: Intent | None
     query: str  # what we search for; makes sense without the earlier messages
@@ -43,8 +60,10 @@ class State(TypedDict, total=False):
     search_result: dict | None  # best search so far (SearchResult as a dict)
     retrieved_chunks: list[dict]  # chunks given to the LLM
     weak_evidence: bool
-    provider: str | None
+    sensitive: bool  # the message had a password or key; it is masked in `question`
+    provider: str | None  # who writes the answer
     route_reason: str
+    llm_calls: list[LlmCall]  # the log of this turn
     failed_providers: list[str]
     raw_answer: str  # the LLM's text before validation
     answer: str  # what the user sees
@@ -62,7 +81,7 @@ class State(TypedDict, total=False):
 
 def new_turn(thread_id: str, user_id: str, message: str) -> State:
     """Graph input for a new user message: resets everything except the chat itself."""
-    message = message.strip()
+    message, sensitive = hide_secrets(message.strip())  # the secret is not saved anywhere
     return State(
         thread_id=thread_id,
         user_id=user_id,
@@ -76,8 +95,10 @@ def new_turn(thread_id: str, user_id: str, message: str) -> State:
         search_result=None,
         retrieved_chunks=[],
         weak_evidence=False,
+        sensitive=sensitive,
         provider=None,
         route_reason="",
+        llm_calls=[],
         failed_providers=[],
         raw_answer="",
         answer="",

@@ -43,6 +43,7 @@ def search(vram_gb: int, limit: int) -> list[dict]:
         "disk_space": {"gte": config.VAST_DISK_GB},
         "inet_down": {"gte": 300},
         "cpu_ram": {"gte": 30 * 1024},
+        "cuda_max_good": {"gte": config.QWEN_MIN_CUDA},  # older drivers cannot run our image
         "type": "on-demand",
         "order": [["dph_total", "asc"]],
         "limit": limit,
@@ -63,6 +64,7 @@ def summarize(offer: dict) -> dict:
         "id": offer["id"],
         "gpu": offer["gpu_name"],
         "vram_gb": round(offer["gpu_ram"] / 1024),
+        "cuda": offer.get("cuda_max_good"),
         "mem_bw_gbs": round(offer.get("gpu_mem_bw") or 0),
         "price_search_h": round(offer["dph_total"], 3),
         "price_real_h": round(offer["dph_base"] + disk_per_hour, 3),
@@ -102,7 +104,7 @@ def main() -> None:
                 f"  {row['gpu']:15} ${row['price_real_h']:.3f}/h (search ${row['price_search_h']:.3f})"
                 f"  download ${row['download_usd']:.2f}  rel {row['reliability']:.4f}"
                 f"  {row['mem_bw_gbs']} GB/s  {row['inet_down_mbps']} Mb/s"
-                f"  RAM {row['cpu_ram_gb']} GB  max {row['max_days']} d  {row['location']}"
+                f"  CUDA {row['cuda']}  RAM {row['cpu_ram_gb']} GB  max {row['max_days']} d  {row['location']}"
                 f"  id {row['id']}"
             )
         print()

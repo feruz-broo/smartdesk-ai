@@ -2,7 +2,6 @@
 
 import json
 
-from src import config
 from src.graph.nodes import Deps
 from src.graph.prompts import CLASSIFY_PROMPT, TICKET_PROMPT
 from src.providers.base import ChatResult, Usage
@@ -65,7 +64,8 @@ class World:
         return Deps(
             **{
                 "search": self.search,
-                "providers": {config.PROVIDER_ORDER[0]: FakeProvider(self.llm)},
+                "providers": {"deepseek": FakeProvider(self.llm)},
+                "override": "",
                 "create_ticket": lambda **kw: create_ticket(**kw, path=self.tickets_db),
                 "get_ticket": lambda tid, **kw: get_ticket(tid, **kw, path=self.tickets_db),
                 **changes,

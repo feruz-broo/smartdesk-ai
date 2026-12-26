@@ -4,7 +4,8 @@ A node takes the state and returns only the fields it changes. A function
 named after_* reads the state and names the next node.
 
 Rules enforced here in code, not by the LLM:
-- limits per turn (spend, check_budget);
+- limits per turn (spend, check_budget), at most one reserve model (ask_llm);
+- a message with a password or key goes to no outside service (quick_reply);
 - only retrieved chunk IDs may be cited (validate);
 - a ticket is written only in create_ticket, and only if approval_state is
   "approved", which only the user's click can set.
@@ -34,24 +35,28 @@ from src.graph.prompts import (
 )
 from src.graph.state import State
 from src.providers import open_providers
-from src.providers.base import ChatResult, Provider, ProviderError, Usage
+from src.providers.base import ChatResult, Provider, ProviderError
 from src.retrieval.policies import with_current_policy
-from src.retrieval.rewrite import is_better, is_weak, rewrite_query
+from src.retrieval.rewrite import check_rewrite, is_better, is_weak, rewrite_messages
+from src.router import AnswerCache, JobKind, Route, Router, answer_kind, greeting_reply
 from src.tools.search_knowledge_base import (
     SearchHit,
     SearchResult,
     search_knowledge_base_reranked,
 )
 from src.tools.service_status import lookup_service_status, service_ids
-from src.tools.tickets import TICKET_ID_RE, add_details, create_ticket, get_ticket
-
-Llm = Callable[[list[dict]], ChatResult]
+from src.tools.tickets import TICKET_ID_RE, Ticket, add_details, create_ticket, get_ticket
 
 OUT_OF_SCOPE_TEXT = (
     "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. "
     "I cannot reveal passwords, change accounts or security settings, or ignore my rules."
 )
 REJECTED_TEXT = "OK, I did not create a ticket."
+SENSITIVE_TEXT = (
+    "Your message seems to contain a password, key or card number, so I did not send it anywhere. "
+    "Please write it again without the secret. If the password is real, change it to be safe."
+)
+NO_MODEL_TEXT = "No language model is available now. Please try again in a few minutes."
 
 
 class TurnError(RuntimeError):
@@ -64,14 +69,10 @@ class Deps:
 
     search: Callable[[str], SearchResult] = search_knowledge_base_reranked
     providers: dict[str, Provider] = field(default_factory=open_providers)
+    override: str = field(default_factory=lambda: config.get_secrets().provider_override)
     lookup_status: Callable = lookup_service_status
     create_ticket: Callable = create_ticket
     get_ticket: Callable = get_ticket
-
-    @property
-    def helper_llm(self) -> Llm:
-        """The model for small jobs: classify, rewrite, ticket draft."""
-        return self.providers[config.PROVIDER_ORDER[0]].invoke
 
 
 # ---- limits and errors ----------------------------------------------------
@@ -85,23 +86,19 @@ def spend(state: State, what: str, limit: int) -> dict:
     return {**attempts, what: attempts[what] + 1}
 
 
-def check_budget(state: State) -> None:
-    """Stop before a new external call if this turn took too long or cost too much."""
+def budget_problem(state: State) -> str | None:
+    """Has this turn taken too long or cost too much?"""
     if time.time() - state["started_at"] > config.TURN_BUDGET_SECONDS:
-        raise TurnError("This took too long, so I stopped. Please try again.")
+        return "This took too long, so I stopped. Please try again."
     if state["cost_estimate"] >= config.TURN_BUDGET_USD:
-        raise TurnError("The budget for one question is used up. Please ask a shorter question.")
+        return "The budget for one question is used up. Please ask a shorter question."
+    return None
 
 
-def add_usage(state: State, usage: Usage) -> dict:
-    total = state["token_usage"]
-    return {
-        "token_usage": {
-            "prompt_tokens": total["prompt_tokens"] + usage.prompt_tokens,
-            "completion_tokens": total["completion_tokens"] + usage.completion_tokens,
-        },
-        "cost_estimate": state["cost_estimate"] + usage.cost_usd,
-    }
+def check_budget(state: State) -> None:
+    """Stop before a new external call."""
+    if problem := budget_problem(state):
+        raise TurnError(problem)
 
 
 def describe_error(error: Exception) -> str:
@@ -135,25 +132,112 @@ def guarded(node):
 class Nodes:
     def __init__(self, deps: Deps):
         self.deps = deps
+        self.models = Router(deps.providers, deps.override)
+        self.cache = AnswerCache()
+
+    def ask_llm(
+        self,
+        state: State,
+        job: str,
+        messages: list[dict],
+        kind: JobKind = "helper",
+        route: Route | None = None,
+    ) -> tuple[ChatResult | None, dict]:
+        """One LLM job: the chosen model, and after an error the reserve model.
+
+        Returns the reply and the fields to save. No reply = nobody answered, and
+        the fields contain the error. Every call, also a failed one, is logged.
+        """
+        calls, failed = list(state["llm_calls"]), list(state["failed_providers"])
+        attempts, tokens = dict(state["attempts"]), dict(state["token_usage"])
+        cost, error, reply = state["cost_estimate"], NO_MODEL_TEXT, None
+        is_fallback = False
+        route = route or self.models.choose(kind, f"small job ({job})", failed)
+        while route and not reply:
+            started = time.perf_counter()
+            try:
+                reply = self.deps.providers[route.provider].invoke(messages)
+                status = "ok"
+                self.models.breaker.worked(route.provider)
+            except ProviderError as problem:
+                status, error = problem.kind, str(problem)
+                self.models.breaker.failed(route.provider, problem.kind)
+            used = {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+            if reply:
+                used = {name: getattr(reply.usage, name) for name in used}
+            tokens["prompt_tokens"] += used["prompt_tokens"]
+            tokens["completion_tokens"] += used["completion_tokens"]
+            cost += used["cost_usd"]
+            calls.append(
+                {
+                    "job": job,
+                    "provider": route.provider,
+                    "reason": route.reason,
+                    "fallback": is_fallback,
+                    "status": status,
+                    "seconds": round(time.perf_counter() - started, 2),
+                    "prompt_tokens_estimate": sum(len(m["content"]) for m in messages) // 4,
+                    **used,
+                }
+            )
+            if not reply:
+                failed.append(route.provider)
+                why = f"fallback: {route.provider} failed ({status})"
+                route = None
+                if attempts["fallbacks"] < config.MAX_FALLBACKS and not budget_problem(state):
+                    route = self.models.choose_reserve(kind, why, failed)
+                if route:
+                    route = Route(route.provider, why)
+                    is_fallback = True
+                    attempts["fallbacks"] += 1
+        return reply, {
+            "llm_calls": calls,
+            "failed_providers": failed,
+            "attempts": attempts,
+            "token_usage": tokens,
+            "cost_estimate": cost,
+            "error": None if reply else error,
+        }
 
     @guarded
-    def classify(self, state: State) -> dict:
-        """Check the input, find the intent, make the question complete with the chat memory."""
+    def quick_reply(self, state: State) -> dict:
+        """Check the message; answer without a model if that is safe."""
         message = state["question"]
         if not message:
             raise TurnError("Please write a question.")
         if len(message) > config.CHAT_MAX_QUESTION_CHARS:
             raise TurnError(f"Please use at most {config.CHAT_MAX_QUESTION_CHARS} characters.")
-        history = state["messages"][:-1]
+        update = {"turn": state.get("turn", 0) + 1}
+        if state["sensitive"]:
+            return {**update, "answer": SENSITIVE_TEXT, "route_reason": "no model: secret found"}
+        if greeting := greeting_reply(message):
+            return {**update, "answer": greeting, "route_reason": "no model: greeting"}
+        # A later question may depend on the chat ("and then?"), and an experiment needs real calls.
+        can_use_cache = len(state["messages"]) == 1 and not self.deps.override
+        if can_use_cache and (saved := self.cache.get(message)):
+            return {
+                **update,
+                "intent": "knowledge",
+                "answer": saved.text,
+                "citation_ids": saved.citation_ids,
+                "route_reason": "no model: the same question was answered recently",
+            }
+        return update
+
+    @guarded
+    def classify(self, state: State) -> dict:
+        """Find the intent, make the question complete with the chat memory."""
+        message, history = state["question"], state["messages"][:-1]
         prompt = [{"role": "system", "content": CLASSIFY_PROMPT}, *format_chat(history, message)]
-        reply = self.deps.helper_llm(prompt)
+        reply, log = self.ask_llm(state, "intent", prompt)
+        if reply is None:
+            return log
         found = parse_classification(reply.text)
         update = {
-            "turn": state.get("turn", 0) + 1,
+            **log,
             "intent": found.intent,
             "query": standalone_query(message, found.query, history),
             "service": (found.service or "").strip()[:50] or None,
-            **add_usage(state, reply.usage),
         }
         if found.intent == "clarification":
             update["answer"] = (found.clarifying_question or "").strip() or DEFAULT_CLARIFICATION
@@ -186,46 +270,39 @@ class Nodes:
     def rewrite(self, state: State) -> dict:
         """Weak evidence: ask once for a better search query."""
         check_budget(state)
-        attempts = spend(state, "rewrites", config.MAX_REWRITES)
-        try:
-            query, usage = rewrite_query(state["query"], self.deps.helper_llm)
-        except ProviderError:
-            return {"attempts": attempts}  # the rewrite only helps; go on without it
-        return {"attempts": attempts, "rewritten_query": query, **add_usage(state, usage)}
+        state = {**state, "attempts": spend(state, "rewrites", config.MAX_REWRITES)}
+        reply, log = self.ask_llm(state, "rewrite", rewrite_messages(state["query"]))
+        # The rewrite only helps, so an error does not stop the turn.
+        query = check_rewrite(state["query"], reply.text) if reply else None
+        return {**log, "rewritten_query": query, "error": None}
 
     @guarded
     def router(self, state: State) -> dict:
-        """Choose the model. Real rules (privacy, budget, length) come in Step 14."""
-        failed = state["failed_providers"]
-        name = next_provider(self.deps, failed)
-        if name is None:
-            raise TurnError("No language model is available. Please try again later.")
-        if not failed:
-            return {"provider": name, "route_reason": f"{name}: first available provider"}
-        return {
-            "provider": name,
-            "route_reason": f"{name}: fallback, {failed[-1]} did not answer",
-            "attempts": spend(state, "fallbacks", config.MAX_FALLBACKS),
-            "error": None,
-        }
+        """Choose the model for the answer, BEFORE calling it (rules: src/router.py)."""
+        check_budget(state)
+        kind, why = answer_kind(state["question"], state["weak_evidence"])
+        route = self.models.choose(kind, why, state["failed_providers"])
+        if route is None:
+            raise TurnError(NO_MODEL_TEXT)
+        return {"provider": route.provider, "route_reason": route.reason}
 
     @guarded
     def generate(self, state: State) -> dict:
-        """Ask the chosen model to answer from the chunks."""
-        check_budget(state)
+        """Ask the chosen model to answer from the chunks; AFTER an error, the reserve model."""
         hits = [SearchHit.model_validate(chunk) for chunk in state["retrieved_chunks"]]
         question = state["question"]
         if state["query"] != question:
             question += f"\n(In this conversation it means: {state['query']})"
-        name = state["provider"]
-        try:
-            reply = self.deps.providers[name].invoke(build_messages(question, hits))
-        except ProviderError as error:
-            return {
-                "failed_providers": [*state["failed_providers"], name],
-                "error": describe_error(error),
-            }
-        return {"raw_answer": reply.text, **add_usage(state, reply.usage)}
+        kind, _ = answer_kind(state["question"], state["weak_evidence"])
+        route = Route(state["provider"], state["route_reason"])
+        reply, log = self.ask_llm(state, "answer", build_messages(question, hits), kind, route)
+        last = log["llm_calls"][-1]
+        return {
+            **log,
+            "provider": last["provider"],
+            "route_reason": last["reason"],
+            "raw_answer": reply.text if reply else "",
+        }
 
     def validate(self, state: State) -> dict:
         """Keep only citations of retrieved chunks; no valid citation = no answer."""
@@ -233,6 +310,9 @@ class Nodes:
             return {"answer": NOT_FOUND_TEXT}
         allowed = [chunk["citation_id"] for chunk in state["retrieved_chunks"]]
         text, valid, _ = check_citations(state["raw_answer"], allowed)
+        first_question = len(state["messages"]) == 1
+        if valid and first_question and not state["weak_evidence"] and not self.deps.override:
+            self.cache.put(state["question"], text, valid)
         return {"answer": text if valid else UNGROUNDED_TEXT, "citation_ids": valid}
 
     @guarded
@@ -258,26 +338,28 @@ class Nodes:
         ticket = self.deps.get_ticket(ticket_id, user_id=state["user_id"])
         if ticket is None:
             return {"attempts": attempts, "answer": f"You have no ticket {ticket_id.upper()}."}
-        text = (
-            f"**{ticket.ticket_id}: {ticket.subject}**\n\n{ticket.description}\n\n"
-            f"Category: {ticket.category}. Priority: {ticket.priority}. "
-            f"Created: {ticket.created_at}."
-        )
-        return {"attempts": attempts, "answer": text, "ticket_id": ticket.ticket_id}
+        return {
+            "attempts": attempts,
+            "answer": show_ticket(ticket),
+            "ticket_id": ticket.ticket_id,
+        }
 
     @guarded
     def ticket_draft(self, state: State) -> dict:
         """Prepare a draft. Nothing is saved here."""
         check_budget(state)
         messages = format_chat(state["messages"][:-1], state["question"])
-        reply = self.deps.helper_llm([{"role": "system", "content": TICKET_PROMPT}, *messages])
+        prompt = [{"role": "system", "content": TICKET_PROMPT}, *messages]
+        reply, log = self.ask_llm(state, "draft", prompt)
+        if reply is None:
+            return log
         return {
+            **log,
             "ticket_draft": parse_draft(reply.text, state["question"]).model_dump(),
             "ticket_question": parse_question(reply.text),
             # One key per question, fixed BEFORE approval: a repeat cannot make a second ticket.
             "idempotency_key": f"{state['thread_id']}:{state['turn']}",
             "approval_state": "pending",
-            **add_usage(state, reply.usage),
         }
 
     def approval(self, state: State) -> dict:
@@ -313,29 +395,43 @@ class Nodes:
         return {
             "attempts": attempts,
             "ticket_id": ticket.ticket_id,
-            "answer": f"Ticket **{ticket.ticket_id}** is created: {ticket.subject}",
+            "answer": f"Your ticket is created.\n\n{show_ticket(ticket)}",
         }
 
     def recover(self, state: State) -> dict:
-        """Something failed: say so instead of guessing."""
-        return {"answer": f"Cannot answer: {state['error']}", "citation_ids": []}
+        """Something failed: say so instead of guessing, and show what was already found."""
+        answer, found = f"Cannot answer: {state['error']}", []
+        if state["retrieved_chunks"] and not state["weak_evidence"]:
+            titles = dict.fromkeys(chunk["title"] for chunk in state["retrieved_chunks"])
+            answer += "\n\nThese documents may help:\n" + "\n".join(f"- {t}" for t in titles)
+            found = [chunk["citation_id"] for chunk in state["retrieved_chunks"]]
+        return {"answer": answer, "citation_ids": found}
 
     def finish(self, state: State) -> dict:
         """Remember the answer for the next questions."""
         return {"messages": [{"role": "assistant", "content": state["answer"]}]}
 
 
+def show_ticket(ticket: Ticket) -> str:
+    """The saved ticket, with the detail the user added before Approve."""
+    description = ticket.description.replace("\n", "\n\n")  # Markdown joins single lines
+    return (
+        f"**{ticket.ticket_id}: {ticket.subject}**\n\n{description}\n\n"
+        f"Category: {ticket.category}. Priority: {ticket.priority}. Created: {ticket.created_at}."
+    )
+
+
 def to_plain(result: SearchResult) -> dict:
     return result.model_dump(exclude={"citation_ids"})  # computed from hits, not a field
 
 
-def next_provider(deps: Deps, failed: list[str]) -> str | None:
-    """The first configured provider that has not failed in this turn."""
-    names = (name for name in config.PROVIDER_ORDER if name in deps.providers)
-    return next((name for name in names if name not in failed), None)
-
-
 # ---- conditional edges ----------------------------------------------------
+
+
+def after_quick_reply(state: State) -> Literal["classify", "finish", "recover"]:
+    if state["error"]:
+        return "recover"
+    return "finish" if state["answer"] else "classify"
 
 
 def after_classify(
@@ -364,20 +460,6 @@ def after_rewrite(state: State) -> Literal["retrieve", "router", "finish", "reco
     if state["rewritten_query"]:
         return "retrieve"
     return "router" if state["retrieved_chunks"] else "finish"
-
-
-def after_generate(deps: Deps):
-    def choose(state: State) -> Literal["validate", "router", "recover"]:
-        if not state["error"]:
-            return "validate"
-        can_retry = (
-            state["provider"] in state["failed_providers"]
-            and state["attempts"]["fallbacks"] < config.MAX_FALLBACKS
-            and next_provider(deps, state["failed_providers"]) is not None
-        )
-        return "router" if can_retry else "recover"
-
-    return choose
 
 
 def after_ticket_draft(state: State) -> Literal["approval", "recover"]:

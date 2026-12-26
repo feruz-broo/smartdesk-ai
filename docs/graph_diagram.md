@@ -11,6 +11,7 @@ config:
 ---
 graph TD;
 	__start__([<p>__start__</p>]):::first
+	quick_reply(quick_reply)
 	classify(classify)
 	retrieve(retrieve)
 	assess(assess)
@@ -26,7 +27,7 @@ graph TD;
 	recover(recover)
 	finish(finish)
 	__end__([<p>__end__</p>]):::last
-	__start__ --> classify;
+	__start__ --> quick_reply;
 	approval -.-> create_ticket;
 	approval -.-> finish;
 	assess -.-> finish;
@@ -41,8 +42,10 @@ graph TD;
 	create_ticket -.-> finish;
 	create_ticket -.-> recover;
 	generate -.-> recover;
-	generate -.-> router;
 	generate -.-> validate;
+	quick_reply -.-> classify;
+	quick_reply -.-> finish;
+	quick_reply -.-> recover;
 	recover --> finish;
 	retrieve -.-> assess;
 	retrieve -.-> recover;
