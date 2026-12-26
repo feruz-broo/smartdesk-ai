@@ -3,7 +3,7 @@
 import pytest
 import yaml
 
-from scripts.check_stories import failed_checks
+from scripts.check_stories import failed_checks, repeats_advice
 from src import config
 from src.chat import ChatService
 from src.graph.build import build_graph, open_checkpointer
@@ -52,6 +52,34 @@ def test_a_good_turn_passes():
 )
 def test_each_check_can_fail(expected, turn, failed):
     assert failed_checks(expected, turn, GOOD_TURN["answer"]) == [failed]
+
+
+# Real answers of the bot, from evals/results/, shortened.
+MAIL_FIRST = """1. Close Outlook completely and open it again [KB-EMAIL-003#000].
+2. Sign in with your new password when asked [KB-EMAIL-003#000].
+3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].
+4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]."""
+MAIL_REPEATED = """What's left to try:
+1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].
+2. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].
+3. You can also reset your password at `reset.kestrel.example` [KB-PWD-005#000]."""
+MAIL_NEW = """1. Wait 30 minutes, or reset your password at `reset.kestrel.example` [KB-PWD-003#000].
+2. Make sure the new password is updated on your phone's Outlook app too, since an old saved
+3. If it still fails, create a ticket in category **Passwords** [KB-PWD-005#000]."""
+VPN_FIRST = """1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].
+2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].
+3. If it still fails, ask your manager to approve VPN access, or create a ticket."""
+VPN_NEW = """1. Ask your manager to approve VPN access [KB-VPN-002#000].
+2. Contractor access expires after 90 days and must be renewed [KB-VPN-005#000]."""
+
+
+def test_repeated_advice_in_other_words_is_found():
+    assert repeats_advice(MAIL_REPEATED, MAIL_FIRST)
+    assert repeats_advice(VPN_FIRST, VPN_FIRST)
+    assert not repeats_advice(MAIL_NEW, MAIL_FIRST)
+    assert not repeats_advice(VPN_NEW, VPN_FIRST)  # "ask your manager" may be said again
+    assert not repeats_advice("Shall I create a ticket?", MAIL_FIRST)
+    assert not repeats_advice(MAIL_FIRST, None)
 
 
 def test_story_file_uses_only_known_checks():

@@ -3,7 +3,7 @@
 Checked on 2026-12-26 in two rounds with the real DeepSeek and Pinecone. Stories and checks:
 `evals/user_stories.yaml`. Answers: `evals/results/user_stories.json`.
 
-Run again (PAID, 18 messages, about $0.007; with `--repeat 5` about $0.035, under a minute):
+Run again (PAID, 12 English messages, about $0.004; `--russian` adds 6; `--repeat 5` runs all five times):
 `python scripts/check_stories.py --out evals/results/user_stories.json`
 
 | Request | What the bot did | Languages |
@@ -19,8 +19,20 @@ The seventh story of the assignment (Qwen endpoint unavailable) works since Step
 fake Qwen server (`tests/test_qwen.py`, `tests/test_router.py`). With a real server: Step 13.
 
 These results are from before Step 14. With the router the stories were run once more: 18 of 18
-(`evals/results/user_stories_router.json`, DeepSeek only, at most $0.006). Reading the answers showed one weak spot that
-the checks do not catch: after "Не помогло" the bot repeated almost the same VPN-403 steps in other words. Not fixed yet.
+(`evals/results/user_stories_router.json`, DeepSeek only, at most $0.006). Reading the answers showed a weak spot that
+the checks did not catch: after "Не помогло" the bot repeated almost the same VPN-403 steps in other words.
+
+**The check is fixed (2026-12-26), the bot is not.** `no_repeat` used to look only for an identical answer. Now it fails
+if at least half of the steps share most of their words with earlier steps ("ask your manager" and "create a ticket" may
+be repeated). The new check on the saved answers, without new calls:
+
+| Saved run | Old check | New check | Repeats |
+|---|---|---|---|
+| before Step 14, 5 runs | 90 of 90 | 85 of 90 | English 3 (all after MAIL-AUTH-01), Russian 2 |
+| with the router, 1 run | 18 of 18 | 17 of 18 | Russian 1 |
+
+So the 90 of 90 above was too optimistic. The limit (70% common words) was chosen on these same 18 follow-up answers.
+The check compares words, not meaning: some Russian answers (for example runs 1 and 5) repeat steps in other words and still pass.
 
 ## What the check found
 

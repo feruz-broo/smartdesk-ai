@@ -1,13 +1,13 @@
 # The required user stories (Step 11), run by scripts/check_stories.py.
 # One item = one chat. English is the wording of the assignment, Russian the
-# wording of the plan. "Qwen endpoint unavailable" is checked in Step 14.
+# wording of the plan; it runs only with --russian. "Qwen endpoint unavailable" is checked in Step 14.
 #
 # Checks for one message (all optional):
 #   intent      allowed intents
 #   cites       at least one of these documents must be cited
 #   steps       true = the answer has numbered steps
 #   query_has   words the search query must contain (memory of the chat)
-#   no_repeat   true = the answer differs from the previous one
+#   no_repeat   true = less than half of the steps repeat the previous answer (by common words)
 #   asks        true = the answer has a question or offers a ticket
 #   says        at least one of these texts is in the answer
 #   draft_has   words the ticket draft must contain; the draft is then approved
