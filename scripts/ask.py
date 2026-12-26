@@ -14,7 +14,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from openai import OpenAIError
 
 from src import config
 from src.answer import answer_question
@@ -32,7 +31,7 @@ def main() -> None:
     filters = {"category": args.category} if args.category else None
     try:
         answer = answer_question(args.question, filters, namespace=args.namespace)
-    except (RuntimeError, OpenAIError) as error:
+    except RuntimeError as error:
         sys.exit(f"Cannot answer: {error}")
 
     print(answer.text)

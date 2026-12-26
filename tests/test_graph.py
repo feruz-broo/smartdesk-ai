@@ -3,8 +3,6 @@
 import sqlite3
 from contextlib import closing
 
-import httpx
-import openai
 import pytest
 from langgraph.types import Command
 
@@ -16,9 +14,10 @@ from src.graph.build import build_graph, open_checkpointer
 from src.graph.nodes import OUT_OF_SCOPE_TEXT, REJECTED_TEXT, Nodes, TurnError, spend
 from src.graph.prompts import DEFAULT_CLARIFICATION, parse_classification, standalone_query
 from src.graph.state import new_turn
-from tests.graph_fakes import CID, DRAFT, World
+from src.providers.base import ProviderError
+from tests.graph_fakes import CID, DRAFT, FakeProvider, World
 
-TIMEOUT = openai.APITimeoutError(request=httpx.Request("POST", "https://secret.test"))
+TIMEOUT = ProviderError("deepseek", "timeout")
 
 
 @pytest.fixture
@@ -223,10 +222,10 @@ def test_unreadable_draft_is_built_from_the_users_words(world, service):
 # ---- errors and limits ----
 
 
-def test_provider_error_is_recovered_without_leaking_details(world, service):
+def test_provider_error_is_recovered(world, service):
     world.answer = TIMEOUT
     reply = service.ask("t1", "ann", "VPN?")
-    assert reply.error and "APITimeoutError" in reply.content and "secret" not in reply.content
+    assert reply.error and "did not answer in time" in reply.content
     world.answer, world.scores = f"Fine [{CID}].", [0.9]
     assert not service.ask("t1", "ann", "VPN?").error  # the chat still works
 
@@ -246,7 +245,11 @@ def test_one_fallback_at_most(world, tmp_path, monkeypatch, backup_works):
     def third(messages):
         used.append("third")
 
-    providers = {"deepseek": world.llm, "backup": backup, "third": third}
+    providers = {
+        "deepseek": FakeProvider(world.llm),
+        "backup": FakeProvider(backup),
+        "third": FakeProvider(third),
+    }
     service = make_service(world, tmp_path, providers=providers)
     reply = service.ask("t1", "ann", "VPN?")
     assert used == ["backup"]

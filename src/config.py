@@ -114,7 +114,7 @@ EVIDENCE_MIN_SCORE = 0.25
 REWRITE_MAX_CHARS = 200  # a longer reply is not a search query
 
 
-# DeepSeek API (Step 3d: simple answer with citations; full provider in Step 10).
+# DeepSeek API (Steps 3d and 10, src/providers/deepseek.py).
 # Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,
 # models deepseek-flash (DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro, 1M context.
 # deepseek-flash prices per 1M tokens, peak (UTC 01-04 and 06-10 Mon-Fri) / off-peak:
@@ -130,6 +130,9 @@ DEEPSEEK_MAX_RETRIES = 1  # one retry at most, never unbounded
 DEEPSEEK_PRICE_INPUT_CACHE_HIT_PER_M = 0.006
 DEEPSEEK_PRICE_INPUT_CACHE_MISS_PER_M = 0.30
 DEEPSEEK_PRICE_OUTPUT_PER_M = 1.20
+
+# health() of every provider: one quick request without retries (Step 10).
+HEALTH_TIMEOUT_SECONDS = 5.0
 
 # Answer (Step 3d): pass only 3-6 chunks to the LLM (limit from CLAUDE.md).
 ANSWER_MAX_CHUNKS = 5

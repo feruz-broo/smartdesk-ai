@@ -2,9 +2,9 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-25
-**Current stage:** Week 2: Steps 6–8 (search, rerank, LangGraph) done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Re-check BM25 weight and chunk size on the 30 dev cases; then Step 10.
+**Last updated:** 2026-12-26
+**Current stage:** Week 2: Steps 6–9 done, Step 10 half done (provider interface); Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Step 10b (model ID, prices, JSON/tools support and rate limits in config); re-check BM25 weight and chunk size on the 30 dev cases; then Step 11.
 **Spent so far:** about $0.004 (DeepSeek: one question and an 8-message graph check; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -57,6 +57,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 8. LangGraph graph with memory and approval (`src/graph/`, `docs/graph.md`, diagram exported from code); checked with real DeepSeek on 8 dev messages (`scripts/check_graph.py`)
 - [x] 9. Service status and ticket tools (`src/tools/service_status.py`, `src/tools/tickets.py`), built together with Step 8 because the graph needs them
 - [ ] 10. DeepSeek provider
+  - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` only with fakes since the change
+  - [ ] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config
 - [ ] 11. All user stories checked
 - [ ] Tag `v0.2`
 
@@ -156,3 +158,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 7b: outdated documents filtered out, deduplication | Step 7c: one query rewrite |
 | 2026-12-25 | Step 7c: one query rewrite when the evidence is weak | Re-check BM25 weight and chunk size, then Step 8 |
 | 2026-12-25 | Step 8: LangGraph graph, memory, approval, limits; Step 9 tools | Real DeepSeek check, then Step 10 |
+| 2026-12-26 | Step 10a: one provider interface, normalized errors, health check | Step 10b: document limits in the config |

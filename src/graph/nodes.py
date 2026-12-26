@@ -18,7 +18,6 @@ from functools import wraps
 from typing import Literal
 
 from langgraph.types import interrupt
-from openai import OpenAIError
 from pinecone.errors import PineconeError
 
 from src import config
@@ -33,7 +32,8 @@ from src.graph.prompts import (
     standalone_query,
 )
 from src.graph.state import State
-from src.providers.deepseek import ChatResult, Usage, chat
+from src.providers import open_providers
+from src.providers.base import ChatResult, Provider, ProviderError, Usage
 from src.retrieval.rewrite import is_better, is_weak, rewrite_query
 from src.tools.search_knowledge_base import (
     SearchHit,
@@ -61,7 +61,7 @@ class Deps:
     """Everything outside the graph. Tests replace these with fakes."""
 
     search: Callable[[str], SearchResult] = search_knowledge_base_reranked
-    providers: dict[str, Llm] = field(default_factory=lambda: {"deepseek": chat})
+    providers: dict[str, Provider] = field(default_factory=open_providers)
     lookup_status: Callable = lookup_service_status
     create_ticket: Callable = create_ticket
     get_ticket: Callable = get_ticket
@@ -69,7 +69,7 @@ class Deps:
     @property
     def helper_llm(self) -> Llm:
         """The model for small jobs: classify, rewrite, ticket draft."""
-        return self.providers[config.PROVIDER_ORDER[0]]
+        return self.providers[config.PROVIDER_ORDER[0]].invoke
 
 
 # ---- limits and errors ----------------------------------------------------
@@ -105,9 +105,9 @@ def add_usage(state: State, usage: Usage) -> dict:
 def describe_error(error: Exception) -> str:
     if isinstance(error, RuntimeError) and not isinstance(
         error, PineconeError
-    ):  # our own messages, e.g. "DEEPSEEK_API_KEY is empty"
+    ):  # our own messages (also ProviderError): safe to show
         return str(error)
-    # Only the type: a provider's error text may repeat request data.
+    # Only the type: a service's error text may repeat request data.
     return f"A service did not answer ({type(error).__name__}). Please try again later."
 
 
@@ -121,7 +121,7 @@ def guarded(node):
     def run(self, state: State) -> dict:
         try:
             return node(self, state)
-        except (RuntimeError, OpenAIError, PineconeError, sqlite3.Error) as error:
+        except (RuntimeError, PineconeError, sqlite3.Error) as error:
             return {"error": describe_error(error)}
 
     return run
@@ -186,7 +186,7 @@ class Nodes:
         attempts = spend(state, "rewrites", config.MAX_REWRITES)
         try:
             query, usage = rewrite_query(state["query"], self.deps.helper_llm)
-        except OpenAIError:
+        except ProviderError:
             return {"attempts": attempts}  # the rewrite only helps; go on without it
         return {"attempts": attempts, "rewritten_query": query, **add_usage(state, usage)}
 
@@ -216,8 +216,8 @@ class Nodes:
             question += f"\n(In this conversation it means: {state['query']})"
         name = state["provider"]
         try:
-            reply = self.deps.providers[name](build_messages(question, hits))
-        except OpenAIError as error:
+            reply = self.deps.providers[name].invoke(build_messages(question, hits))
+        except ProviderError as error:
             return {
                 "failed_providers": [*state["failed_providers"], name],
                 "error": describe_error(error),

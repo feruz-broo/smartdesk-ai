@@ -20,7 +20,8 @@ from collections.abc import Callable
 from pydantic import BaseModel
 
 from src import config
-from src.providers.deepseek import ChatResult, chat
+from src.providers import open_providers
+from src.providers.base import ChatResult
 from src.retrieval.rewrite import find_evidence
 from src.tools.search_knowledge_base import (
     SearchFilters,
@@ -109,9 +110,10 @@ def answer_question(
     *,
     namespace: str = config.PINECONE_NAMESPACE,
     search: Search = search_knowledge_base_reranked,
-    llm: Llm = chat,
+    llm: Llm | None = None,
 ) -> Answer:
     """Search, ask the LLM, check citations. `search` and `llm` are for tests."""
+    llm = llm or open_providers()[config.PROVIDER_ORDER[0]].invoke
     evidence = find_evidence(
         question,
         lambda query: search(query, filters, config.ANSWER_MAX_CHUNKS, namespace=namespace),
