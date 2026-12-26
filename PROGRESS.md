@@ -5,7 +5,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 **Last updated:** 2026-12-26
 **Current stage:** Week 3 started: Steps 12 and 14 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written and frozen (LangSmith upload not done)
 **Next action:** Step 23 (GitHub Actions) or 17 (LangSmith). Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
-**Spent so far:** about $0.21 (DeepSeek: one question, the graph check and the user stories checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
+**Spent so far:** about $0.22 (DeepSeek: one question, the graph check, the user stories and router checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
 

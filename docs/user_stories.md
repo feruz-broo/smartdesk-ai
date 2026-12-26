@@ -18,7 +18,9 @@ Run again (PAID, 18 messages, about $0.007; with `--repeat 5` about $0.035, unde
 The seventh story of the assignment (Qwen endpoint unavailable) works since Step 14, but only with a
 fake Qwen server (`tests/test_qwen.py`, `tests/test_router.py`). With a real server: Step 13.
 
-These results are from before Step 14. The stories were not repeated with the new router.
+These results are from before Step 14. With the router the stories were run once more: 18 of 18
+(`evals/results/user_stories_router.json`, DeepSeek only, at most $0.006). Reading the answers showed one weak spot that
+the checks do not catch: after "Не помогло" the bot repeated almost the same VPN-403 steps in other words. Not fixed yet.
 
 ## What the check found
 
