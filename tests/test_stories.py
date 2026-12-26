@@ -66,6 +66,8 @@ MAIL_REPEATED = """What's left to try:
 MAIL_NEW = """1. Wait 30 minutes, or reset your password at `reset.kestrel.example` [KB-PWD-003#000].
 2. Make sure the new password is updated on your phone's Outlook app too, since an old saved
 3. If it still fails, create a ticket in category **Passwords** [KB-PWD-005#000]."""
+MAIL_NEW_LONG = """1. Wait until the lock time has passed, or reset your password [KB-PWD-005#000].
+2. After the reset, update the password everywhere it is saved, or the old password will lock your account again: KR-Corp Wi-Fi (forget the network and reconnect), Outlook on laptop and phone, and Kestrel Connect (sign out and sign in) [KB-PWD-003#000]."""
 VPN_FIRST = """1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].
 2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].
 3. If it still fails, ask your manager to approve VPN access, or create a ticket."""
@@ -77,6 +79,7 @@ def test_repeated_advice_in_other_words_is_found():
     assert repeats_advice(MAIL_REPEATED, MAIL_FIRST)
     assert repeats_advice(VPN_FIRST, VPN_FIRST)
     assert not repeats_advice(MAIL_NEW, MAIL_FIRST)
+    assert not repeats_advice(MAIL_NEW_LONG, MAIL_FIRST)  # was a false alarm
     assert not repeats_advice(VPN_NEW, VPN_FIRST)  # "ask your manager" may be said again
     assert not repeats_advice("Shall I create a ticket?", MAIL_FIRST)
     assert not repeats_advice(MAIL_FIRST, None)

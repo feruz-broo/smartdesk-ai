@@ -1,6 +1,6 @@
 """Step 11: check the required user stories with the real DeepSeek and Pinecone.
 
-PAID: about $0.0005 per message, 12 messages (18 with --russian); --repeat multiplies it. Run from the project root:
+PAID: about $0.0005 per message, 16 messages (22 with --russian); --repeat multiplies it. Run from the project root:
     python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5
 
 The stories and what is expected are in evals/user_stories.yaml. Uses temporary
@@ -43,6 +43,12 @@ def step_words(answer: str) -> list[set[str]]:
     ]
 
 
+def is_same_step(a: set[str], b: set[str]) -> bool:
+    """A long step has many usual words by chance, so it is not compared with a short one."""
+    short, long = sorted((a, b), key=len)
+    return len(long) <= 3 * len(short) and len(a & b) >= SAME_STEP * len(short)
+
+
 def repeats_advice(answer: str, previous: str | None) -> bool:
     """Is at least half of the advice the same as before, maybe in other words?
 
@@ -51,7 +57,7 @@ def repeats_advice(answer: str, previous: str | None) -> bool:
     if not previous:
         return False
     old, new = step_words(previous), step_words(answer)
-    same = [s for s in new if any(len(s & o) >= SAME_STEP * min(len(s), len(o)) for o in old)]
+    same = [step for step in new if any(is_same_step(step, other) for other in old)]
     return answer == previous or (bool(new) and len(same) * 2 >= len(new))
 
 

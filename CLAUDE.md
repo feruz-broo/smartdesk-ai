@@ -66,7 +66,7 @@ Target layout (create folders as each step needs them):
 - Ask with an answer and citations (one paid DeepSeek call, two if the question is rewritten): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
 - Run dev cases through the whole graph (PAID, about $0.001 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
-- Check the user stories (PAID, 12 English messages, about $0.004 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
+- Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)

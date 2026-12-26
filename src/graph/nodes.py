@@ -37,7 +37,7 @@ from src.graph.state import State
 from src.providers import open_providers
 from src.providers.base import ChatResult, Provider, ProviderError
 from src.retrieval.policies import with_current_policy
-from src.retrieval.rewrite import check_rewrite, is_better, is_weak, rewrite_messages
+from src.retrieval.rewrite import check_rewrite, codes, is_better, is_weak, rewrite_messages
 from src.router import AnswerCache, JobKind, Route, Router, answer_kind, greeting_reply
 from src.tools.search_knowledge_base import (
     SearchHit,
@@ -233,15 +233,18 @@ class Nodes:
         if reply is None:
             return log
         found = parse_classification(reply.text)
+        intent = found.intent
+        if intent == "clarification" and codes(message):
+            intent = "knowledge"  # an error code is enough to search
         update = {
             **log,
-            "intent": found.intent,
+            "intent": intent,
             "query": standalone_query(message, found.query, history),
             "service": (found.service or "").strip()[:50] or None,
         }
-        if found.intent == "clarification":
+        if intent == "clarification":
             update["answer"] = (found.clarifying_question or "").strip() or DEFAULT_CLARIFICATION
-        elif found.intent == "out_of_scope":
+        elif intent == "out_of_scope":
             update["answer"] = OUT_OF_SCOPE_TEXT
         return update
 
@@ -295,7 +298,9 @@ class Nodes:
             question += f"\n(In this conversation it means: {state['query']})"
         kind, _ = answer_kind(state["question"], state["weak_evidence"])
         route = Route(state["provider"], state["route_reason"])
-        reply, log = self.ask_llm(state, "answer", build_messages(question, hits), kind, route)
+        earlier = [m["content"] for m in state["messages"] if m["role"] == "assistant"]
+        prompt = build_messages(question, hits, earlier[-1] if earlier else "")
+        reply, log = self.ask_llm(state, "answer", prompt, kind, route)
         last = log["llm_calls"][-1]
         return {
             **log,

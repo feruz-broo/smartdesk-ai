@@ -126,7 +126,31 @@
       intent: [knowledge]
     - message: "That did not work."
       intent: [knowledge, clarification]
+      no_repeat: true
       asks: true
     - message: "Yes, please."
       intent: [ticket]
       draft_has: [VPN-403]
+
+# Written after the fix of the repeated advice, to see it on other topics too.
+- id: US-4-WIFI
+  story: Advice did not help, Wi-Fi
+  turns:
+    - message: "My laptop shows WIFI-102."
+      intent: [knowledge]
+      cites: [KB-WIFI-002]
+    - message: "I tried all of that, still not working."
+      intent: [knowledge, clarification]
+      no_repeat: true
+      asks: true
+
+- id: US-4-PRINTER
+  story: Advice did not help, printer
+  turns:
+    - message: "The printer says PRN-210. What should I do?"
+      intent: [knowledge]
+      cites: [KB-PRN-002]
+    - message: "It didn't help."
+      intent: [knowledge, clarification]
+      no_repeat: true
+      asks: true

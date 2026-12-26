@@ -3,7 +3,7 @@
 Checked on 2026-12-26 in two rounds with the real DeepSeek and Pinecone. Stories and checks:
 `evals/user_stories.yaml`. Answers: `evals/results/user_stories.json`.
 
-Run again (PAID, 12 English messages, about $0.004; `--russian` adds 6; `--repeat 5` runs all five times):
+Run again (PAID, 16 English messages, about $0.006; `--russian` adds 6; `--repeat 5` runs all five times):
 `python scripts/check_stories.py --out evals/results/user_stories.json`
 
 | Request | What the bot did | Languages |
@@ -22,17 +22,29 @@ These results are from before Step 14. With the router the stories were run once
 (`evals/results/user_stories_router.json`, DeepSeek only, at most $0.006). Reading the answers showed a weak spot that
 the checks did not catch: after "Не помогло" the bot repeated almost the same VPN-403 steps in other words.
 
-**The check is fixed (2026-12-26), the bot is not.** `no_repeat` used to look only for an identical answer. Now it fails
-if at least half of the steps share most of their words with earlier steps ("ask your manager" and "create a ticket" may
-be repeated). The new check on the saved answers, without new calls:
+**The check.** `no_repeat` used to look only for an identical answer. Now it fails if at least half of the steps share
+most of their words with earlier steps ("ask your manager" and "create a ticket" may be repeated). On the saved answers
+from before the fix, without new calls:
 
 | Saved run | Old check | New check | Repeats |
 |---|---|---|---|
-| before Step 14, 5 runs | 90 of 90 | 85 of 90 | English 3 (all after MAIL-AUTH-01), Russian 2 |
+| before Step 14, 5 runs | 90 of 90 | 86 of 90 | English 2 (MAIL-AUTH-01), Russian 2 |
 | with the router, 1 run | 18 of 18 | 17 of 18 | Russian 1 |
 
-So the 90 of 90 above was too optimistic. The limit (70% common words) was chosen on these same 18 follow-up answers.
-The check compares words, not meaning: some Russian answers (for example runs 1 and 5) repeat steps in other words and still pass.
+So the 90 of 90 below was too optimistic. The check compares words, not meaning, and its limits were chosen on these
+same answers and on one false alarm. Some repeats in other words still pass, so a person must read the answers.
+
+**The bot.** The model that writes the answer never saw its own previous answer, so it could not know what it had already
+advised. Now it gets that answer, marked as "not a source", and must give only new steps or say that nothing new is left
+and offer a ticket (`src/answer.py`).
+
+Two new stories (Wi-Fi, printer) were added to see it on other topics. They found another problem: to "My laptop shows
+WIFI-102." the bot asked what WIFI-102 is. Now a message with an error code is always searched; this is decided in code
+(`src/graph/nodes.py`).
+
+**Result: 48 of 48** (16 English messages, 3 runs, `evals/results/user_stories_english.json`). Claude read all 12 answers
+after "That did not work" and similar messages: no repeated steps. The fixes were made on these same stories, so this is
+not an independent score. The Russian stories were not repeated: English is the language of the project.
 
 ## What the check found
 
