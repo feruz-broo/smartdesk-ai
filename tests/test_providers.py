@@ -97,6 +97,11 @@ def test_empty_content_and_missing_cache_field():
     assert result.text == "" and result.usage.cache_hit_tokens == 0
 
 
+def test_our_settings_fit_the_model():
+    assert config.DEEPSEEK_MAX_TOKENS <= config.DEEPSEEK_MAX_OUTPUT_TOKENS
+    assert config.DEEPSEEK_MAX_OUTPUT_TOKENS < config.DEEPSEEK_CONTEXT_TOKENS
+
+
 # --- errors ---
 
 

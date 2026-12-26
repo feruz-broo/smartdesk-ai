@@ -30,6 +30,24 @@ When the answer call fails with a `ProviderError`, the graph tries the next prov
 
 Codes checked on 2026-12-26: [error codes](https://api-docs.deepseek.com/quick_start/error_codes), [list models](https://api-docs.deepseek.com/api/list-models), [JSON output](https://api-docs.deepseek.com/guides/json_mode).
 
+## DeepSeek facts
+
+The values live in `src/config.py` (`DEEPSEEK_*`). Checked on 2026-12-26 in the docs and, for the model ID and token limits, with the real `GET /models`.
+
+| Fact | Value |
+|---|---|
+| Model ID | `deepseek-flash` (an alias; DeepSeek-V4.1-Flash-1214 on the check date) |
+| Input, per 1M tokens | $0.30 peak, $0.15 off-peak |
+| Input from cache, per 1M tokens | $0.006 peak, $0.003 off-peak |
+| Output, per 1M tokens | $1.20 peak, $0.60 off-peak |
+| JSON output | yes |
+| Tool calls | yes; not used, because the code picks the tool |
+| Context / longest output | 1,048,576 / 393,216 tokens; we allow 800 output tokens |
+| Rate limit | 2500 requests at the same time per account, then HTTP 429; no limit per minute is published |
+
+Peak hours: 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, except Chinese public holidays.
+Sources: [prices](https://api-docs.deepseek.com/quick_start/pricing), [rate limit](https://api-docs.deepseek.com/quick_start/rate_limit), [JSON output](https://api-docs.deepseek.com/guides/json_mode), [tool calls](https://api-docs.deepseek.com/guides/tool_calls).
+
 ## Known limits
 
 - `health()` does not see an empty balance. The graph does not call it yet; the router will (Step 14).

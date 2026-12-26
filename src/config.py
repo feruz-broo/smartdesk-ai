@@ -115,21 +115,35 @@ REWRITE_MAX_CHARS = 200  # a longer reply is not a search query
 
 
 # DeepSeek API (Steps 3d and 10, src/providers/deepseek.py).
-# Checked 2026-12-24 at api-docs.deepseek.com: OpenAI-compatible API,
-# models deepseek-flash (DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro, 1M context.
-# deepseek-flash prices per 1M tokens, peak (UTC 01-04 and 06-10 Mon-Fri) / off-peak:
-#   input cache hit $0.006 / $0.003, input cache miss $0.30 / $0.15, output $1.20 / $0.60.
-# We store the peak prices, so cost estimates are an upper bound.
+# Checked 2026-12-26 at api-docs.deepseek.com (pricing, rate_limit, json_mode, tool_calls)
+# and with the real GET /models. OpenAI-compatible API.
+
+# Model. The ID is an alias: DeepSeek can put a newer version behind it.
+# On the check date it was DeepSeek-V4.1-Flash-1214. The other model is deepseek-v4-pro.
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 DEEPSEEK_MODEL = "deepseek-flash"
+
+# Prices in USD per 1M tokens at peak time (UTC 01-04 and 06-10, Mon-Fri).
+# Off-peak is half of that, so our cost estimates are an upper bound.
+DEEPSEEK_PRICE_INPUT_CACHE_HIT_PER_M = 0.006
+DEEPSEEK_PRICE_INPUT_CACHE_MISS_PER_M = 0.30
+DEEPSEEK_PRICE_OUTPUT_PER_M = 1.20
+
+# What the model can do and its limits. Facts from the docs, not our settings.
+DEEPSEEK_SUPPORTS_JSON = True  # response_format json_object; the prompt must say "json"
+DEEPSEEK_SUPPORTS_TOOLS = True  # tool calls; not used: the code picks the tool (docs/graph.md)
+DEEPSEEK_CONTEXT_TOKENS = 1_048_576  # input and output together
+DEEPSEEK_MAX_OUTPUT_TOKENS = 393_216
+# Rate limit: requests running at the same time, per account. Above it: HTTP 429.
+# The docs give no limit per minute.
+DEEPSEEK_MAX_CONCURRENT_REQUESTS = 2500
+
+# Our own settings for one call.
 DEEPSEEK_THINKING = "disabled"  # no reasoning tokens: cheaper and faster for short answers
 DEEPSEEK_TEMPERATURE = 0.2  # low: stick to the sources
 DEEPSEEK_MAX_TOKENS = 800  # output limit for one answer
 DEEPSEEK_TIMEOUT_SECONDS = 60.0
 DEEPSEEK_MAX_RETRIES = 1  # one retry at most, never unbounded
-DEEPSEEK_PRICE_INPUT_CACHE_HIT_PER_M = 0.006
-DEEPSEEK_PRICE_INPUT_CACHE_MISS_PER_M = 0.30
-DEEPSEEK_PRICE_OUTPUT_PER_M = 1.20
 
 # health() of every provider: one quick request without retries (Step 10).
 HEALTH_TIMEOUT_SECONDS = 5.0
