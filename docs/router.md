@@ -58,8 +58,9 @@ The search (Pinecone) and DeepSeek both belong to other companies, so no allowed
 
 ## Known limits
 
-- Secrets are found by simple patterns: `password is ...` / `password: ...` with a digit in it, known key formats, card
-  numbers. A password without digits or without such words is not recognized.
+- Secrets are found by simple patterns: `password is ...` / `password: ...` with a digit in it, a strong-looking word
+  (`Abcd1234!`) in a message about signing in, `PIN is ...` / `MFA code: ...`, known key formats, card numbers. A password
+  without digits, or a weak one without such words, is not recognized.
 - The pause and the saved answers live in memory: a restart clears them.
 - After an edit of the documents an old answer can be shown for up to one hour.
 - Tokens of a failed call are unknown, so its cost is counted as 0.

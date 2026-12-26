@@ -182,6 +182,19 @@ def test_check_citations_deduplicates():
     assert text == "A [KB-VPN-001#000]. B [KB-VPN-001#000]. C. D."
 
 
+@pytest.mark.parametrize("sep", [", ", "; ", " ", ",", " and ", ", and "])
+def test_check_citations_several_ids_in_one_bracket(sep):
+    good, fake = "KB-VPN-001#000", "KB-VPN-999#000"
+    assert check_citations(f"A [{good}{sep}{fake}].", [good]) == (f"A [{good}].", [good], [fake])
+
+
+@pytest.mark.parametrize("fake", ["KB-VPN-999#000", "(KB-VPN-999#000)", "[see KB-VPN-999#000]"])
+def test_check_citations_never_shows_an_invented_id(fake):
+    text, valid, invalid = check_citations(f"A [KB-VPN-001#000]. B {fake}.", ["KB-VPN-001#000"])
+    assert "999" not in text
+    assert (valid, invalid) == (["KB-VPN-001#000"], ["KB-VPN-999#000"])
+
+
 def test_check_citations_ignores_other_brackets():
     text, valid, invalid = check_citations("Press [Connect] [KB-VPN-001#000].", ["KB-VPN-001#000"])
     assert (valid, invalid) == (["KB-VPN-001#000"], [])
