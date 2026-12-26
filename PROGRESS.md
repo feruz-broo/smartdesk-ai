@@ -3,9 +3,9 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-26
-**Current stage:** Week 2: Steps 6–10 done; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Re-check BM25 weight and chunk size on the 30 dev cases; then Step 11.
-**Spent so far:** about $0.004 (DeepSeek: one question and an 8-message graph check; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
+**Current stage:** Week 2: Steps 6–11 done; Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
+**Spent so far:** about $0.033 (DeepSeek: one question, the graph check and the user stories check; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
 
@@ -57,9 +57,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 8. LangGraph graph with memory and approval (`src/graph/`, `docs/graph.md`, diagram exported from code); checked with real DeepSeek on 8 dev messages (`scripts/check_graph.py`)
 - [x] 9. Service status and ticket tools (`src/tools/service_status.py`, `src/tools/tickets.py`), built together with Step 8 because the graph needs them
 - [x] 10. DeepSeek provider
-  - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` only with fakes since the change
+  - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` in the Step 11 check
   - [x] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config (`src/config.py`, table in `docs/providers.md`); checked in the DeepSeek docs and with the real model list
-- [ ] 11. All user stories checked
+- [x] 11. User stories checked with real DeepSeek, 13 of 13 messages after two prompt fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" is left for Step 14
 - [ ] Tag `v0.2`
 
 ## Week 3: Deployment
@@ -160,3 +160,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Step 8: LangGraph graph, memory, approval, limits; Step 9 tools | Real DeepSeek check, then Step 10 |
 | 2026-12-26 | Step 10a: one provider interface, normalized errors, health check | Step 10b: document limits in the config |
 | 2026-12-26 | Step 10b: DeepSeek facts and limits in the config | Re-check BM25 weight and chunk size, then Step 11 |
+| 2026-12-26 | Step 11: user stories checked, two prompts fixed | Re-check BM25 weight and chunk size, then tag `v0.2` |
