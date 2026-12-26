@@ -53,7 +53,8 @@ Target layout (create folders as each step needs them):
 - Activate: `.\.venv\Scripts\Activate.ps1`
 - Install: `python -m pip install -r requirements.txt`
 - Lint / format: `ruff check .` / `ruff format .`
-- Test: `python -m pytest`
+- Test: `python -m pytest` (fakes only; GitHub runs the same plus Ruff, `.github/workflows/tests.yml`)
+- Test real services: `python -m pytest -m "integration and not paid" -rs` (free, 1 rerank request); without `and not paid`: one tiny PAID call per model
 - Rebuild manifest: `python scripts/build_manifest.py` (after adding or editing documents)
 - Chunk statistics: `python scripts/ingest.py [--chunk-size 300] [--show KB-VPN-002]`
 - Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
