@@ -182,6 +182,19 @@ SERVICE_STATUS_FILE = ROOT / "data" / "service_status.json"
 # Qwen on Vast.ai (Step 5b: GPU choice). Sizes from the Hugging Face API, 2026-12-25.
 QWEN_GGUF_REPO = "unsloth/Qwen4-35B-A3B-GGUF"
 QWEN_GGUF_SIZE_GB = {"UD-Q4_K_M": 35.18, "UD-Q5_K_M": 42.38, "UD-Q6_K": 50.95}
+# The second file of each variant is the n-gram table ("engram"). It can stay on the disk, so the
+# GPU needs only the first file (docs/qwen_model_card.md).
+QWEN_GGUF_GPU_GB = {"UD-Q4_K_M": 23.66, "UD-Q5_K_M": 27.02, "UD-Q6_K": 29.19}
+QWEN_GGUF_REVISION = "3260a77d6f04ad2a5b227b1915b6a1d148140fad"  # repository commit, 2026-12-09
+
+# Qwen calls (src/providers/qwen.py). First values, not measured: tune on dev cases in Step 13.
+QWEN_MODEL = "qwen4-35b-a3b"  # the name we give the server with --alias
+QWEN_THINKING = False
+QWEN_TEMPERATURE = 0.0  # the model card says 0.7 without thinking; we want steady answers
+QWEN_MAX_TOKENS = 800
+QWEN_TIMEOUT_SECONDS = 60.0
+QWEN_MAX_RETRIES = 1
+QWEN_GPU_USD_PER_HOUR = 0.322  # cheapest 48 GB offer on 2026-12-26; set the real price when renting
 VAST_SEARCH_URL = "https://console.vast.ai/api/v0/bundles/"  # public offer search, no key
 VAST_TIMEOUT_SECONDS = 30.0
 VAST_DISK_GB = 100  # Q4 + Q5 files for the Step 15 benchmark + system
@@ -195,6 +208,8 @@ class Secrets(BaseSettings):
 
     pinecone_api_key: SecretStr = SecretStr("")
     deepseek_api_key: SecretStr = SecretStr("")
+    qwen_base_url: str = ""  # our llama-server, for example https://.../v1
+    qwen_api_key: SecretStr = SecretStr("")
 
 
 def validate_namespace(namespace: str) -> str:
