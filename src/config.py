@@ -169,6 +169,7 @@ TURN_BUDGET_SECONDS = 90.0
 TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
 GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 13
 HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
+PREVIOUS_ANSWER_CHARS = 2500  # the last answer, shown to the model so it does not repeat it
 HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
 
 # Model router (Step 14, src/router.py, docs/router.md). The first usable model in the list
