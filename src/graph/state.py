@@ -50,6 +50,7 @@ class State(TypedDict, total=False):
     answer: str  # what the user sees
     citation_ids: list[str]
     ticket_draft: dict | None
+    ticket_question: str | None  # a detail missing from the draft
     idempotency_key: str | None
     approval_state: ApprovalState
     ticket_id: str | None
@@ -82,6 +83,7 @@ def new_turn(thread_id: str, user_id: str, message: str) -> State:
         answer="",
         citation_ids=[],
         ticket_draft=None,
+        ticket_question=None,
         idempotency_key=None,
         approval_state="none",
         ticket_id=None,

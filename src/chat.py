@@ -25,6 +25,7 @@ class ChatMessage(BaseModel):
     cost_usd: float = 0.0
     error: bool = False
     ticket_draft: dict | None = None  # set: the chat waits for Approve or Reject
+    ticket_question: str | None = None  # a detail missing from the draft
     idempotency_key: str | None = None  # which draft the buttons belong to
     details: str = ""  # diagnostics: intent, model, attempts
 
@@ -51,14 +52,21 @@ class ChatService:
             return ChatMessage(role="assistant", content=DECIDE_FIRST_TEXT, error=True)
         return self._run(thread_id, new_turn(thread_id, user_id, message))
 
-    def decide(self, thread_id: str, user_id: str, key: str, approve: bool) -> ChatMessage:
-        """Continue the stopped graph with the user's decision about draft `key`."""
+    def decide(
+        self, thread_id: str, user_id: str, key: str, approve: bool, details: str = ""
+    ) -> ChatMessage:
+        """Continue the stopped graph with the user's decision about draft `key`.
+
+        `details`: the user's reply to the question under the draft, if any.
+        """
         snapshot = self._state(thread_id, user_id)
         if not snapshot.interrupts or snapshot.values["idempotency_key"] != key:
             return ChatMessage(role="assistant", content=NOTHING_TO_DECIDE_TEXT, error=True)
-        decision = "approve" if approve else "reject"
+        decision = {"decision": "approve" if approve else "reject", "idempotency_key": key}
+        if approve and details.strip():
+            decision["details"] = details.strip()
         already_paid = snapshot.values["cost_estimate"]  # shown with the draft
-        reply = self._run(thread_id, Command(resume={"decision": decision, "idempotency_key": key}))
+        reply = self._run(thread_id, Command(resume=decision))
         return reply.model_copy(update={"cost_usd": reply.cost_usd - already_paid})
 
     def _run(self, thread_id: str, graph_input) -> ChatMessage:
@@ -73,6 +81,7 @@ class ChatService:
             cost_usd=state["cost_estimate"],
             error=bool(state["error"]),
             ticket_draft=state["ticket_draft"] if waiting else None,
+            ticket_question=state.get("ticket_question") if waiting else None,
             idempotency_key=state["idempotency_key"] if waiting else None,
             details=describe(state),
         )

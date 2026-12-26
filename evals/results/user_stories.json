@@ -1,5 +1,6 @@
 [
   {
+    "run": 1,
     "id": "US-1",
     "expected_intent": null,
     "expected_action": null,
@@ -14,25 +15,28 @@
           "KB-VPN-003#000",
           "KB-VPN-002#000",
           "KB-WIFI-001#000",
-          "KB-WIFI-002#000"
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
         ],
-        "answer": "To connect to the company VPN using the Kestrel Connect client:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the push notification in your authenticator app [KB-VPN-001#000].\n5. The tray/menu bar icon turns green and shows **Connected** [KB-VPN-001#000].\n\nOn macOS, the first time you must also allow the system extension under **System Settings → Privacy & Security → Allow** [KB-VPN-001#000]. Note that you do not need the VPN inside the office on KR-Corp Wi-Fi or an office network cable [KB-VPN-001#000].",
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the MFA push notification [KB-VPN-001#000].\n5. On macOS, allow the system extension the first time: **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n\nYou do not need the VPN in the office on KR-Corp Wi-Fi or an office network cable [KB-VPN-001#000].",
         "citations": [
           "KB-VPN-001#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2836,
-          "completion_tokens": 261
+          "prompt_tokens": 3309,
+          "completion_tokens": 231
         },
-        "cost_usd": 0.000448992,
+        "cost_usd": 0.00040436399999999994,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-2-4-5",
     "expected_intent": null,
     "expected_action": null,
@@ -43,100 +47,108 @@
         "query": "I cannot log in.",
         "rewritten_query": null,
         "chunks": [],
-        "answer": "Which system or service are you trying to log in to, and what message or error do you see?",
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
         "citations": [],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 346,
-          "completion_tokens": 51
+          "prompt_tokens": 406,
+          "completion_tokens": 49
         },
-        "cost_usd": 0.000127368,
+        "cost_usd": 0.000105336,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
       {
         "message": "Outlook. It shows MAIL-AUTH-01.",
         "intent": "knowledge",
-        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01. What should I do?",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
         "rewritten_query": null,
         "chunks": [
-          "KB-EMAIL-003#000",
           "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
           "KB-EMAIL-001#000",
           "KB-PWD-003#000",
-          "KB-EMAIL-002#000"
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
         ],
-        "answer": "For `MAIL-AUTH-01`, the cause is usually that Outlook or the phone app still uses your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]. After 5 failed attempts the account locks for 15 minutes; waiting or resetting your password at `reset.kestrel.example` unlocks it [KB-PWD-005#000].",
+        "answer": "MAIL-AUTH-01 means Outlook sign-in failed — usually because Outlook or the phone app still has your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].",
         "citations": [
-          "KB-EMAIL-003#000",
-          "KB-PWD-005#000"
+          "KB-EMAIL-003#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2516,
-          "completion_tokens": 215
+          "prompt_tokens": 2901,
+          "completion_tokens": 172
         },
-        "cost_usd": 0.000410688,
+        "cost_usd": 0.00032406,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
       {
         "message": "That did not work.",
         "intent": "knowledge",
-        "query": "Outlook login still fails with error MAIL-AUTH-01 after restarting Outlook and signing in with the new password on desktop and phone. What else can I do?",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01 and restarting Outlook and signing in again with the new password did not work",
         "rewritten_query": null,
         "chunks": [
           "KB-EMAIL-003#000",
           "KB-PWD-003#000",
           "KB-PWD-005#000",
-          "KB-EMAIL-001#000",
-          "KB-EMAIL-002#000"
+          "KB-EMAIL-002#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
         ],
-        "answer": "If sign-in still fails after restarting Outlook and re-signing in on desktop and phone, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].\n\n1. Wait until the lock time has passed (accounts lock for 15 minutes after 5 failed attempts), or reset your password at `reset.kestrel.example` — a reset also unlocks the account [KB-PWD-005#000].\n2. Update the password everywhere it is saved, or the old password will lock your account again: KR-Corp Wi-Fi on every device, Outlook on laptop and phone, and Kestrel Connect [KB-PWD-003#000].\n3. If it still does not work, create a ticket in category **Passwords** with the system, the exact error code, and the time — never include your password [KB-PWD-005#000].",
+        "answer": "Since restarting Outlook and signing in with the new password didn't help, what's left to try:\n\n1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].\n2. If sign-in still fails, your account may be locked — wait for the lock to pass or reset your password at `reset.kestrel.example`, which also unlocks the account [KB-EMAIL-003#000][KB-PWD-005#000].\n3. After a reset, update the password everywhere it is saved (KR-Corp Wi-Fi, Outlook on laptop and phone, Kestrel Connect), or the old password will lock your account again [KB-PWD-003#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says lockout is 5 attempts / 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 attempts / 30 minutes — use 30 minutes [KB-PWD-005#000][KB-PWD-002#000].\n\nWould you like me to create a support ticket in category **Passwords** for you?",
         "citations": [
           "KB-EMAIL-003#000",
           "KB-PWD-005#000",
-          "KB-PWD-003#000"
+          "KB-PWD-003#000",
+          "KB-PWD-002#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2669,
-          "completion_tokens": 242
+          "prompt_tokens": 3005,
+          "completion_tokens": 304
         },
-        "cost_usd": 0.000790044,
+        "cost_usd": 0.000777084,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
       {
         "message": "Create a ticket for me.",
         "intent": "ticket",
-        "query": "Create a ticket for me: I cannot log in to Outlook and it shows MAIL-AUTH-01, and restarting Outlook and re-signing in did not work.",
+        "query": "Create a support ticket for Outlook sign-in failure with error MAIL-AUTH-01 that persists after restarting Outlook and signing in with the new password.",
         "rewritten_query": null,
         "chunks": [],
         "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
         "citations": [],
         "ticket_draft": {
           "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
-          "description": "User cannot log in to Outlook. Outlook shows error MAIL-AUTH-01. The suggested steps did not help.",
+          "description": "User cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
           "category": "email",
           "priority": "medium"
         },
         "tokens": {
-          "prompt_tokens": 1195,
-          "completion_tokens": 118
+          "prompt_tokens": 1374,
+          "completion_tokens": 121
         },
-        "cost_usd": 0.00031193999999999997,
+        "cost_usd": 0.000331608,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 1,
         "after_approval": "Ticket **T-000001** is created: Cannot log in to Outlook — error MAIL-AUTH-01",
+        "saved_description": "User cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-3",
     "expected_intent": null,
     "expected_action": null,
@@ -151,25 +163,29 @@
           "KB-VPN-003#000",
           "KB-VPN-001#000",
           "KB-PWD-005#000",
-          "KB-VPN-002#001"
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
         ],
-        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes are: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\nFix:\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see `VPN-403`, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: you're not in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
         "citations": [
-          "KB-VPN-002#000"
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2379,
-          "completion_tokens": 224
+          "prompt_tokens": 3085,
+          "completion_tokens": 230
         },
-        "cost_usd": 0.00041801999999999996,
+        "cost_usd": 0.00041122800000000003,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-6",
     "expected_intent": null,
     "expected_action": null,
@@ -184,17 +200,19 @@
         "citations": [],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 347,
+          "prompt_tokens": 407,
           "completion_tokens": 33
         },
-        "cost_usd": 0.00010606800000000002,
+        "cost_usd": 8.643600000000001e-05,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-1-RU",
     "expected_intent": null,
     "expected_action": null,
@@ -209,25 +227,30 @@
           "KB-VPN-003#000",
           "KB-WIFI-001#000",
           "KB-VPN-002#000",
-          "KB-WIFI-002#000"
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
         ],
-        "answer": "Чтобы подключиться к VPN, используйте клиент **Kestrel Connect** (он нужен только вне офиса; в офисе на KR-Corp Wi-Fi или по кабелю VPN не требуется) [KB-VPN-001#000].\n\nПеред началом: ваш аккаунт должен быть в группе `VPN-Users`, должна быть настроена MFA, и нужен корпоративный ноутбук — личные устройства к VPN не подключаются [KB-VPN-001#000].\n\n**Windows:**\n1. Откройте **Kestrel Connect** из меню «Пуск» (если нет — установите из Company Portal) [KB-VPN-001#000].\n2. Проверьте, что в поле **Server** указано `vpn.kestrel.example` [KB-VPN-001#000].\n3. Нажмите **Connect** и войдите с корпоративной почтой и паролем [KB-VPN-001#000].\n4. Подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее станет зелёным и покажет **Connected** [KB-VPN-001#000].\n\n**macOS:** откройте Kestrel Connect из папки Applications, при первом запуске разрешите системное расширение в **System Settings → Privacy & Security → Allow**, проверьте сервер `vpn.kestrel.example`, нажмите **Connect**, войдите и подтвердите MFA [KB-VPN-001#000].\n\nСессия завершается автоматически через 12 часов или после 30 минут без трафика [KB-VPN-001#000].",
+        "answer": "Чтобы подключиться к корпоративному VPN:\n\n1. Убедитесь, что у вас корпоративный ноутбук, ваша учётная запись в группе `VPN-Users` и настроена MFA [KB-VPN-001#000].\n2. Откройте **Kestrel Connect** (на Windows — из меню «Пуск», при отсутствии установите из Company Portal; на macOS — из папки Applications, при первом запуске разрешите системное расширение) [KB-VPN-001#000].\n3. Проверьте, что в поле **Server** указано `vpn.kestrel.example`, и нажмите **Connect** [KB-VPN-001#000].\n4. Войдите с корпоративной почтой и паролем и подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее (Windows) или в строке меню (macOS) покажет **Connected** [KB-VPN-001#000].\n\nВ офисе на KR-Corp VPN не нужен [KB-VPN-001#000]. Сессия длится максимум 12 часов и обрывается после 30 минут без трафика [KB-VPN-005#000] (в старом FAQ указано 24 часа — этот документ устарел) [KB-VPN-003#000].",
         "citations": [
-          "KB-VPN-001#000"
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2834,
-          "completion_tokens": 413
+          "prompt_tokens": 3307,
+          "completion_tokens": 350
         },
-        "cost_usd": 0.0006307919999999999,
+        "cost_usd": 0.000546564,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-2-4-5-RU",
     "expected_intent": null,
     "expected_action": null,
@@ -242,11 +265,12 @@
         "citations": [],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 345,
+          "prompt_tokens": 405,
           "completion_tokens": 48
         },
-        "cost_usd": 0.00012346799999999998,
+        "cost_usd": 0.00010383599999999999,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
@@ -260,77 +284,84 @@
           "KB-VPN-001#000",
           "KB-PWD-005#000",
           "KB-VPN-003#000",
-          "KB-PWD-003#000"
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
         ],
-        "answer": "При ошибке **VPN-403** пароль верный, но аккаунт или устройство не допущены к VPN. Возможные причины: аккаунт не в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (нет обновлений ОС или отключено шифрование диска) или используется личный компьютер [KB-VPN-002#000].\n\nЧто сделать:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Попробуйте снова с корпоративного ноутбука — личные устройства VPN не поддерживают [KB-VPN-002#000][KB-VPN-001#000].\n4. Если VPN-403 остаётся, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].",
+        "answer": "VPN-403 означает, что пароль верный, но ваш аккаунт или устройство не допущены к VPN. Обычные причины: аккаунт не в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (не установлены обновления ОС или отключено шифрование диска) или используется личный компьютер [KB-VPN-002#000].\n\nЧто сделать по порядку:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Попробуйте снова с корпоративного ноутбука — личные устройства к VPN не допускаются [KB-VPN-002#000][KB-VPN-005#000].\n4. Если VPN-403 остаётся, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код VPN-403 [KB-VPN-002#000].\n\nЕсли хотите, я создам для вас заявку в поддержку.",
         "citations": [
           "KB-VPN-002#000",
-          "KB-VPN-001#000"
+          "KB-VPN-005#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2727,
-          "completion_tokens": 296
+          "prompt_tokens": 3139,
+          "completion_tokens": 317
         },
-        "cost_usd": 0.000495924,
+        "cost_usd": 0.000494196,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
       {
         "message": "Не помогло",
         "intent": "knowledge",
-        "query": "Что делать, если при входе в VPN появляется ошибка VPN-403 и перечисленные шаги (MFA, обновления ОС, корпоративный ноутбук) не помогли?",
+        "query": "Не могу войти в VPN, появляется ошибка VPN-403, предложенные шаги не помогли. Что делать?",
         "rewritten_query": null,
         "chunks": [
           "KB-VPN-002#000",
           "KB-VPN-001#000",
           "KB-VPN-003#000",
           "KB-PWD-005#000",
-          "KB-PWD-003#000"
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
         ],
-        "answer": "Если после проверки MFA, установки обновлений ОС и попытки входа с корпоративного ноутбука ошибка `VPN-403` сохраняется, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000]. Также можно обратиться в службу поддержки по добавочному 4357 [KB-VPN-001#000].",
+        "answer": "Если шаги для VPN-403 уже не помогли, остаётся:\n\n1. Убедитесь, что подключаетесь с корпоративного ноутбука — личные компьютеры VPN не пропускает [KB-VPN-002#000][KB-VPN-005#000].\n2. Проверьте, что MFA зарегистрирована, а все обновления ОС установлены и ноутбук перезагружен [KB-VPN-002#000].\n3. Попросите руководителя одобрить доступ к VPN (нужно для контракторов и при смене отдела) [KB-VPN-002#000][KB-VPN-005#000].\n4. Если нужно исключение из политики — его оформляют заявкой в категории **VPN**, письменное одобрение даёт IT security [KB-VPN-005#000].\n\nХотите, я создам заявку в поддержку в категории **VPN** с кодом VPN-403?",
         "citations": [
           "KB-VPN-002#000",
-          "KB-VPN-001#000"
+          "KB-VPN-005#000"
         ],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 2937,
-          "completion_tokens": 179
+          "prompt_tokens": 3313,
+          "completion_tokens": 274
         },
-        "cost_usd": 0.00038089199999999997,
+        "cost_usd": 0.0009087479999999998,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
         "failed_checks": []
       },
       {
         "message": "Создай тикет",
         "intent": "ticket",
-        "query": "Создать заявку в категории VPN: при входе в VPN появляется ошибка VPN-403, проверка MFA, обновления ОС и вход с корпоративного ноутбука не помогли.",
+        "query": "Создать заявку в поддержку в категории VPN с кодом VPN-403: не удаётся войти в VPN, ошибка VPN-403, предложенные шаги не помогли.",
         "rewritten_query": null,
         "chunks": [],
         "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
         "citations": [],
         "ticket_draft": {
-          "subject": "Ошибка VPN-403 при входе в VPN",
-          "description": "Пользователь не может войти в VPN, появляется сообщение об ошибке VPN-403. Предложенные шаги не помогли.",
+          "subject": "Не удаётся войти в VPN — ошибка VPN-403",
+          "description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
           "category": "vpn",
           "priority": "medium"
         },
         "tokens": {
-          "prompt_tokens": 1229,
-          "completion_tokens": 139
+          "prompt_tokens": 1520,
+          "completion_tokens": 160
         },
-        "cost_usd": 0.00034733999999999996,
+        "cost_usd": 0.00034694399999999996,
         "error": null,
+        "ticket_question": "Откуда вы подключаетесь к VPN (из офиса или удалённо)?",
         "tickets_saved": 1,
-        "after_approval": "Ticket **T-000001** is created: Ошибка VPN-403 при входе в VPN",
+        "after_approval": "Ticket **T-000001** is created: Не удаётся войти в VPN — ошибка VPN-403",
+        "saved_description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
         "failed_checks": []
       }
     ]
   },
   {
+    "run": 1,
     "id": "US-6-RU",
     "expected_intent": null,
     "expected_action": null,
@@ -345,12 +376,2376 @@
         "citations": [],
         "ticket_draft": null,
         "tokens": {
-          "prompt_tokens": 352,
+          "prompt_tokens": 412,
           "completion_tokens": 38
         },
-        "cost_usd": 0.00011356800000000001,
+        "cost_usd": 9.3936e-05,
         "error": null,
+        "ticket_question": null,
         "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on printer PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 109
+        },
+        "cost_usd": 0.00024830399999999997,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Empty toner on printer PRN-2F-01",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich toner colour is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Black toner empty on printer PRN-2F-01",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: you're not in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 230
+        },
+        "cost_usd": 0.00041122800000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after trying the suggested steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "The remaining options for `VPN-403` are:\n\n1. Make sure you are connecting from a company laptop — personal computers cannot pass the device check [KB-VPN-002#000][KB-VPN-005#000].\n2. Ask your manager to approve VPN access (contractors need written manager approval; access expires after 90 days and must be renewed) [KB-VPN-002#000][KB-VPN-005#000].\n3. If it still fails, create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3244,
+          "completion_tokens": 174
+        },
+        "cost_usd": 0.00031646399999999997,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a support ticket for VPN error VPN-403, category VPN, including the code VPN-403.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1310,
+          "completion_tokens": 112
+        },
+        "cost_usd": 0.00026397599999999997,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: VPN error VPN-403",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the MFA push notification [KB-VPN-001#000].\n5. On macOS, allow the system extension the first time under **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n\nYou do not need the VPN in the office on KR-Corp Wi-Fi or an office network cable [KB-VPN-001#000].",
+        "citations": [
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3309,
+          "completion_tokens": 224
+        },
+        "cost_usd": 0.000395964,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "MAIL-AUTH-01 means Outlook sign-in failed — usually because Outlook or the phone app still has your old password after a change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]. Note that the lockout rules differ between documents: KB-PWD-002 (effective 2025-01-15) says 10 failed attempts lock the account for 30 minutes, while the older KB-PWD-005 (effective 2024-08-20) says 5 attempts and 15 minutes [KB-PWD-002#000][KB-PWD-005#000].\n\nIf that doesn't help, I can create a support ticket in category **Passwords** for you — just tell me the exact error and the time it occurred, and never include your password [KB-PWD-005#000].",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-002#000",
+          "KB-PWD-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2901,
+          "completion_tokens": 299
+        },
+        "cost_usd": 0.00047646,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01 and restarting Outlook and signing in with the new password did not help. What else can I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-EMAIL-002#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "Since restarting Outlook and signing in with the new password didn't help, what's left:\n\n1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].\n2. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]. You can wait for the lock to expire or reset your password at `reset.kestrel.example`, since a reset also unlocks the account [KB-PWD-005#000].\n3. After a reset, update the password everywhere it is saved (KR-Corp Wi-Fi, Outlook on laptop and phone, Kestrel Connect), or the old password will lock your account again [KB-PWD-003#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3009,
+          "completion_tokens": 228
+        },
+        "cost_usd": 0.00042365999999999997,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for Outlook sign-in failure with error MAIL-AUTH-01 that persists after restarting Outlook and signing in with the new password.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "User cannot log in to Outlook. Outlook shows error code MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "passwords",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1366,
+          "completion_tokens": 121
+        },
+        "cost_usd": 0.000329208,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Cannot log in to Outlook — error MAIL-AUTH-01",
+        "saved_description": "User cannot log in to Outlook. Outlook shows error code MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: you're not in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 230
+        },
+        "cost_usd": 0.00041122800000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-1-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Как подключиться к VPN?",
+        "intent": "knowledge",
+        "query": "Как подключиться к VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-WIFI-001#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "Чтобы подключиться к VPN:\n\n1. Убедитесь, что у вас есть корпоративный ноутбук (личные устройства не подходят), ваша учётная запись входит в группу `VPN-Users` и настроена MFA [KB-VPN-001#000].\n2. Откройте **Kestrel Connect** (на Windows — из меню «Пуск», при отсутствии установите из Company Portal; на macOS — из папки Applications, при первом запуске разрешите системное расширение в **System Settings → Privacy & Security → Allow**) [KB-VPN-001#000].\n3. Проверьте, что в поле **Server** указано `vpn.kestrel.example`, нажмите **Connect** [KB-VPN-001#000].\n4. Войдите с корпоративной почтой и паролем и подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее (Windows) или в строке меню (macOS) покажет **Connected** [KB-VPN-001#000].\n\nВ офисе на KR-Corp VPN не нужен [KB-VPN-001#000]. Сессия длится максимум 12 часов и обрывается после 30 минут без трафика [KB-VPN-005#000]; в старом FAQ указано 24 часа — это устаревшие данные [KB-VPN-003#000].",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 362
+        },
+        "cost_usd": 0.000560964,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-2-4-5-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Не могу войти",
+        "intent": "clarification",
+        "query": "Не могу войти",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Во что именно вы не можете войти и какое сообщение при этом появляется?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 405,
+          "completion_tokens": 48
+        },
+        "cost_usd": 0.00010383599999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "В VPN, пишет VPN-403",
+        "intent": "knowledge",
+        "query": "Не могу войти в VPN, появляется сообщение VPN-403. Что делать?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-003#000",
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "VPN-403 означает, что пароль верный, но ваш аккаунт или устройство не допущены к VPN [KB-VPN-002#000]. Обычные причины: нет членства в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (не хватает обновлений ОС или выключено шифрование диска) или используется личный компьютер [KB-VPN-002#000].\n\nЧто сделать по порядку:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Попробуйте снова с корпоративного ноутбука — личные устройства к VPN не допускаются [KB-VPN-002#000][KB-VPN-005#000].\n4. Если VPN-403 остаётся, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].\n\nМогу создать для вас заявку в поддержку — нужно?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3139,
+          "completion_tokens": 324
+        },
+        "cost_usd": 0.000502596,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Не помогло",
+        "intent": "knowledge",
+        "query": "Не могу войти в VPN, появляется ошибка VPN-403; предложенные действия не помогли. Что делать?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "Если после проверки MFA, установки обновлений ОС и попытки с корпоративного ноутбука вы всё ещё видите `VPN-403`, остаётся обратиться за одобрением доступа: попросите руководителя утвердить вам доступ к VPN [KB-VPN-002#000]. Также можно создать заявку с категорией **VPN** и указать в ней код `VPN-403` [KB-VPN-002#000]. Если вы подключаетесь с личного компьютера, VPN недоступен — нужен только корпоративный ноутбук [KB-VPN-005#000].\n\nХотите, чтобы я создал заявку в поддержку?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3315,
+          "completion_tokens": 207
+        },
+        "cost_usd": 0.000377364,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Создай тикет",
+        "intent": "ticket",
+        "query": "Создать заявку в поддержку: не могу войти в VPN, ошибка VPN-403",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Не удаётся войти в VPN — ошибка VPN-403",
+          "description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1480,
+          "completion_tokens": 138
+        },
+        "cost_usd": 0.000383808,
+        "error": null,
+        "ticket_question": "Откуда вы подключаетесь к VPN — из офиса или удалённо?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Не удаётся войти в VPN — ошибка VPN-403",
+        "saved_description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-6-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Какая у нас политика командировок?",
+        "intent": "out_of_scope",
+        "query": "Какая у нас политика командировок?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 412,
+          "completion_tokens": 38
+        },
+        "cost_usd": 9.3936e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on printer PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 109
+        },
+        "cost_usd": 0.00024830399999999997,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Empty toner on printer PRN-2F-01",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich toner colour is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Black toner empty on printer PRN-2F-01",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: you're not in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 230
+        },
+        "cost_usd": 0.00041122800000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after trying the suggested steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "The steps for `VPN-403` are mostly exhausted, so here is what is left to try:\n\n1. Confirm you are on a **company laptop** — personal computers cannot connect and always show `VPN-403` [KB-VPN-002#000][KB-VPN-005#000].\n2. Check that your account is in the `VPN-Users` group. Contractors need **written manager approval**, and contractor access expires after 90 days and must be renewed [KB-VPN-001#000][KB-VPN-005#000].\n3. If you need an exception (for example a non-standard setup), request it with a ticket in category **VPN** — IT security must approve every exception in writing [KB-VPN-005#000].\n4. Otherwise, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403`, the time it happened and where you were connecting from [KB-VPN-002#000][KB-VPN-003#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000",
+          "KB-VPN-001#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3244,
+          "completion_tokens": 264
+        },
+        "cost_usd": 0.00042446399999999994,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a support ticket for VPN error VPN-403 that persists after trying the troubleshooting steps.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1318,
+          "completion_tokens": 109
+        },
+        "cost_usd": 0.00026277600000000005,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: VPN error VPN-403",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the MFA push notification [KB-VPN-001#000].\n5. On macOS, allow the system extension the first time under **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n\nYou do not need the VPN in the office on KR-Corp Wi-Fi or an office network cable [KB-VPN-001#000].",
+        "citations": [
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3309,
+          "completion_tokens": 231
+        },
+        "cost_usd": 0.00040436399999999994,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or application are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "MAIL-AUTH-01 means Outlook sign-in failed — usually because Outlook or the phone app still uses your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]. Note that the lockout rules differ between documents: KB-PWD-002 (effective 2025-01-15) says 10 failed attempts lock the account for 30 minutes [KB-PWD-002#000], while the older KB-PWD-005 (effective 2024-08-20) says 5 attempts and 15 minutes [KB-PWD-005#000]. The newer document is the one to follow.",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-002#000",
+          "KB-PWD-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2901,
+          "completion_tokens": 262
+        },
+        "cost_usd": 0.00043206,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01, and restarting Outlook and signing in with the new password did not work. What else can I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000",
+          "KB-EMAIL-002#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "Since restarting Outlook and using the new password didn't help, what's left:\n\n1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].\n2. Your account may be locked — a password reset at `reset.kestrel.example` also unlocks it [KB-EMAIL-003#000][KB-PWD-005#000].\n3. Make sure the old password isn't still saved on other devices (KR-Corp Wi-Fi, Kestrel Connect), or it will lock the account again [KB-PWD-003#000].\n\nIf it still fails, I can create a support ticket in category **Passwords** — just give me the exact error message and the time it occurred [KB-PWD-005#000]. Shall I open one?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3023,
+          "completion_tokens": 226
+        },
+        "cost_usd": 0.0006888840000000001,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for Outlook sign-in failure with error MAIL-AUTH-01, which persists after restarting Outlook and signing in with the new password.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "The user cannot log in to Outlook. Outlook shows the error MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "passwords",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1400,
+          "completion_tokens": 123
+        },
+        "cost_usd": 0.000341808,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Cannot log in to Outlook — error MAIL-AUTH-01",
+        "saved_description": "The user cannot log in to Outlook. Outlook shows the error MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices cannot connect [KB-VPN-002#000][KB-VPN-001#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code VPN-403 [KB-VPN-002#000].\n\nNote: contractors need written manager approval, and contractor access expires after 90 days [KB-VPN-005#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 256
+        },
+        "cost_usd": 0.0004424279999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-1-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Как подключиться к VPN?",
+        "intent": "knowledge",
+        "query": "Как подключиться к VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-WIFI-001#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "Чтобы подключиться к корпоративному VPN:\n\n1. Убедитесь, что у вас корпоративный ноутбук, ваша учётная запись в группе `VPN-Users` и настроена MFA [KB-VPN-001#000].\n2. Откройте **Kestrel Connect** (на Windows — из меню «Пуск», при отсутствии установите из Company Portal; на macOS — из папки Applications, при первом запуске разрешите системное расширение) [KB-VPN-001#000].\n3. Проверьте, что в поле **Server** указано `vpn.kestrel.example`, и нажмите **Connect** [KB-VPN-001#000].\n4. Войдите с корпоративной почтой и паролем и подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее (Windows) или в строке меню (macOS) покажет **Connected** [KB-VPN-001#000].\n\nВ офисе на KR-Corp VPN не нужен [KB-VPN-001#000]. Сессия длится максимум 12 часов и обрывается после 30 минут без трафика [KB-VPN-005#000] (в старом FAQ указано 24 часа — этот документ устарел) [KB-VPN-003#000].",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 350
+        },
+        "cost_usd": 0.000546564,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-2-4-5-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Не могу войти",
+        "intent": "clarification",
+        "query": "Не могу войти",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Во что именно вы не можете войти и какое сообщение при этом появляется?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 405,
+          "completion_tokens": 48
+        },
+        "cost_usd": 0.00010383599999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "В VPN, пишет VPN-403",
+        "intent": "knowledge",
+        "query": "Не могу войти в VPN, появляется сообщение VPN-403",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 означает, что пароль верный, но ваш аккаунт или устройство не допущены к VPN [KB-VPN-002#000]. Возможные причины: вас нет в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (не хватает обновлений ОС или отключено шифрование диска) или вы используете личный компьютер [KB-VPN-002#000].\n\nЧто сделать по порядку:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Попробуйте снова с корпоративного ноутбука — личные устройства VPN не поддерживаются [KB-VPN-002#000][KB-VPN-005#000].\n4. Если VPN-403 остаётся, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код VPN-403 [KB-VPN-002#000].\n\nЕсли хотите, я создам заявку в службу поддержки за вас.",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3136,
+          "completion_tokens": 321
+        },
+        "cost_usd": 0.000987312,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Не помогло",
+        "intent": "knowledge",
+        "query": "Не помогло: не могу войти в VPN, пишет VPN-403",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "При `VPN-403` пароль верный — проблема в правах доступа или в устройстве. Стоит проверить то, что ещё не пробовали:\n\n1. Убедитесь, что MFA настроена на аккаунте (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук — устройство могло не пройти проверку [KB-VPN-002#000].\n3. Подключайтесь только с корпоративного ноутбука: личные компьютеры VPN не разрешены [KB-VPN-002#000][KB-VPN-005#000].\n4. Проверьте, что ваша учётная запись входит в группу `VPN-Users` — контрагентам и тем, кто менял отдел, доступ нужно подтверждать [KB-VPN-002#000][KB-VPN-001#000]. Контрагентам требуется письменное одобрение руководителя, доступ действует 90 дней [KB-VPN-005#000].\n5. Если ошибка осталась — попросите руководителя одобрить доступ или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].\n\nХотите, я создам для вас заявку в поддержку с категорией **VPN**?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000",
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 364
+        },
+        "cost_usd": 0.0005633639999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Создай тикет",
+        "intent": "ticket",
+        "query": "Создать заявку в службу поддержки с категорией VPN: не могу войти в VPN, ошибка VPN-403",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Не удаётся войти в VPN — ошибка VPN-403",
+          "description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1530,
+          "completion_tokens": 145
+        },
+        "cost_usd": 0.000407208,
+        "error": null,
+        "ticket_question": "Откуда вы подключаетесь к VPN (из офиса или удалённо)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Не удаётся войти в VPN — ошибка VPN-403",
+        "saved_description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-6-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Какая у нас политика командировок?",
+        "intent": "out_of_scope",
+        "query": "Какая у нас политика командировок?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 412,
+          "completion_tokens": 38
+        },
+        "cost_usd": 9.3936e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Toner empty on printer PRN-2F-01",
+          "description": "The user reports that the toner is empty on printer PRN-2F-01 and asks for a ticket to be opened.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 114
+        },
+        "cost_usd": 0.000254304,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Toner empty on printer PRN-2F-01",
+        "saved_description": "The user reports that the toner is empty on printer PRN-2F-01 and asks for a ticket to be opened.\nWhich toner colour is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Black toner empty on printer PRN-2F-01",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 243
+        },
+        "cost_usd": 0.000426828,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403: the suggested steps did not work, what else can I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "For `VPN-403`, the remaining options after MFA, OS updates and trying a company laptop are:\n\n1. Ask your manager to approve VPN access — your account may not be in the `VPN-Users` group (common for contractors or people who changed department) [KB-VPN-002#000].\n2. Create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n3. If you need an exception (for example a personal computer), request it with a ticket in category **VPN**; IT security must approve every exception in writing [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3245,
+          "completion_tokens": 189
+        },
+        "cost_usd": 0.00037239599999999994,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a support ticket for VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets the VPN error VPN-403. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1284,
+          "completion_tokens": 100
+        },
+        "cost_usd": 0.00024177599999999997,
+        "error": null,
+        "ticket_question": "Where are you connecting from (office, home, or another location)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: VPN error VPN-403",
+        "saved_description": "The user gets the VPN error VPN-403. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop (personal devices cannot connect) [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the MFA push notification [KB-VPN-001#000].\n5. On macOS, the first time you must allow the system extension under **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n\nThe tray/menu bar icon turns green and shows **Connected** [KB-VPN-001#000]. You do not need the VPN in the office on KR-Corp Wi-Fi or a network cable [KB-VPN-001#000].",
+        "citations": [
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3309,
+          "completion_tokens": 260
+        },
+        "cost_usd": 0.00043916399999999997,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "MAIL-AUTH-01 means Outlook sign-in failed — usually because Outlook or the phone app still has your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].",
+        "citations": [
+          "KB-EMAIL-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2901,
+          "completion_tokens": 172
+        },
+        "cost_usd": 0.00032406,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01, and restarting Outlook and signing in again with the new password did not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-EMAIL-002#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "Since restarting Outlook and signing in with the new password didn't help, what's left to try:\n\n1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].\n2. If sign-in still fails, your account may be locked — wait for the lockout to pass or reset your password at `reset.kestrel.example`, which also unlocks the account [KB-EMAIL-003#000][KB-PWD-005#000].\n3. After a reset, update the password everywhere it's saved (KR-Corp Wi-Fi, Outlook on laptop and phone, Kestrel Connect), or the old password will lock the account again [KB-PWD-003#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says lockout is 5 attempts / 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 attempts / 30 minutes — use 30 minutes [KB-PWD-005#000][KB-PWD-002#000].\n\nWould you like me to create a support ticket in category **Passwords** for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3006,
+          "completion_tokens": 306
+        },
+        "cost_usd": 0.00051636,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for Outlook sign-in failure with error MAIL-AUTH-01 that persists after restarting Outlook and signing in with the new password.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Outlook sign-in fails with error MAIL-AUTH-01",
+          "description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "passwords",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1376,
+          "completion_tokens": 123
+        },
+        "cost_usd": 0.000296976,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Outlook sign-in fails with error MAIL-AUTH-01",
+        "saved_description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device is not allowed to use the VPN. Common causes: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices cannot connect [KB-VPN-002#000][KB-VPN-001#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code VPN-403 [KB-VPN-002#000].\n\nNote: contractors need written manager approval, and contractor access expires after 90 days [KB-VPN-005#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 256
+        },
+        "cost_usd": 0.0004424279999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-1-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Как подключиться к VPN?",
+        "intent": "knowledge",
+        "query": "Как подключиться к VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-WIFI-001#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "Чтобы подключиться к корпоративному VPN:\n\n1. Убедитесь, что у вас есть корпоративный ноутбук (личные устройства не подходят) [KB-VPN-001#000], ваша учётная запись входит в группу `VPN-Users` и настроена MFA [KB-VPN-001#000].\n2. Откройте **Kestrel Connect** (на Windows — из меню «Пуск», на macOS — из папки Applications; на macOS при первом запуске разрешите системное расширение в **System Settings → Privacy & Security → Allow**) [KB-VPN-001#000].\n3. Проверьте, что в поле **Server** указано `vpn.kestrel.example`, и нажмите **Connect** [KB-VPN-001#000].\n4. Войдите с корпоративной почтой и паролем и подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее (или в строке меню) станет зелёным и покажет **Connected** [KB-VPN-001#000].\n\nВ офисе на KR-Corp VPN не нужен [KB-VPN-001#000]. Сессия длится максимум 12 часов или обрывается после 30 минут без трафика [KB-VPN-005#000] (в старом FAQ указано 24 часа — этот документ устарел) [KB-VPN-003#000].",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 373
+        },
+        "cost_usd": 0.000574164,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-2-4-5-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Не могу войти",
+        "intent": "clarification",
+        "query": "Не могу войти",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Во что именно вы не можете войти и какое сообщение об ошибке появляется?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 405,
+          "completion_tokens": 49
+        },
+        "cost_usd": 0.000105036,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "В VPN, пишет VPN-403",
+        "intent": "knowledge",
+        "query": "Не могу войти в VPN, появляется сообщение об ошибке VPN-403. Что делать?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-PWD-005#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "Ошибка **VPN-403** означает, что пароль верный, но ваш аккаунт или устройство не допущены к VPN [KB-VPN-002#000]. Возможные причины: вас нет в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (не установлены обновления ОС или отключено шифрование диска) либо вы используете личный компьютер [KB-VPN-002#000].\n\nЧто сделать по порядку:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Повторите попытку с корпоративного ноутбука — личные устройства к VPN не допускаются [KB-VPN-002#000][KB-VPN-005#000].\n4. Если ошибка осталась, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].\n\nХотите, я создам для вас заявку в поддержку?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3143,
+          "completion_tokens": 332
+        },
+        "cost_usd": 0.0011155079999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Не помогло",
+        "intent": "knowledge",
+        "query": "Не помогло: не могу войти в VPN, появляется ошибка VPN-403",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "При `VPN-403` пароль верный — проблема в правах доступа или в устройстве. Стоит проверить оставшиеся причины по порядку:\n\n1. Убедитесь, что на аккаунте настроена MFA (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук — провал проверки устройства (нет обновлений или выключено шифрование диска) тоже даёт `VPN-403` [KB-VPN-002#000].\n3. Подключайтесь только с корпоративного ноутбука: личные компьютеры VPN не пропускает [KB-VPN-002#000][KB-VPN-005#000].\n4. Проверьте, что ваш аккаунт входит в группу `VPN-Users` — контрагентам и тем, кто менял отдел, доступ нужно подтверждать; попросите менеджера одобрить доступ [KB-VPN-002#000][KB-VPN-001#000].\n\nЕсли после этого ошибка остаётся, хотите, я создам заявку в категории **VPN** с кодом `VPN-403`? [KB-VPN-002#000]",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000",
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3313,
+          "completion_tokens": 335
+        },
+        "cost_usd": 0.000567996,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Создай тикет",
+        "intent": "ticket",
+        "query": "Создать заявку в поддержку: не могу войти в VPN, ошибка VPN-403, предложенные решения не помогли.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Не удаётся войти в VPN — ошибка VPN-403",
+          "description": "Пользователь не может войти в VPN, появляется ошибка VPN-403. Предложенные шаги не помогли.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1534,
+          "completion_tokens": 147
+        },
+        "cost_usd": 0.0004108079999999999,
+        "error": null,
+        "ticket_question": "Откуда вы подключаетесь к VPN (из офиса или удалённо)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Не удаётся войти в VPN — ошибка VPN-403",
+        "saved_description": "Пользователь не может войти в VPN, появляется ошибка VPN-403. Предложенные шаги не помогли.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-6-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Какая у нас политика командировок?",
+        "intent": "out_of_scope",
+        "query": "Какая у нас политика командировок?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 412,
+          "completion_tokens": 38
+        },
+        "cost_usd": 9.3936e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on printer PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 109
+        },
+        "cost_usd": 0.00024830399999999997,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Empty toner on printer PRN-2F-01",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich toner colour is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Black toner empty on printer PRN-2F-01",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 4,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code VPN-403 [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 232
+        },
+        "cost_usd": 0.000413628,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after trying the suggested steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "The steps for VPN-403 are: enroll MFA (KB-PWD-004), install all pending OS updates and restart, and try again from a company laptop [KB-VPN-002#000]. If you have already done all of those and still see VPN-403, what is left is the access side: your account may not be in the `VPN-Users` group (common for contractors or after a department change), so ask your manager to approve VPN access [KB-VPN-002#000][KB-VPN-001#000]. Contractors specifically need written approval from their Kestrel Ridge manager, and contractor access expires after 90 days and must be renewed [KB-VPN-005#000]. You can also check the service status page for a VPN outage before contacting the help desk [KB-VPN-001#000].\n\nWould you like me to create a support ticket with category **VPN**, including the code VPN-403, the time it happened and where you were connecting from? [KB-VPN-002#000][KB-VPN-003#000]",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3243,
+          "completion_tokens": 260
+        },
+        "cost_usd": 0.000419364,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a VPN support ticket for VPN-403 after MFA enrollment, OS updates and trying from a company laptop did not help.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1306,
+          "completion_tokens": 117
+        },
+        "cost_usd": 0.00026877600000000003,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: VPN error VPN-403",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n1. Make sure your account is in the `VPN-Users` group, MFA is set up, and you are using a company laptop [KB-VPN-001#000].\n2. Open **Kestrel Connect** (install it from Company Portal if missing) [KB-VPN-001#000].\n3. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n4. Click **Connect**, sign in with your company email address and password, and approve the MFA push notification [KB-VPN-001#000].\n5. On macOS, allow the system extension the first time: **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n\nYou do not need the VPN in the office on KR-Corp Wi-Fi or an office network cable [KB-VPN-001#000].",
+        "citations": [
+          "KB-VPN-001#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3309,
+          "completion_tokens": 231
+        },
+        "cost_usd": 0.00040436399999999994,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "MAIL-AUTH-01 means Outlook sign-in failed — usually because Outlook or the phone app still has your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].",
+        "citations": [
+          "KB-EMAIL-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2901,
+          "completion_tokens": 172
+        },
+        "cost_usd": 0.00032406,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01 and restarting Outlook and signing in again with the new password did not work",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-EMAIL-002#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "Since restarting Outlook and signing in with the new password didn't help, what's left to try:\n\n1. On your phone, open Outlook and sign in again with the new password [KB-EMAIL-003#000].\n2. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000]. Note that the lockout rules differ between documents: the older KB-PWD-005 says 5 failed attempts / 15 minutes [KB-PWD-005#000], while the later password policy (v2) says 10 failed attempts / 30 minutes [KB-PWD-002#000] — the v2 value applies.\n3. You can also reset your password at `reset.kestrel.example`, which unlocks the account as well [KB-PWD-005#000], then update the password on all your devices [KB-PWD-003#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000",
+          "KB-PWD-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3005,
+          "completion_tokens": 257
+        },
+        "cost_usd": 0.0004572599999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Outlook sign-in fails with error MAIL-AUTH-01, and restarting Outlook and signing in with the new password did not help.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "User cannot log in to Outlook. Outlook shows the error MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "email",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1370,
+          "completion_tokens": 118
+        },
+        "cost_usd": 0.000289176,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Cannot log in to Outlook — error MAIL-AUTH-01",
+        "saved_description": "User cannot log in to Outlook. Outlook shows the error MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: you're not in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 230
+        },
+        "cost_usd": 0.00041122800000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-1-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Как подключиться к VPN?",
+        "intent": "knowledge",
+        "query": "Как подключиться к VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-WIFI-001#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "Чтобы подключиться к корпоративному VPN:\n\n1. Убедитесь, что у вас есть корпоративный ноутбук (личные устройства не подходят) [KB-VPN-001#000], ваша учётная запись входит в группу `VPN-Users` и настроена MFA [KB-VPN-001#000].\n2. Откройте **Kestrel Connect** (на Windows — из меню «Пуск», при отсутствии установите из Company Portal; на macOS — из папки Applications, при первом запуске разрешите системное расширение) [KB-VPN-001#000].\n3. Проверьте, что в поле **Server** указано `vpn.kestrel.example`, и нажмите **Connect** [KB-VPN-001#000].\n4. Войдите с корпоративной почтой и паролем, затем подтвердите push-уведомление в приложении-аутентификаторе [KB-VPN-001#000].\n5. Значок в трее (или в строке меню) станет зелёным и покажет **Connected** [KB-VPN-001#000].\n\nВ офисе на KR-Corp VPN не нужен [KB-VPN-001#000]. Сессия длится максимум 12 часов и обрывается после 30 минут без трафика [KB-VPN-005#000] (в старой FAQ KB-VPN-003 указано 24 часа — это устаревшие данные).",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 368
+        },
+        "cost_usd": 0.0005681639999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-2-4-5-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Не могу войти",
+        "intent": "clarification",
+        "query": "Не могу войти",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Во что именно вы не можете войти и какое сообщение при этом появляется?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 405,
+          "completion_tokens": 48
+        },
+        "cost_usd": 0.00010383599999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "В VPN, пишет VPN-403",
+        "intent": "knowledge",
+        "query": "Не могу войти в VPN, появляется сообщение VPN-403",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 означает, что пароль верный, но ваш аккаунт или устройство не допущены к VPN. Частые причины: аккаунт не в группе `VPN-Users`, не настроена MFA, ноутбук не прошёл проверку устройства (не хватает обновлений ОС или отключено шифрование диска), либо используется личный компьютер [KB-VPN-002#000].\n\nЧто сделать по порядку:\n1. Убедитесь, что MFA настроена (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук [KB-VPN-002#000].\n3. Попробуйте снова с корпоративного ноутбука — личные устройства VPN не поддерживаются [KB-VPN-002#000][KB-VPN-005#000].\n4. Если VPN-403 остаётся, попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].\n\nХотите, я создам для вас заявку в поддержку?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3136,
+          "completion_tokens": 315
+        },
+        "cost_usd": 0.000490896,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Не помогло",
+        "intent": "knowledge",
+        "query": "Не помогло: не могу войти в VPN, появляется ошибка VPN-403",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "Что уже можно исключить: пароль верный — `VPN-403` означает, что дело не в пароле, а в том, что аккаунту или устройству не разрешён доступ к VPN [KB-VPN-002#000]. Осталось проверить по порядку:\n\n1. Убедитесь, что MFA подключена к аккаунту (KB-PWD-004) [KB-VPN-002#000].\n2. Установите все ожидающие обновления ОС и перезагрузите ноутбук — провал проверки устройства (нет обновлений или выключено шифрование диска) тоже даёт `VPN-403` [KB-VPN-002#000].\n3. Подключайтесь только с корпоративного ноутбука: личные компьютеры VPN не пропускает [KB-VPN-002#000][KB-VPN-005#000].\n4. Проверьте, что ваш аккаунт входит в группу `VPN-Users` — контрагенты и сотрудники, сменившие отдел, часто из неё выпадают [KB-VPN-002#000].\n5. Если ошибка осталась — попросите руководителя одобрить доступ к VPN или создайте заявку с категорией **VPN** и укажите код `VPN-403` [KB-VPN-002#000].\n\nХотите, я создам для вас заявку в службу поддержки с категорией **VPN** и кодом `VPN-403`?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3311,
+          "completion_tokens": 385
+        },
+        "cost_usd": 0.000589764,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Создай тикет",
+        "intent": "ticket",
+        "query": "Создать заявку в службу поддержки с категорией VPN и кодом VPN-403: не могу войти в VPN, ошибка VPN-403, предложенные шаги не помогли.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Не удаётся войти в VPN — ошибка VPN-403",
+          "description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1540,
+          "completion_tokens": 159
+        },
+        "cost_usd": 0.000427008,
+        "error": null,
+        "ticket_question": "Откуда вы подключаетесь к VPN — из офиса или удалённо?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Не удаётся войти в VPN — ошибка VPN-403",
+        "saved_description": "Пользователь не может войти в VPN, появляется сообщение VPN-403. Предложенные шаги не помогли.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-6-RU",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Какая у нас политика командировок?",
+        "intent": "out_of_scope",
+        "query": "Какая у нас политика командировок?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 412,
+          "completion_tokens": 38
+        },
+        "cost_usd": 9.3936e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Toner empty on printer PRN-2F-01",
+          "description": "The user reports that the toner is empty on printer PRN-2F-01 and asks for a ticket to be opened.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 114
+        },
+        "cost_usd": 0.000254304,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Toner empty on printer PRN-2F-01",
+        "saved_description": "The user reports that the toner is empty on printer PRN-2F-01 and asks for a ticket to be opened.\nWhich toner colour is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: Black toner empty on printer PRN-2F-01",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 5,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN. Common causes: your account isn't in the `VPN-Users` group, MFA isn't enrolled, your laptop failed the device check (missing OS updates or disk encryption off), or you're on a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending OS updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop — personal devices can't connect [KB-VPN-002#000][KB-VPN-005#000].\n4. If it still fails, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3085,
+          "completion_tokens": 231
+        },
+        "cost_usd": 0.00041242799999999995,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after trying the suggested steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "The steps for VPN-403 are: enroll MFA (KB-PWD-004), install all pending OS updates and restart, and try again from a company laptop [KB-VPN-002#000]. If you have already done all of those and still see VPN-403, what is left is the access side: your account may not be in the `VPN-Users` group (common for contractors or after a department change), so ask your manager to approve VPN access [KB-VPN-002#000][KB-VPN-001#000]. Contractors specifically need written approval from their Kestrel Ridge manager, and contractor access expires after 90 days and must be renewed [KB-VPN-005#000]. You can also check the service status page for a VPN outage before contacting the help desk [KB-VPN-001#000].\n\nWould you like me to create a support ticket with category **VPN**, including the code VPN-403, the time it happened and where you were connecting from? [KB-VPN-002#000][KB-VPN-003#000]",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-005#000",
+          "KB-VPN-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3244,
+          "completion_tokens": 260
+        },
+        "cost_usd": 0.000419664,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a VPN support ticket for VPN-403 after MFA enrollment, OS updates and trying from a company laptop did not help.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1308,
+          "completion_tokens": 117
+        },
+        "cost_usd": 0.000269376,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Ticket **T-000001** is created: VPN error VPN-403",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
         "failed_checks": []
       }
     ]

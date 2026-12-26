@@ -57,7 +57,7 @@ Result on the same 24 dev cases (real run, 2026-12-25, `evals/results/rerank_cle
 The right chunk moved from 2nd to 1st place in DEV-03, DEV-11 and DEV-15; no case got worse. The rule fixed before the run (keep the filter if Recall@5 does not fall) says yes.
 
 **Limits.**
-- An outdated line inside a `current` document is not caught: KB-VPN-003 still says a VPN session lasts 24 hours, and KB-PWD-005 still says 5 attempts / 15 minutes. The correct values are 12 hours and 10 attempts / 30 minutes.
+- An outdated line inside a `current` document is not removed: KB-VPN-003 still says a VPN session lasts 24 hours, and KB-PWD-005 still says 5 attempts / 15 minutes. The correct values are 12 hours and 10 attempts / 30 minutes. Since 2026-12-26 the newer policy is given to the LLM next to the older document (`src/retrieval/policies.py`).
 - Held-out case HO-24 lists the obsolete KB-WIFI-005 as a relevant chunk, so the app will lose recall there. The case stays frozen and the filter was not changed for it.
 
 ## One rewritten query (Step 7c)

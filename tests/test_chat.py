@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 import src.chat
 from src.chat import ChatMessage, ChatService, count_questions, total_cost
 from src.graph.build import build_graph, open_checkpointer
-from tests.graph_fakes import CID, World
+from tests.graph_fakes import CID, DRAFT, World
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
 
@@ -85,3 +85,16 @@ def test_blank_question_is_ignored(world):
     app.chat_input[0].set_value("   ").run()
     assert world.calls == []
     assert len(app.chat_message) == 0
+
+
+def test_missing_detail_can_be_typed_before_approve(world):
+    world.intent = {"intent": "ticket"}
+    world.draft = {**DRAFT, "question": "Which toner colour?"}
+    app = AppTest.from_file(APP).run()
+    app.chat_input[0].set_value("Toner is empty, open a ticket").run()
+    assert "Which toner colour?" in app.text_input[0].label
+    app.text_input[0].set_value("Black").run()
+    app.button(key="approve").click().run()
+    assert not app.exception and len(app.text_input) == 0
+    app.chat_input[0].set_value("Show T-000001").run()
+    assert "Which toner colour? Black" in app.chat_message[-1].markdown[0].value

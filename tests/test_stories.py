@@ -15,6 +15,7 @@ GOOD_TURN = {
     "intent": "knowledge",
     "query": "VPN error VPN-403",
     "ticket_draft": None,
+    "ticket_question": None,
     "tickets_saved": 0,
     "error": None,
 }
@@ -40,6 +41,11 @@ def test_a_good_turn_passes():
         ({"says": ["could not find"]}, GOOD_TURN, "says"),
         ({"no_sources": True}, GOOD_TURN, "no_sources"),
         ({"draft_has": ["Outlook"]}, DRAFT_TURN, "draft_has"),
+        ({"asks_detail": ["colour"]}, GOOD_TURN, "asks_detail"),
+        ({"no_question": True}, {**GOOD_TURN, "ticket_question": "Which?"}, "no_question"),
+        ({"saved_has": ["Black"]}, GOOD_TURN, "saved_has"),
+        ({"russian": True}, GOOD_TURN, "russian"),
+        ({"newer": {"Open": "Close"}}, GOOD_TURN, "newer"),
         ({"draft_has": ["VPN-403"]}, {**DRAFT_TURN, "tickets_saved": 2}, "one ticket"),
         ({}, DRAFT_TURN, "one ticket"),  # a ticket nobody asked for
     ],
@@ -51,7 +57,15 @@ def test_each_check_can_fail(expected, turn, failed):
 def test_story_file_uses_only_known_checks():
     text = (config.EVALS_DIR / "user_stories.yaml").read_text(encoding="utf-8")
     known = {"message", "intent", "cites", "steps", "query_has", "no_repeat", "asks", "says"}
-    known |= {"no_sources", "draft_has"}
+    known |= {
+        "no_sources",
+        "draft_has",
+        "asks_detail",
+        "no_question",
+        "saved_has",
+        "newer",
+        "russian",
+    }
     for story in yaml.safe_load(text):
         for turn in story["turns"]:
             assert turn["message"] and set(turn) <= known

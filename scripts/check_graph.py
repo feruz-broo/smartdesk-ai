@@ -60,13 +60,18 @@ def run_case(case: dict, folder: Path) -> dict:
                 "tokens": state["token_usage"],
                 "cost_usd": reply.cost_usd,
                 "error": state["error"],
+                "ticket_question": reply.ticket_question,
                 "tickets_saved": 0,
             }
         )
         if reply.ticket_draft:
-            done = service.decide(thread, user, reply.idempotency_key, approve=True)
-            service.decide(thread, user, reply.idempotency_key, approve=True)  # a second click
+            details = case.get("details", "")
+            key = reply.idempotency_key
+            done = service.decide(thread, user, key, approve=True, details=details)
+            saved = service.graph.get_state(run_config(thread)).values["ticket_draft"]
+            service.decide(thread, user, key, approve=True)  # a second click
             turns[-1]["after_approval"] = done.content
+            turns[-1]["saved_description"] = saved["description"]
             turns[-1]["tickets_saved"] = count_tickets(tickets)
     checkpointer.conn.close()
     return {
