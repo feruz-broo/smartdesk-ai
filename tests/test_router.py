@@ -325,6 +325,55 @@ def test_ordinary_sign_in_problems_are_not_refused(text):
     assert hide_secrets(text) == (text, False)
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "password is MyDogRex!",
+        "my password for Outlook is MyDogRex and it fails",
+        "My password is sunshine",
+        "password: sunshine, login: anna",
+        'my password is "sunshine"',
+        "My password is still sunshine but I cannot log in",
+        "my password is sun$shine",
+        "Мой пароль: солнышко",
+    ],
+)
+def test_password_without_digits_is_hidden(text):
+    masked, found = hide_secrets(text)
+    assert found and HIDDEN in masked
+    assert not any(secret in masked for secret in ("MyDogRex", "shine", "солнышко"))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        *(
+            f"My password is {word}"
+            for word in (
+                "expired", "incorrect.", "wrong", "rejected!", "invalid", "not working", "locked",
+                "too short", "no longer accepted", "always refused", "missing", "different now",
+                "required every time", "correct but I cannot log in", "about to expire",
+            )
+        ),
+        "password: expired",
+        "My password manager is KeePass",
+        "The password reset page is SharePoint",
+        "The password is stored in Outlook",
+        "Is the password policy strict?",
+        "The new password is accepted, but VPN says VPN-403",
+        "Password is on the blocked list",
+    ],
+)  # fmt: skip
+def test_password_problems_are_not_refused(text):
+    assert hide_secrets(text) == (text, False)
+
+
+def test_no_false_alarm_on_our_own_documents():
+    for path in config.KB_DIR.glob("*.md"):  # good examples of how people write about passwords
+        for line in path.read_text(encoding="utf-8").splitlines():
+            assert hide_secrets(line) == (line, False)
+
+
 def test_no_false_alarm_on_our_own_questions():
     for name in ("dev_cases.yaml", "user_stories.yaml"):  # held-out cases are not read here
         for case in yaml.safe_load((config.EVALS_DIR / name).read_text(encoding="utf-8")):
