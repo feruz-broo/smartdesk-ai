@@ -40,6 +40,11 @@ UNGROUNDED_TEXT = (
 )
 
 CITATION_RE = re.compile(r"\[(KB-[A-Z]+-\d{3}#\d{3})\]")
+ANY_ID_RE = re.compile(r"KB-[A-Z]+-\d{3}#\d{3}")
+# Several IDs in one pair of brackets: [KB-VPN-001#000, KB-VPN-002#000]
+GROUP_RE = re.compile(
+    rf"\[{ANY_ID_RE.pattern}(?:(?:[ ]*[,;][ ]*|[ ]+)(?:and[ ]+)?{ANY_ID_RE.pattern})+\]"
+)
 
 SYSTEM_PROMPT = f"""You are SmartDesk, the IT helpdesk assistant of a company.
 Answer the user's question using ONLY the sources below.
@@ -105,15 +110,16 @@ def build_messages(question: str, hits: list[SearchHit], previous: str = "") -> 
 
 
 def check_citations(text: str, allowed: list[str]) -> tuple[str, list[str], list[str]]:
-    """Return (text without unknown citations, valid IDs, invalid IDs)."""
-    valid: list[str] = []
-    invalid: list[str] = []
-    for cid in CITATION_RE.findall(text):
-        target = valid if cid in allowed else invalid
-        if cid not in target:
-            target.append(cid)
+    """Return (text without unknown citations, valid IDs, invalid IDs).
+
+    Only an ID in square brackets counts as a citation, but an unknown ID is
+    removed wherever it stands: the user must never see an invented source.
+    """
+    text = GROUP_RE.sub(lambda m: " ".join(f"[{c}]" for c in ANY_ID_RE.findall(m[0])), text)
+    valid = [cid for cid in dict.fromkeys(CITATION_RE.findall(text)) if cid in allowed]
+    invalid = [cid for cid in dict.fromkeys(ANY_ID_RE.findall(text)) if cid not in allowed]
     for cid in invalid:
-        text = text.replace(f"[{cid}]", "")
+        text = re.sub(rf"\[{cid}\]|\({cid}\)|{cid}", "", text)
     text = re.sub(r"[ \t]+([.,;:])", r"\1", text)  # " ." left after a removed ID
     text = re.sub(r"[ \t]{2,}", " ", text).strip()
     return text, valid, invalid
