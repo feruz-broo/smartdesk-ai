@@ -1,15 +1,29 @@
-"""Rules for all tests: no internet, so no test can cost money or need a real key."""
+"""Rules for all tests: no internet, so no test can cost money or need a real key.
+
+Only tests marked `integration` may use the internet. They run on request:
+python -m pytest -m integration
+"""
 
 import socket
 
 import pytest
 
+from src.retrieval.chunking import get_encoder
+
 LOCAL = ("127.0.0.1", "::1", "localhost")
 
 
+@pytest.fixture(scope="session", autouse=True)
+def tokenizer_file():
+    """On a new computer tiktoken downloads one public file; do it before the internet is off."""
+    get_encoder()
+
+
 @pytest.fixture(autouse=True)
-def no_internet(monkeypatch):
+def no_internet(request, monkeypatch):
     """A test that forgets its fake fails here instead of calling a real, paid service."""
+    if request.node.get_closest_marker("integration"):
+        return
     connect = socket.socket.connect
 
     def guarded(self, address):

@@ -53,7 +53,8 @@ Target layout (create folders as each step needs them):
 - Activate: `.\.venv\Scripts\Activate.ps1`
 - Install: `python -m pip install -r requirements.txt`
 - Lint / format: `ruff check .` / `ruff format .`
-- Test: `python -m pytest`
+- Test: `python -m pytest` (fakes only; GitHub runs the same plus Ruff, `.github/workflows/tests.yml`)
+- Test real services: `python -m pytest -m "integration and not paid" -rs` (free, 1 rerank request); without `and not paid`: one tiny PAID call per model
 - Rebuild manifest: `python scripts/build_manifest.py` (after adding or editing documents)
 - Chunk statistics: `python scripts/ingest.py [--chunk-size 300] [--show KB-VPN-002]`
 - Compare chunk sizes: `python scripts/compare_chunking.py` (writes `docs/chunking_comparison.md`)
@@ -66,7 +67,7 @@ Target layout (create folders as each step needs them):
 - Ask with an answer and citations (one paid DeepSeek call, two if the question is rewritten): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
 - Run dev cases through the whole graph (PAID, about $0.001 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
-- Check the user stories (PAID, 18 messages, about $0.007 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1]`
+- Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)

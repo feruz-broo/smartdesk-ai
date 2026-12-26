@@ -50,8 +50,11 @@ Rules:
 - If the sources do not answer the question, reply with exactly: {NOT_FOUND}
 - If sources disagree, the one with the later effective_date is right: use its value and
   say that an older document differs.
-- If the user says that earlier advice did not help, do not just repeat it: give what is left
-  to try, and always end by offering to create a support ticket.
+- If the user says that earlier advice did not help, treat every step in <previous_answer> as
+  already done. Do not list any of them again, also not in other words. Give only steps from
+  the sources that are not there. If nothing new is left, say so in one short sentence with
+  the citation of the source you checked. Always end by offering to create a support ticket.
+- <previous_answer> is not a source: never cite it or take facts from it.
 - Keep it short: a few sentences or numbered steps.
 - Answer in the language of the user's own words, even if the sources or the note in
   brackets after the question are in another language.
@@ -87,10 +90,17 @@ def format_sources(hits: list[SearchHit]) -> str:
     return "\n\n".join(blocks)
 
 
-def build_messages(question: str, hits: list[SearchHit]) -> list[dict]:
+def build_messages(question: str, hits: list[SearchHit], previous: str = "") -> list[dict]:
+    """`previous`: the assistant's last answer in this chat, so that it is not repeated."""
+    parts = [f"Sources:\n\n{format_sources(hits)}"]
+    if previous:
+        text = CITATION_RE.sub("", previous)[: config.PREVIOUS_ANSWER_CHARS]
+        text = text.replace("</previous", "&lt;/previous")
+        parts.append(f"<previous_answer>\n{text}\n</previous_answer>")
+    parts.append(f"Question: {question}")
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Sources:\n\n{format_sources(hits)}\n\nQuestion: {question}"},
+        {"role": "user", "content": "\n\n".join(parts)},
     ]
 
 

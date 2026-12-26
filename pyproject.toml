@@ -1,6 +1,12 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# Real services only on request: python -m pytest -m integration
+addopts = "-m 'not integration' --strict-markers"
+markers = [
+    "integration: calls real services with the keys from .env",
+    "paid: costs a little money (always together with integration)",
+]
 
 [tool.ruff]
 line-length = 100

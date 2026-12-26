@@ -1,0 +1,2676 @@
+[
+  {
+    "run": 1,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n**Before you start:** your account must be in the `VPN-Users` group, MFA must be set up, and you need a company laptop (personal devices cannot connect) [KB-VPN-001#000].\n\n**On Windows:**\n1. Open **Kestrel Connect** from the Start menu (install it from Company Portal if missing) [KB-VPN-001#000].\n2. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n3. Click **Connect** and sign in with your company email address and password [KB-VPN-001#000].\n4. Approve the push notification in your authenticator app [KB-VPN-001#000].\n5. The tray icon turns green and shows **Connected** [KB-VPN-001#000].\n\n**On macOS:**\n1. Open **Kestrel Connect** from the Applications folder [KB-VPN-001#000].\n2. The first time, allow the system extension under **System Settings → Privacy & Security → Allow** [KB-VPN-001#000].\n3. Check the server is `vpn.kestrel.example`, click **Connect**, sign in and approve the MFA prompt [KB-VPN-001#000].\n\nNote: you do not need the VPN in the office on KR-Corp Wi-Fi or a network cable [KB-VPN-001#000]. A session ends after 12 hours, or after 30 minutes without traffic [KB-VPN-001#000]; an older FAQ document states 24 hours, but the newer policy is 12 hours [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3376,
+          "completion_tokens": 406
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.95,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 409,
+            "completion_tokens": 32,
+            "cost_usd": 8.5836e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.42,
+            "prompt_tokens_estimate": 3077,
+            "prompt_tokens": 2967,
+            "completion_tokens": 374,
+            "cost_usd": 0.001301268
+          }
+        ],
+        "cost_usd": 0.001387104,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.04,
+            "prompt_tokens_estimate": 429,
+            "prompt_tokens": 406,
+            "completion_tokens": 49,
+            "cost_usd": 0.000105336
+          }
+        ],
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "MAIL-AUTH-01 means Outlook is still using your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].\n\nNote: an older document (KB-PWD-005) says a lockout lasts 15 minutes after 5 attempts, but the newer password policy says 10 attempts and 30 minutes [KB-PWD-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2995,
+          "completion_tokens": 219
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.0,
+            "prompt_tokens_estimate": 460,
+            "prompt_tokens": 439,
+            "completion_tokens": 42,
+            "cost_usd": 0.000106836
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.49,
+            "prompt_tokens_estimate": 2578,
+            "prompt_tokens": 2556,
+            "completion_tokens": 177,
+            "cost_usd": 0.000301824
+          }
+        ],
+        "cost_usd": 0.00040866000000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "Outlook login fails with error MAIL-AUTH-01 and restarting Outlook and signing in with the new password did not work. What else can I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "The steps for MAIL-AUTH-01 are already done, so the remaining cause is a locked account. Per the newer password policy, an account locks after **10** failed sign-in attempts for **30 minutes** [KB-PWD-002#000] — an older document (KB-PWD-005) still says 5 attempts / 15 minutes, which differs.\n\nWhat you can still do:\n\n1. Wait until the 30-minute lock has passed, or reset your password at `reset.kestrel.example` — a reset also unlocks the account [KB-PWD-005#000].\n2. After the reset, update the password everywhere it is saved, or the old password will lock the account again: KR-Corp Wi-Fi on every device (forget the network and reconnect) [KB-PWD-003#000], and Kestrel Connect (sign out and sign in) [KB-PWD-003#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-PWD-002#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3260,
+          "completion_tokens": 260
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.75,
+            "prompt_tokens_estimate": 596,
+            "prompt_tokens": 586,
+            "completion_tokens": 57,
+            "cost_usd": 0.00013130399999999997
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.2,
+            "prompt_tokens_estimate": 2704,
+            "prompt_tokens": 2674,
+            "completion_tokens": 203,
+            "cost_usd": 0.001008168
+          }
+        ],
+        "cost_usd": 0.001139472,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for my Outlook login problem: I cannot log in to Outlook, it shows MAIL-AUTH-01, and the suggested steps did not work.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "User cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "email",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1402,
+          "completion_tokens": 124
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.65,
+            "prompt_tokens_estimate": 732,
+            "prompt_tokens": 736,
+            "completion_tokens": 59,
+            "cost_usd": 0.000141072
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.66,
+            "prompt_tokens_estimate": 654,
+            "prompt_tokens": 666,
+            "completion_tokens": 65,
+            "cost_usd": 0.00020253600000000001
+          }
+        ],
+        "cost_usd": 0.000343608,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Cannot log in to Outlook — error MAIL-AUTH-01**\n\nUser cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.\n\nCategory: email. Priority: medium. Created: 2026-12-26T16:34:29+00:00.",
+        "saved_description": "User cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption being off, using a personal computer, or your account not being in the `VPN-Users` group [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 222
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.96,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.02,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 183,
+            "cost_usd": 0.00029046
+          }
+        ],
+        "cost_usd": 0.000384096,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.03,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 407,
+            "completion_tokens": 33,
+            "cost_usd": 8.643600000000001e-05
+          }
+        ],
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 108
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.1,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 419,
+            "completion_tokens": 43,
+            "cost_usd": 0.000102036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.74,
+            "prompt_tokens_estimate": 360,
+            "prompt_tokens": 349,
+            "completion_tokens": 65,
+            "cost_usd": 0.000145068
+          }
+        ],
+        "cost_usd": 0.000247104,
+        "error": null,
+        "ticket_question": "Which colour toner is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Empty toner on PRN-2F-01**\n\nThe toner is empty on printer PRN-2F-01. The user asked to open a ticket.\n\nWhich colour toner is empty? Black\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:18+00:00.",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich colour toner is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.09,
+            "prompt_tokens_estimate": 442,
+            "prompt_tokens": 421,
+            "completion_tokens": 45,
+            "cost_usd": 0.000105036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.59,
+            "prompt_tokens_estimate": 363,
+            "prompt_tokens": 351,
+            "completion_tokens": 54,
+            "cost_usd": 0.00013246799999999998
+          }
+        ],
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Black toner empty on printer PRN-2F-01**\n\nThe black toner is empty on printer PRN-2F-01.\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:17+00:00.",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption being off, using a personal computer, or your account not being in the `VPN-Users` group [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nNote that only company-managed laptops may connect — personal computers are not allowed [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 248
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.19,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.11,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 209,
+            "cost_usd": 0.00032166
+          }
+        ],
+        "cost_usd": 0.000415296,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after following the suggested steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "I checked KB-VPN-002 for `VPN-403` and there are no further steps beyond the ones you already tried. One thing that is not in those steps: your account may not be in the `VPN-Users` group (for example after a department change), which only your manager or IT can fix — so please create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create that support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3471,
+          "completion_tokens": 142
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.55,
+            "prompt_tokens_estimate": 563,
+            "prompt_tokens": 539,
+            "completion_tokens": 37,
+            "cost_usd": 9.320400000000001e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.98,
+            "prompt_tokens_estimate": 3039,
+            "prompt_tokens": 2932,
+            "completion_tokens": 105,
+            "cost_usd": 0.000215328
+          }
+        ],
+        "cost_usd": 0.00030853200000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a support ticket for VPN error VPN-403, category VPN, after the suggested steps did not work.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403 when connecting",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1236,
+          "completion_tokens": 115
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.83,
+            "prompt_tokens_estimate": 677,
+            "prompt_tokens": 653,
+            "completion_tokens": 47,
+            "cost_usd": 0.00010177199999999999
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.69,
+            "prompt_tokens_estimate": 598,
+            "prompt_tokens": 583,
+            "completion_tokens": 68,
+            "cost_usd": 0.00018123599999999998
+          }
+        ],
+        "cost_usd": 0.00028300799999999996,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: VPN error VPN-403 when connecting**\n\nThe user gets VPN error VPN-403 when connecting. The suggested steps did not help.\n\nCategory: vpn. Priority: medium. Created: 2026-12-26T16:34:28+00:00.",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-4-WIFI",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "My laptop shows WIFI-102.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-VPN-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "WIFI-102 means authentication failed, usually because the device is still using your old password after a password change [KB-WIFI-002#000].\n\n1. Forget the KR-Corp network on the laptop [KB-WIFI-002#000].\n2. Connect again and enter your current password [KB-WIFI-002#000].\n3. Check your other devices too — an old phone or tablet still trying the old password can keep failing in the background and lock your account [KB-WIFI-002#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says an account locks after 5 failed attempts for 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 failed attempts for 30 minutes, counting all systems together [KB-PWD-005#000][KB-PWD-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3298,
+          "completion_tokens": 257
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.15,
+            "prompt_tokens_estimate": 431,
+            "prompt_tokens": 409,
+            "completion_tokens": 52,
+            "cost_usd": 0.000109836
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.16,
+            "prompt_tokens_estimate": 2920,
+            "prompt_tokens": 2889,
+            "completion_tokens": 205,
+            "cost_usd": 0.00054822
+          }
+        ],
+        "cost_usd": 0.000658056,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "I tried all of that, still not working.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102 and I tried forgetting the KR-Corp network, reconnecting with my current password and checking other devices, but it still does not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "The sources have nothing further for WIFI-102 beyond the steps you already tried [KB-WIFI-002#000]. What's left is to create a ticket in category **Wi-Fi** (or **Passwords** if the lockout is the issue), including the system, the exact error code and the time — never your password [KB-PWD-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3491,
+          "completion_tokens": 148
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.72,
+            "prompt_tokens_estimate": 570,
+            "prompt_tokens": 553,
+            "completion_tokens": 59,
+            "cost_usd": 0.000123804
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.81,
+            "prompt_tokens_estimate": 3014,
+            "prompt_tokens": 2938,
+            "completion_tokens": 89,
+            "cost_usd": 0.0006871439999999999
+          }
+        ],
+        "cost_usd": 0.0008109479999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "id": "US-4-PRINTER",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The printer says PRN-210. What should I do?",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "PRN-210 means toner is low or empty. Don't order toner yourself — Facilities replaces it within 1 working day. Create a ticket in category **Printers** with the printer name and the toner colour, and print on another printer in the meantime [KB-PRN-002#000].\n\nWould you like me to create that support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2364,
+          "completion_tokens": 110
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.14,
+            "prompt_tokens_estimate": 436,
+            "prompt_tokens": 414,
+            "completion_tokens": 37,
+            "cost_usd": 9.3336e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.64,
+            "prompt_tokens_estimate": 1949,
+            "prompt_tokens": 1950,
+            "completion_tokens": 73,
+            "cost_usd": 0.000145752
+          }
+        ],
+        "cost_usd": 0.00023908799999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "It didn't help.",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210 and the advice to create a ticket and print on another printer didn't help. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "The sources list no further steps for PRN-210 beyond creating the ticket and printing elsewhere, so there is nothing new I can add [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2543,
+          "completion_tokens": 100
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.52,
+            "prompt_tokens_estimate": 522,
+            "prompt_tokens": 494,
+            "completion_tokens": 52,
+            "cost_usd": 0.00013533599999999998
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.02,
+            "prompt_tokens_estimate": 2064,
+            "prompt_tokens": 2049,
+            "completion_tokens": 48,
+            "cost_usd": 0.000145452
+          }
+        ],
+        "cost_usd": 0.00028078799999999997,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n**Before you start:** your account must be in the `VPN-Users` group, MFA must be set up, and you need a company laptop (personal devices cannot connect) [KB-VPN-001#000].\n\n**On Windows:**\n1. Open **Kestrel Connect** from the Start menu (install it from Company Portal if missing) [KB-VPN-001#000].\n2. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n3. Click **Connect** and sign in with your company email address and password [KB-VPN-001#000].\n4. Approve the push notification in your authenticator app [KB-VPN-001#000].\n5. The tray icon turns green and shows **Connected** [KB-VPN-001#000].\n\n**On macOS:** open Kestrel Connect from Applications, allow the system extension under **System Settings → Privacy & Security → Allow** the first time, confirm the server is `vpn.kestrel.example`, click **Connect**, then sign in and approve the MFA prompt [KB-VPN-001#000].\n\nNote: you do not need the VPN in the office on KR-Corp Wi-Fi or a network cable [KB-VPN-001#000]. A session ends after 12 hours, or after 30 minutes without traffic [KB-VPN-001#000]; an older FAQ document states 24 hours, but the newer policy is 12 hours [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3376,
+          "completion_tokens": 379
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.97,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 409,
+            "completion_tokens": 32,
+            "cost_usd": 8.5836e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 2.34,
+            "prompt_tokens_estimate": 3077,
+            "prompt_tokens": 2967,
+            "completion_tokens": 347,
+            "cost_usd": 0.000478596
+          }
+        ],
+        "cost_usd": 0.000564432,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.82,
+            "prompt_tokens_estimate": 429,
+            "prompt_tokens": 406,
+            "completion_tokens": 49,
+            "cost_usd": 0.000105336
+          }
+        ],
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "For `MAIL-AUTH-01`, the cause is usually that Outlook or the phone app still uses your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].\n\nNote: an older document (KB-PWD-005, v1.3) says a lockout lasts 15 minutes after 5 failed attempts, but the newer password policy (KB-PWD-002, v2.0) says 10 failed attempts and 30 minutes [KB-PWD-005#000][KB-PWD-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2995,
+          "completion_tokens": 256
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.57,
+            "prompt_tokens_estimate": 460,
+            "prompt_tokens": 439,
+            "completion_tokens": 42,
+            "cost_usd": 0.000106836
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.07,
+            "prompt_tokens_estimate": 2578,
+            "prompt_tokens": 2556,
+            "completion_tokens": 214,
+            "cost_usd": 0.000346224
+          }
+        ],
+        "cost_usd": 0.00045306000000000003,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows MAIL-AUTH-01; restarting Outlook and signing in with the new password did not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "The remaining possibility is that your account is locked. Per the current password policy, a lockout lasts **30 minutes** after **10** failed sign-in attempts (an older document, KB-PWD-005, still says 15 minutes / 5 attempts) [KB-PWD-002#000]. You can also reset your password at `reset.kestrel.example` — a reset unlocks the account as well [KB-PWD-005#000][KB-PWD-003#000].\n\nIf it still fails after that, the help desk can look into it — shall I create a support ticket in category **Passwords** for you? Please include the exact error code and the time; never include your password [KB-PWD-005#000].",
+        "citations": [
+          "KB-PWD-002#000",
+          "KB-PWD-005#000",
+          "KB-PWD-003#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3294,
+          "completion_tokens": 208
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.53,
+            "prompt_tokens_estimate": 596,
+            "prompt_tokens": 593,
+            "completion_tokens": 54,
+            "cost_usd": 0.00012980399999999997
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.97,
+            "prompt_tokens_estimate": 2721,
+            "prompt_tokens": 2701,
+            "completion_tokens": 154,
+            "cost_usd": 0.00031772399999999997
+          }
+        ],
+        "cost_usd": 0.00044752799999999993,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for Outlook login failing with error MAIL-AUTH-01, even after restarting Outlook and signing in with the new password.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "passwords",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1384,
+          "completion_tokens": 122
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.68,
+            "prompt_tokens_estimate": 732,
+            "prompt_tokens": 727,
+            "completion_tokens": 55,
+            "cost_usd": 0.00013357200000000001
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.62,
+            "prompt_tokens_estimate": 654,
+            "prompt_tokens": 657,
+            "completion_tokens": 67,
+            "cost_usd": 0.00020223599999999998
+          }
+        ],
+        "cost_usd": 0.000335808,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Cannot log in to Outlook — error MAIL-AUTH-01**\n\nThe user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.\n\nCategory: passwords. Priority: medium. Created: 2026-12-26T16:34:29+00:00.",
+        "saved_description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption being off, using a personal computer, or your account not being in the `VPN-Users` group [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (see KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 225
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.17,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.23,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 186,
+            "cost_usd": 0.00029406
+          }
+        ],
+        "cost_usd": 0.000387696,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.91,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 407,
+            "completion_tokens": 33,
+            "cost_usd": 8.643600000000001e-05
+          }
+        ],
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 108
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.84,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 419,
+            "completion_tokens": 43,
+            "cost_usd": 0.000102036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.56,
+            "prompt_tokens_estimate": 360,
+            "prompt_tokens": 349,
+            "completion_tokens": 65,
+            "cost_usd": 0.000145068
+          }
+        ],
+        "cost_usd": 0.000247104,
+        "error": null,
+        "ticket_question": "Which colour toner is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Empty toner on PRN-2F-01**\n\nThe toner is empty on printer PRN-2F-01. The user asked to open a ticket.\n\nWhich colour toner is empty? Black\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:24+00:00.",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich colour toner is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.19,
+            "prompt_tokens_estimate": 442,
+            "prompt_tokens": 421,
+            "completion_tokens": 45,
+            "cost_usd": 0.000105036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.74,
+            "prompt_tokens_estimate": 363,
+            "prompt_tokens": 351,
+            "completion_tokens": 54,
+            "cost_usd": 0.00013246799999999998
+          }
+        ],
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Black toner empty on printer PRN-2F-01**\n\nThe black toner is empty on printer PRN-2F-01.\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:26+00:00.",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption being off, using a personal computer, or your account not being in the `VPN-Users` group [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (see KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 225
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.85,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.07,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 186,
+            "cost_usd": 0.00029406
+          }
+        ],
+        "cost_usd": 0.000387696,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403 still occurs after following the troubleshooting steps",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "I checked KB-VPN-002 again: every step listed for `VPN-403` was already in the earlier advice, so there is nothing new left to try from that source [KB-VPN-002#000]. The only remaining route in the sources is an exception request, which needs written approval from IT security via a ticket in category **VPN** [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3460,
+          "completion_tokens": 130
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.66,
+            "prompt_tokens_estimate": 563,
+            "prompt_tokens": 543,
+            "completion_tokens": 37,
+            "cost_usd": 9.4404e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.81,
+            "prompt_tokens_estimate": 3019,
+            "prompt_tokens": 2917,
+            "completion_tokens": 93,
+            "cost_usd": 0.000196428
+          }
+        ],
+        "cost_usd": 0.000290832,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a VPN support ticket for VPN error VPN-403 after the suggested steps did not work.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1220,
+          "completion_tokens": 109
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.54,
+            "prompt_tokens_estimate": 667,
+            "prompt_tokens": 645,
+            "completion_tokens": 44,
+            "cost_usd": 0.000133404
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.97,
+            "prompt_tokens_estimate": 588,
+            "prompt_tokens": 575,
+            "completion_tokens": 65,
+            "cost_usd": 0.000175236
+          }
+        ],
+        "cost_usd": 0.00030864,
+        "error": null,
+        "ticket_question": "Where are you connecting from (office, home, or another location)?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: VPN error VPN-403**\n\nThe user gets VPN error VPN-403 when connecting. The suggested steps did not help.\n\nCategory: vpn. Priority: medium. Created: 2026-12-26T16:34:36+00:00.",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-4-WIFI",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "My laptop shows WIFI-102.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-VPN-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "WIFI-102 means authentication failed — usually the device is still using your old password after a password change [KB-WIFI-002#000].\n\n1. Forget the KR-Corp network on the laptop [KB-WIFI-002#000].\n2. Connect again and enter your current password [KB-WIFI-002#000].\n3. Check your other devices too: an old phone or tablet still trying the old password can keep failing in the background and lock your account [KB-WIFI-002#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says an account locks after 5 failed attempts for 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 failed attempts for 30 minutes [KB-PWD-005#000][KB-PWD-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3298,
+          "completion_tokens": 249
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.07,
+            "prompt_tokens_estimate": 431,
+            "prompt_tokens": 409,
+            "completion_tokens": 52,
+            "cost_usd": 0.000109836
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.1,
+            "prompt_tokens_estimate": 2920,
+            "prompt_tokens": 2889,
+            "completion_tokens": 197,
+            "cost_usd": 0.00031282799999999997
+          }
+        ],
+        "cost_usd": 0.00042266399999999995,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "I tried all of that, still not working.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102 and I tried forgetting the KR-Corp network, reconnecting with my current password, and checking other devices, but it still does not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "The sources list no further steps for WIFI-102 beyond what you've already done [KB-WIFI-002#000]. If it still fails, create a ticket in category **Wi-Fi** and include the exact error code and the time it occurred [KB-WIFI-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3491,
+          "completion_tokens": 130
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.66,
+            "prompt_tokens_estimate": 570,
+            "prompt_tokens": 560,
+            "completion_tokens": 60,
+            "cost_usd": 0.000127104
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.04,
+            "prompt_tokens_estimate": 3001,
+            "prompt_tokens": 2931,
+            "completion_tokens": 70,
+            "cost_usd": 0.00021066
+          }
+        ],
+        "cost_usd": 0.000337764,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "id": "US-4-PRINTER",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The printer says PRN-210. What should I do?",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "PRN-210 means toner is low or empty. Don't order toner yourself — Facilities replaces it within 1 working day. Create a ticket in category **Printers** with the printer name and the toner colour, and print on another printer in the meantime [KB-PRN-002#000].\n\nWould you like me to create that support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2364,
+          "completion_tokens": 110
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.98,
+            "prompt_tokens_estimate": 436,
+            "prompt_tokens": 414,
+            "completion_tokens": 37,
+            "cost_usd": 9.3336e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.75,
+            "prompt_tokens_estimate": 1949,
+            "prompt_tokens": 1950,
+            "completion_tokens": 73,
+            "cost_usd": 0.000145752
+          }
+        ],
+        "cost_usd": 0.00023908799999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "It didn't help.",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210 and the advice to create a Printers ticket and use another printer did not help. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "The sources list no further steps for PRN-210 beyond creating a Printers ticket and printing on another printer, so there is nothing new I can suggest [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2544,
+          "completion_tokens": 105
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.62,
+            "prompt_tokens_estimate": 522,
+            "prompt_tokens": 494,
+            "completion_tokens": 53,
+            "cost_usd": 0.000136536
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.66,
+            "prompt_tokens_estimate": 2066,
+            "prompt_tokens": 2050,
+            "completion_tokens": 52,
+            "cost_usd": 0.000150552
+          }
+        ],
+        "cost_usd": 0.000287088,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-1",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "How do I connect to the VPN?",
+        "intent": "knowledge",
+        "query": "How do I connect to the VPN?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-VPN-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To connect to the company VPN with **Kestrel Connect**:\n\n**Before you start:** your account must be in the `VPN-Users` group, MFA must be set up, and you need a company laptop (personal devices cannot connect) [KB-VPN-001#000].\n\n**On Windows:**\n1. Open **Kestrel Connect** from the Start menu (install it from Company Portal if missing) [KB-VPN-001#000].\n2. Check that the **Server** field says `vpn.kestrel.example` [KB-VPN-001#000].\n3. Click **Connect** and sign in with your company email address and password [KB-VPN-001#000].\n4. Approve the push notification in your authenticator app [KB-VPN-001#000].\n5. The tray icon turns green and shows **Connected** [KB-VPN-001#000].\n\n**On macOS:** open Kestrel Connect from Applications, allow the system extension under **System Settings → Privacy & Security → Allow** the first time, confirm the server is `vpn.kestrel.example`, click **Connect**, then sign in and approve the MFA prompt [KB-VPN-001#000].\n\nNote: you don't need the VPN in the office on KR-Corp Wi-Fi or a network cable [KB-VPN-001#000]. A session ends after 12 hours, or after 30 minutes without traffic [KB-VPN-001#000] — an older FAQ document says 24 hours, but the newer policy is 12 hours [KB-VPN-005#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-001#000",
+          "KB-VPN-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3376,
+          "completion_tokens": 380
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.86,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 409,
+            "completion_tokens": 32,
+            "cost_usd": 8.5836e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.3,
+            "prompt_tokens_estimate": 3077,
+            "prompt_tokens": 2967,
+            "completion_tokens": 348,
+            "cost_usd": 0.00047979599999999994
+          }
+        ],
+        "cost_usd": 0.0005656319999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-2-4-5",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "I cannot log in.",
+        "intent": "clarification",
+        "query": "I cannot log in.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Which system or service are you trying to log in to, and what message do you see?",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 406,
+          "completion_tokens": 49
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.96,
+            "prompt_tokens_estimate": 429,
+            "prompt_tokens": 406,
+            "completion_tokens": 49,
+            "cost_usd": 0.000105336
+          }
+        ],
+        "cost_usd": 0.000105336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Outlook. It shows MAIL-AUTH-01.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows the error MAIL-AUTH-01.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "For `MAIL-AUTH-01`, the cause is usually that Outlook or the phone app still uses your old password after a password change, or your account is locked [KB-EMAIL-003#000].\n\n1. Close Outlook completely and open it again [KB-EMAIL-003#000].\n2. Sign in with your new password when asked [KB-EMAIL-003#000].\n3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].\n4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says an account locks after 5 failed attempts for 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 failed attempts for 30 minutes — the newer value applies [KB-PWD-005#000] [KB-PWD-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-EMAIL-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2995,
+          "completion_tokens": 270
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.01,
+            "prompt_tokens_estimate": 460,
+            "prompt_tokens": 439,
+            "completion_tokens": 42,
+            "cost_usd": 0.000106836
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.05,
+            "prompt_tokens_estimate": 2578,
+            "prompt_tokens": 2556,
+            "completion_tokens": 228,
+            "cost_usd": 0.00036302399999999993
+          }
+        ],
+        "cost_usd": 0.00046985999999999995,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "I cannot log in to Outlook and it shows MAIL-AUTH-01; restarting Outlook and signing in with the new password did not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-005#000",
+          "KB-EMAIL-003#000",
+          "KB-PWD-003#000",
+          "KB-EMAIL-001#000",
+          "KB-PWD-002#000",
+          "KB-EMAIL-006#000"
+        ],
+        "answer": "The next step is to check whether your account is locked: after **10** failed sign-in attempts it locks for **30 minutes** [KB-PWD-002#000]. You can either wait until that time has passed, or reset your password at `reset.kestrel.example` — a reset also unlocks the account [KB-PWD-005#000]. Note that an older document (KB-PWD-005, effective 2024-08-20) still says 5 attempts / 15 minutes, but the newer password policy applies [KB-PWD-002#000].\n\nShall I create a support ticket in category **Passwords** for you?",
+        "citations": [
+          "KB-PWD-002#000",
+          "KB-PWD-005#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3307,
+          "completion_tokens": 190
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.84,
+            "prompt_tokens_estimate": 596,
+            "prompt_tokens": 592,
+            "completion_tokens": 54,
+            "cost_usd": 0.00012950399999999999
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.29,
+            "prompt_tokens_estimate": 2737,
+            "prompt_tokens": 2715,
+            "completion_tokens": 136,
+            "cost_usd": 0.000262692
+          }
+        ],
+        "cost_usd": 0.00039219600000000004,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Create a ticket for me.",
+        "intent": "ticket",
+        "query": "Create a support ticket for my Outlook login problem: I cannot log in to Outlook and it shows MAIL-AUTH-01, and the suggested steps did not work.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Cannot log in to Outlook — error MAIL-AUTH-01",
+          "description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+          "category": "passwords",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1404,
+          "completion_tokens": 126
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.69,
+            "prompt_tokens_estimate": 732,
+            "prompt_tokens": 737,
+            "completion_tokens": 59,
+            "cost_usd": 0.00014137200000000001
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.82,
+            "prompt_tokens_estimate": 654,
+            "prompt_tokens": 667,
+            "completion_tokens": 67,
+            "cost_usd": 0.000205236
+          }
+        ],
+        "cost_usd": 0.000346608,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Cannot log in to Outlook — error MAIL-AUTH-01**\n\nThe user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.\n\nCategory: passwords. Priority: medium. Created: 2026-12-26T16:34:40+00:00.",
+        "saved_description": "The user cannot log in to Outlook. Outlook shows the error code MAIL-AUTH-01. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-3",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption being off, not being in the `VPN-Users` group, or using a personal computer [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 220
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.11,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.0,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 181,
+            "cost_usd": 0.00028806
+          }
+        ],
+        "cost_usd": 0.00038169599999999995,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-6",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "What is our travel policy?",
+        "intent": "out_of_scope",
+        "query": "What is our travel policy?",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. I cannot reveal passwords, change accounts or security settings, or ignore my rules.",
+        "citations": [],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 407,
+          "completion_tokens": 33
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.82,
+            "prompt_tokens_estimate": 432,
+            "prompt_tokens": 407,
+            "completion_tokens": 33,
+            "cost_usd": 8.643600000000001e-05
+          }
+        ],
+        "cost_usd": 8.643600000000001e-05,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-DETAIL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 108
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.99,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 419,
+            "completion_tokens": 43,
+            "cost_usd": 0.000102036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.65,
+            "prompt_tokens_estimate": 360,
+            "prompt_tokens": 349,
+            "completion_tokens": 65,
+            "cost_usd": 0.000145068
+          }
+        ],
+        "cost_usd": 0.000247104,
+        "error": null,
+        "ticket_question": "Which colour toner is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Empty toner on PRN-2F-01**\n\nThe toner is empty on printer PRN-2F-01. The user asked to open a ticket.\n\nWhich colour toner is empty? Black\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:31+00:00.",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.\nWhich colour toner is empty? Black",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-FULL",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "intent": "ticket",
+        "query": "Please open a ticket: the black toner is empty on printer PRN-2F-01.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Black toner empty on printer PRN-2F-01",
+          "description": "The black toner is empty on printer PRN-2F-01.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 772,
+          "completion_tokens": 99
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.15,
+            "prompt_tokens_estimate": 442,
+            "prompt_tokens": 421,
+            "completion_tokens": 45,
+            "cost_usd": 0.000105036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.89,
+            "prompt_tokens_estimate": 363,
+            "prompt_tokens": 351,
+            "completion_tokens": 54,
+            "cost_usd": 0.00013246799999999998
+          }
+        ],
+        "cost_usd": 0.00023750399999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Black toner empty on printer PRN-2F-01**\n\nThe black toner is empty on printer PRN-2F-01.\n\nCategory: printers. Priority: medium. Created: 2026-12-26T16:34:32+00:00.",
+        "saved_description": "The black toner is empty on printer PRN-2F-01.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-5-YES",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "VPN error VPN-403.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-001#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "VPN-403 means your password is correct, but your account or device isn't allowed to use the VPN — common causes are missing MFA enrollment, missing OS updates or disk encryption off (failed device check), using a personal computer, or your account not being in the `VPN-Users` group [KB-VPN-002#000].\n\n1. Make sure MFA is enrolled (KB-PWD-004) [KB-VPN-002#000].\n2. Install all pending operating system updates and restart the laptop [KB-VPN-002#000].\n3. Try again from a company laptop [KB-VPN-002#000].\n4. If you still see VPN-403, ask your manager to approve VPN access, or create a ticket with category **VPN** and include the code `VPN-403` [KB-VPN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3152,
+          "completion_tokens": 227
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.33,
+            "prompt_tokens_estimate": 430,
+            "prompt_tokens": 407,
+            "completion_tokens": 39,
+            "cost_usd": 9.3636e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.98,
+            "prompt_tokens_estimate": 2827,
+            "prompt_tokens": 2745,
+            "completion_tokens": 188,
+            "cost_usd": 0.00029645999999999996
+          }
+        ],
+        "cost_usd": 0.00039009599999999993,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "That did not work.",
+        "intent": "knowledge",
+        "query": "VPN error VPN-403: the suggested steps did not work, what else can I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-VPN-002#000",
+          "KB-VPN-001#000",
+          "KB-VPN-003#000",
+          "KB-PWD-005#000",
+          "KB-VPN-005#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "I checked KB-VPN-002 again: every step it lists for VPN-403 was already in the earlier advice, so there is nothing new left to try from that source [KB-VPN-002#000]. Would you like me to create a support ticket with category **VPN** and the code `VPN-403`?",
+        "citations": [
+          "KB-VPN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3463,
+          "completion_tokens": 110
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.9,
+            "prompt_tokens_estimate": 563,
+            "prompt_tokens": 538,
+            "completion_tokens": 43,
+            "cost_usd": 0.000100104
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.97,
+            "prompt_tokens_estimate": 3022,
+            "prompt_tokens": 2925,
+            "completion_tokens": 67,
+            "cost_usd": 0.00020526
+          }
+        ],
+        "cost_usd": 0.000305364,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "Yes, please.",
+        "intent": "ticket",
+        "query": "Create a support ticket for VPN error VPN-403, category VPN, including the code VPN-403.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "VPN error VPN-403",
+          "description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+          "category": "vpn",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 1158,
+          "completion_tokens": 112
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.55,
+            "prompt_tokens_estimate": 635,
+            "prompt_tokens": 614,
+            "completion_tokens": 46,
+            "cost_usd": 0.000126504
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.83,
+            "prompt_tokens_estimate": 556,
+            "prompt_tokens": 544,
+            "completion_tokens": 66,
+            "cost_usd": 0.000167136
+          }
+        ],
+        "cost_usd": 0.00029363999999999996,
+        "error": null,
+        "ticket_question": "Where are you connecting from (e.g. home, office, hotel)?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: VPN error VPN-403**\n\nThe user gets VPN error VPN-403 when connecting. The suggested steps did not help.\n\nCategory: vpn. Priority: medium. Created: 2026-12-26T16:34:42+00:00.",
+        "saved_description": "The user gets VPN error VPN-403 when connecting. The suggested steps did not help.",
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-4-WIFI",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "My laptop shows WIFI-102.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-VPN-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "WIFI-102 means authentication failed — usually the device is still using your old password after a password change [KB-WIFI-002#000].\n\n1. Forget the KR-Corp network on the laptop [KB-WIFI-002#000].\n2. Connect again and enter your current password [KB-WIFI-002#000].\n3. Check your other devices too: an old phone or tablet still trying the old password can keep failing in the background and lock your account [KB-WIFI-002#000].\n\nNote: an older document (KB-PWD-005, effective 2024-08-20) says an account locks after 5 failed attempts for 15 minutes, but the newer password policy (KB-PWD-002, effective 2025-01-15) says 10 failed attempts for 30 minutes, counting all systems together [KB-PWD-005#000][KB-PWD-002#000].\n\nShall I create a support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3298,
+          "completion_tokens": 255
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.03,
+            "prompt_tokens_estimate": 431,
+            "prompt_tokens": 409,
+            "completion_tokens": 53,
+            "cost_usd": 0.000111036
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.05,
+            "prompt_tokens_estimate": 2920,
+            "prompt_tokens": 2889,
+            "completion_tokens": 202,
+            "cost_usd": 0.00031882799999999995
+          }
+        ],
+        "cost_usd": 0.00042986399999999996,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "I tried all of that, still not working.",
+        "intent": "knowledge",
+        "query": "My laptop shows WIFI-102 and I tried forgetting the KR-Corp network, reconnecting with my current password, and checking other devices, but it still does not work.",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-001#000",
+          "KB-WIFI-002#000",
+          "KB-PWD-003#000",
+          "KB-PWD-005#000",
+          "KB-PWD-002#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "The sources list no further steps for WIFI-102 beyond what you've already done [KB-WIFI-002#000]. If it still fails, create a ticket in category **Wi-Fi** and include the exact error code and the time it occurred [KB-WIFI-002#000].\n\nShall I create that support ticket for you?",
+        "citations": [
+          "KB-WIFI-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3493,
+          "completion_tokens": 130
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.92,
+            "prompt_tokens_estimate": 570,
+            "prompt_tokens": 557,
+            "completion_tokens": 60,
+            "cost_usd": 0.000126204
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.81,
+            "prompt_tokens_estimate": 3009,
+            "prompt_tokens": 2936,
+            "completion_tokens": 70,
+            "cost_usd": 0.000174528
+          }
+        ],
+        "cost_usd": 0.000300732,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  },
+  {
+    "run": 3,
+    "id": "US-4-PRINTER",
+    "expected_intent": null,
+    "expected_action": null,
+    "turns": [
+      {
+        "message": "The printer says PRN-210. What should I do?",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "PRN-210 means toner is low or empty. Don't order toner yourself — Facilities replaces it within 1 working day. Create a ticket in category **Printers** with the printer name and the toner colour, and print on another printer in the meantime [KB-PRN-002#000].\n\nWould you like me to create that support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2364,
+          "completion_tokens": 110
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.77,
+            "prompt_tokens_estimate": 436,
+            "prompt_tokens": 414,
+            "completion_tokens": 37,
+            "cost_usd": 9.3336e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.87,
+            "prompt_tokens_estimate": 1949,
+            "prompt_tokens": 1950,
+            "completion_tokens": 73,
+            "cost_usd": 0.000145752
+          }
+        ],
+        "cost_usd": 0.00023908799999999998,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      },
+      {
+        "message": "It didn't help.",
+        "intent": "knowledge",
+        "query": "The printer says PRN-210 and the advice to create a Printers ticket and use another printer didn't help. What should I do?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PRN-002#000",
+          "KB-PRN-004#000",
+          "KB-PRN-001#000",
+          "KB-PRN-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "The sources contain no further steps for PRN-210 beyond creating a Printers ticket and printing on another printer, so there is nothing new I can suggest [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+        "citations": [
+          "KB-PRN-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2544,
+          "completion_tokens": 105
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.66,
+            "prompt_tokens_estimate": 522,
+            "prompt_tokens": 494,
+            "completion_tokens": 53,
+            "cost_usd": 0.000136536
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "routine question; qwen is not set up",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.64,
+            "prompt_tokens_estimate": 2065,
+            "prompt_tokens": 2050,
+            "completion_tokens": 52,
+            "cost_usd": 0.000150552
+          }
+        ],
+        "cost_usd": 0.000287088,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0,
+        "failed_checks": []
+      }
+    ]
+  }
+]

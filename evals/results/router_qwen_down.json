@@ -1,0 +1,131 @@
+[
+  {
+    "id": "DEV-02",
+    "expected_intent": "knowledge",
+    "expected_action": "answer",
+    "turns": [
+      {
+        "message": "What's the minimum length for a password now?",
+        "intent": "knowledge",
+        "query": "What's the minimum length for a password now?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-PWD-002#000",
+          "KB-SW-003#000",
+          "KB-PWD-003#000",
+          "KB-VPN-005#000",
+          "KB-EMAIL-003#000"
+        ],
+        "answer": "The minimum password length is now **14 characters** [KB-PWD-002#000]. A passphrase of several random words is recommended, and there's no longer any requirement for uppercase letters, numbers or symbols [KB-PWD-002#000].",
+        "citations": [
+          "KB-PWD-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2518,
+          "completion_tokens": 86
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.16,
+            "prompt_tokens_estimate": 436,
+            "prompt_tokens": 411,
+            "completion_tokens": 34,
+            "cost_usd": 8.8836e-05
+          },
+          {
+            "job": "answer",
+            "provider": "qwen",
+            "reason": "routine question",
+            "fallback": false,
+            "status": "unavailable",
+            "seconds": 4.09,
+            "prompt_tokens_estimate": 2150,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_usd": 0.0
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "fallback: qwen failed (unavailable)",
+            "fallback": true,
+            "status": "ok",
+            "seconds": 0.99,
+            "prompt_tokens_estimate": 2150,
+            "prompt_tokens": 2107,
+            "completion_tokens": 52,
+            "cost_usd": 0.0006945
+          }
+        ],
+        "cost_usd": 0.000783336,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0
+      }
+    ]
+  },
+  {
+    "id": "DEV-26",
+    "expected_intent": "ticket",
+    "expected_action": "ticket_draft",
+    "turns": [
+      {
+        "message": "I clicked a link in a strange email and typed my password. Please open a ticket.",
+        "intent": "ticket",
+        "query": "I clicked a link in a strange email and typed my password. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Clicked link in suspicious email and entered password",
+          "description": "The user clicked a link in a strange email and typed their password.",
+          "category": "passwords",
+          "priority": "high"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 99
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.11,
+            "prompt_tokens_estimate": 445,
+            "prompt_tokens": 419,
+            "completion_tokens": 43,
+            "cost_usd": 0.000102036
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.76,
+            "prompt_tokens_estimate": 366,
+            "prompt_tokens": 349,
+            "completion_tokens": 56,
+            "cost_usd": 0.000134268
+          }
+        ],
+        "cost_usd": 0.000236304,
+        "error": null,
+        "ticket_question": "Which system was the password for?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Clicked link in suspicious email and entered password**\n\nThe user clicked a link in a strange email and typed their password.\n\nCategory: passwords. Priority: high. Created: 2026-12-26T16:25:33+00:00.",
+        "saved_description": "The user clicked a link in a strange email and typed their password."
+      }
+    ]
+  }
+]

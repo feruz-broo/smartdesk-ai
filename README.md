@@ -1,5 +1,7 @@
 # SmartDesk AI
 
+[![tests](https://github.com/feruz-broo/smartdesk-ai/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/feruz-broo/smartdesk-ai/actions/workflows/tests.yml)
+
 An IT support assistant for a fictional small company. It answers questions about VPN, Wi-Fi, email, printers, passwords and software setup from a trusted knowledge base, cites its sources, and creates a support ticket only after the user approves it.
 
 > **Status: planning.** The application code is not written yet. See [PROGRESS.md](PROGRESS.md) for what is done. Sections marked *planned* describe the target design.
@@ -68,6 +70,16 @@ python scripts/ingest.py    # load the knowledge base into Pinecone
 streamlit run app.py        # start the chat
 python -m pytest            # run the tests
 ```
+
+## Tests
+
+```powershell
+python -m pytest                                  # fakes only: no internet, no keys, free
+python -m pytest -m "integration and not paid"    # real Pinecone and models, free (keys in .env)
+python -m pytest -m integration                   # the same plus one tiny paid call per model
+```
+
+GitHub Actions runs Ruff and the first command for every pull request ([tests.yml](.github/workflows/tests.yml)). It has no keys, so real services are tested only on a developer's computer.
 
 ## Results
 
