@@ -277,7 +277,8 @@ def test_provider_error_is_recovered(world, service):
 
 @pytest.mark.parametrize("backup_works", [True, False])
 def test_one_fallback_at_most(world, tmp_path, monkeypatch, backup_works):
-    monkeypatch.setattr(config, "PROVIDER_ORDER", ("deepseek", "backup", "third"))
+    order = ("deepseek", "backup", "third")
+    monkeypatch.setattr(config, "ROUTES", dict.fromkeys(config.ROUTES, order))
     world.answer = TIMEOUT
     used = []
 

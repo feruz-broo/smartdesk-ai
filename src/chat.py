@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from src import config
 from src.graph.build import build_graph, open_checkpointer
 from src.graph.state import new_turn
+from src.privacy import hide_secrets
 
 WAITING_TEXT = "Here is the ticket draft. Nothing is saved until you approve it."
 DECIDE_FIRST_TEXT = "Please approve or reject the ticket draft first."
@@ -64,7 +65,7 @@ class ChatService:
             return ChatMessage(role="assistant", content=NOTHING_TO_DECIDE_TEXT, error=True)
         decision = {"decision": "approve" if approve else "reject", "idempotency_key": key}
         if approve and details.strip():
-            decision["details"] = details.strip()
+            decision["details"] = hide_secrets(details.strip())[0]
         already_paid = snapshot.values["cost_estimate"]  # shown with the draft
         reply = self._run(thread_id, Command(resume=decision))
         return reply.model_copy(update={"cost_usd": reply.cost_usd - already_paid})
@@ -95,16 +96,20 @@ def run_config(thread_id: str) -> dict:
 
 
 def describe(state: dict) -> str:
-    """One line of diagnostics for the UI."""
+    """Diagnostics for the UI: what was decided, and one line per model call."""
     used, tokens = state["attempts"], state["token_usage"]
     parts = [f"intent: {state['intent'] or '-'}"]
     if state["route_reason"]:
-        parts.append(f"model: {state['route_reason']}")
+        parts.append(f"model: {state['provider'] or '-'} ({state['route_reason']})")
     if state["rewritten_query"]:
         parts.append(f"second search: {state['rewritten_query']}")
     parts.append(f"read calls: {used['read_calls']}/{config.MAX_READ_CALLS}")
     parts.append(f"tokens: {tokens['prompt_tokens']} in, {tokens['completion_tokens']} out")
-    return " · ".join(parts)
+    lines = [" · ".join(parts)]
+    for call in state.get("llm_calls", []):  # a chat saved before Step 14 has no log
+        result = f"{call['status']}, {call['seconds']:.1f} s, <= ${call['cost_usd']:.5f}"
+        lines.append(f"{call['job']} → {call['provider']}: {result} ({call['reason']})")
+    return "\n".join(lines)
 
 
 def open_service() -> ChatService:

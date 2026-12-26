@@ -89,8 +89,14 @@ def test_safe_urls():
     assert not is_safe_url("http://localhost.evil.test/v1") and not is_safe_url("qwen.test")
 
 
-def test_app_does_not_use_qwen_yet():
-    assert "qwen" not in open_providers() and "qwen" not in config.PROVIDER_ORDER
+@pytest.mark.parametrize(
+    ("url", "names"),
+    [("", ["deepseek"]), ("https://qwen.test/v1", ["deepseek", "qwen"])],
+)
+def test_qwen_joins_only_with_an_address(monkeypatch, url, names):
+    secrets = config.Secrets(_env_file=None, qwen_base_url=url)
+    monkeypatch.setattr(config, "get_secrets", lambda: secrets)
+    assert sorted(open_providers()) == names
 
 
 # ---- the whole graph with Qwen first and DeepSeek as the reserve ----
@@ -98,7 +104,7 @@ def test_app_does_not_use_qwen_yet():
 
 @pytest.fixture
 def two_providers(server, tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "PROVIDER_ORDER", ("qwen", "deepseek"))
+    monkeypatch.setattr(config, "ROUTES", dict.fromkeys(config.ROUTES, ("qwen", "deepseek")))
     world = World(tmp_path)  # plays DeepSeek and the search
     providers = {"qwen": QwenProvider(server.client()), "deepseek": FakeProvider(world.llm)}
     graph = build_graph(world.deps(providers=providers), open_checkpointer(tmp_path / "c.db"))
@@ -124,14 +130,16 @@ def test_qwen_stops_before_the_answer_and_deepseek_takes_over(server, two_provid
     server.chat = answer_once_then_die
     reply = service.ask("t", "u", "VPN-403")
     assert not reply.error and reply.citations == [CID]
-    assert "deepseek: fallback, qwen did not answer" in reply.details  # shown in Details
+    assert "deepseek (fallback: qwen failed (unavailable))" in reply.details  # shown in Details
 
 
-@pytest.mark.xfail(strict=True, reason="Step 14: classify has no fallback yet")
-def test_qwen_is_down_from_the_start(server, two_providers):
+@pytest.mark.parametrize("state", ["down", "loading", "slow"])
+def test_qwen_is_not_available_from_the_start(server, two_providers, state):
     _, service = two_providers
-    server.state = "down"
-    assert not service.ask("t", "u", "VPN-403").error
+    server.state = state
+    reply = service.ask("t", "u", "VPN-403")
+    assert not reply.error and reply.citations == [CID]
+    assert reply.details.count("qwen: ") == 1  # asked once, not again for the answer
 
 
 # ---- the guard itself ----

@@ -66,6 +66,9 @@ def main() -> None:
     parser.add_argument("--only", nargs="+", help="story IDs, for example US-1")
     parser.add_argument("--repeat", type=int, default=1, help="runs of every story")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--provider", choices=("deepseek", "qwen"), default="", help="only this model, no reserve"
+    )
     args = parser.parse_args()
 
     stories = yaml.safe_load((config.EVALS_DIR / "user_stories.yaml").read_text(encoding="utf-8"))
@@ -77,7 +80,7 @@ def main() -> None:
         own_folder = Path(folder) / str(run)
         own_folder.mkdir(exist_ok=True)
         turns = [turn["message"] for turn in story["turns"]]
-        return {"run": run, **run_case({**story, "turns": turns}, own_folder)}
+        return {"run": run, **run_case({**story, "turns": turns}, own_folder, args.provider)}
 
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda job: play(job, folder), runs))

@@ -4,6 +4,7 @@ Keys come from the environment (.env), never from this file.
 """
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -166,11 +167,25 @@ MAX_WRITES = 1
 # has already started can still run until its own timeout.
 TURN_BUDGET_SECONDS = 90.0
 TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
-GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 12
+GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 13
 HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
 HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
-# Order in which the router tries providers. Qwen joins in Steps 13-14.
-PROVIDER_ORDER = ("deepseek",)
+
+# Model router (Step 14, src/router.py, docs/router.md). The first usable model in the list
+# gets the job, the next one is the reserve. Qwen takes part only if QWEN_BASE_URL is set.
+# NOT measured yet, a first guess to check in Step 20:
+# - routine answers: Qwen, because the rented GPU is paid by the hour anyway;
+# - the rest: DeepSeek, the only model we have checked on our own questions (Step 11).
+ROUTES = {
+    "helper": ("deepseek", "qwen"),
+    "routine": ("qwen", "deepseek"),
+    "complex": ("deepseek", "qwen"),
+}
+ROUTER_LONG_QUESTION_CHARS = 300  # a longer question counts as complex; a guess
+BREAKER_FAILURES = 2  # errors in a row before a model is paused
+BREAKER_PAUSE_SECONDS = 60.0
+CACHE_SECONDS = 3600.0  # so an edited document reaches everybody within an hour
+CACHE_MAX_ANSWERS = 200
 
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
@@ -192,8 +207,10 @@ QWEN_MODEL = "qwen4-35b-a3b"  # the name we give the server with --alias
 QWEN_THINKING = False
 QWEN_TEMPERATURE = 0.0  # the model card says 0.7 without thinking; we want steady answers
 QWEN_MAX_TOKENS = 800
-QWEN_TIMEOUT_SECONDS = 60.0
-QWEN_MAX_RETRIES = 1
+# Short and without retries: DeepSeek must still have time to answer (TURN_BUDGET_SECONDS).
+QWEN_TIMEOUT_SECONDS = 30.0
+QWEN_CONNECT_TIMEOUT_SECONDS = 5.0  # a switched-off server is noticed quickly
+QWEN_MAX_RETRIES = 0
 QWEN_GPU_USD_PER_HOUR = 0.428  # RTX A6000 48 GB on 2026-12-26; set the real price when renting
 VAST_SEARCH_URL = "https://console.vast.ai/api/v0/bundles/"  # public offer search, no key
 VAST_API_URL = "https://console.vast.ai/api"  # renting and deleting, needs VAST_API_KEY
@@ -236,6 +253,8 @@ class Secrets(BaseSettings):
     qwen_base_url: str = ""  # our llama-server, for example https://.../v1
     qwen_api_key: SecretStr = SecretStr("")
     vast_api_key: SecretStr = SecretStr("")
+    # Not a secret, but also read from .env: use only this model (experiments, Step 20).
+    provider_override: Literal["", "deepseek", "qwen"] = ""
 
 
 def validate_namespace(namespace: str) -> str:

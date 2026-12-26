@@ -1,4 +1,4 @@
-"""Step 3d: simple RAG answer with citations (DeepSeek for now).
+"""Step 3d: simple RAG answer with citations, DeepSeek only (the app uses src/graph/).
 
 Steps:
 1. hybrid search finds 20 candidates, a reranker orders them (Steps 6b, 7);
@@ -118,7 +118,7 @@ def answer_question(
     llm: Llm | None = None,
 ) -> Answer:
     """Search, ask the LLM, check citations. `search` and `llm` are for tests."""
-    llm = llm or open_providers()[config.PROVIDER_ORDER[0]].invoke
+    llm = llm or open_providers()["deepseek"].invoke
     evidence = find_evidence(
         question,
         lambda query: search(query, filters, config.ANSWER_MAX_CHUNKS, namespace=namespace),

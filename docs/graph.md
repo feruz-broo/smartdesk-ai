@@ -11,7 +11,8 @@ Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices
 
 | Message | Path |
 |---|---|
-| IT question | classify → retrieve → assess → router → generate → validate → finish |
+| Greeting, repeated question, message with a password | quick_reply → finish (no model call) |
+| IT question | quick_reply → classify → retrieve → assess → router → generate → validate → finish |
 | IT question, weak evidence | ... assess → rewrite → retrieve → assess → router ... (once) |
 | Nothing found | ... assess → finish: "not found", no answer call |
 | "Is the VPN down?" | classify → service_status → finish (no second LLM call) |
@@ -35,7 +36,7 @@ Code: `src/graph/state.py` (state), `src/graph/nodes.py` (nodes, limits, choices
 | Limit | Value | Where |
 |---|---|---|
 | Query rewrites | 1 | `spend()` |
-| Provider fallbacks | 1 | `spend()` |
+| Provider fallbacks | 1 | `ask_llm()` |
 | Read calls (searches, status, ticket lookup) | 2 | `spend()` |
 | Writes | 1 | `spend()` |
 | Time / cost | 90 s / $0.01 | `check_budget()` before searches and LLM calls |
@@ -72,7 +73,7 @@ The rewrite ran twice (DEV-25, first message of DEV-23). Whether it improved the
 
 - Checked with the real DeepSeek on 8 messages only (see above). That shows the paths work; it does not
   measure quality.
-- Only one provider exists. The fallback path is tested with fake providers; routing rules come in Step 14.
+- Routing and fallback ([router.md](router.md)) are tested with fakes; a real Qwen server was not used yet.
 - The time budget is checked between calls. A call that has started can run until its own timeout, so a
   turn can last longer than 90 seconds.
 - A browser page reload starts as a new user, so older chats and tickets are not reachable from the UI.

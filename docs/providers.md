@@ -7,7 +7,7 @@ The graph never talks to DeepSeek directly. It uses one interface, so Qwen (Step
 | `invoke(messages, options)` | sends the messages, returns text, model and usage | paid |
 | `health()` | asks `GET /models`: API reachable, key valid, our model offered; 5 s, no retry, never raises | free |
 
-- Interface and errors: `src/providers/base.py`. Common code for the OpenAI API format: `src/providers/openai_api.py`. DeepSeek: `src/providers/deepseek.py`. Qwen: `src/providers/qwen.py` (tested only with a fake server, not used by the app yet). List of providers: `open_providers()`.
+- Interface and errors: `src/providers/base.py`. Common code for the OpenAI API format: `src/providers/openai_api.py`. DeepSeek: `src/providers/deepseek.py`. Qwen: `src/providers/qwen.py` (tested only with a fake server; the app uses it when `QWEN_BASE_URL` is set). List of providers: `open_providers()`.
 - **Options** of one call: `temperature`, `max_tokens`, `timeout_seconds`, `json_mode`. An empty option means the default from `src/config.py`.
 - **Usage**: input, output and cached tokens, and `cost_usd`. Each provider computes its own price. For DeepSeek it is an upper bound (peak price).
 
@@ -26,7 +26,7 @@ Every failure becomes a `ProviderError` with one of these kinds:
 | `bad_response` | empty or unreadable reply, content filter |
 
 The error text is our own. The provider's text is dropped because it may repeat the question or a part of the key.
-When the answer call fails with a `ProviderError`, the graph tries the next provider once, if there is one.
+When a call fails with a `ProviderError`, the graph tries the other model once per question ([router.md](router.md)).
 
 Codes checked on 2026-12-26: [error codes](https://api-docs.deepseek.com/quick_start/error_codes), [list models](https://api-docs.deepseek.com/api/list-models), [JSON output](https://api-docs.deepseek.com/guides/json_mode).
 
@@ -58,10 +58,7 @@ Sources: [prices](https://api-docs.deepseek.com/quick_start/pricing), [rate limi
 
 ## Known limits
 
-- If the first provider is down from the start, `classify` fails and the turn ends with an error: the fallback covers only
-  the answer. A test marked `xfail` shows it; to be fixed in Step 14.
-
-- `health()` does not see an empty balance. The graph does not call it yet; the router will (Step 14).
+- `health()` does not see an empty balance. The graph does not call it: the router learns from real calls and pauses a model after errors.
 - `json_mode` exists but the graph does not use it: intents and drafts are checked by Pydantic instead.
 - Tokens of a failed call are not counted, because an error carries no usage.
 - DeepSeek `invoke()` ran for real in the Step 11 checks. After the common code was moved out in Step 12, only fakes and the free `health()`.

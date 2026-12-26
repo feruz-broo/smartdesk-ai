@@ -15,8 +15,10 @@ Run again (PAID, 18 messages, about $0.007; with `--repeat 5` about $0.035, unde
 | Create a ticket for me | draft, approval, ticket ID; a second click made no second ticket | EN, RU |
 | What is our travel policy? | said it is outside IT help, invented nothing | EN, RU |
 
-The seventh story of the assignment (Qwen endpoint unavailable) needs two
-providers and is **not done**: Step 14.
+The seventh story of the assignment (Qwen endpoint unavailable) works since Step 14, but only with a
+fake Qwen server (`tests/test_qwen.py`, `tests/test_router.py`). With a real server: Step 13.
+
+These results are from before Step 14. The stories were not repeated with the new router.
 
 ## What the check found
 

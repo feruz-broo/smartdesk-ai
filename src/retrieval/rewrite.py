@@ -64,16 +64,18 @@ def check_rewrite(question: str, reply: str) -> str | None:
     return " ".join([query, *lost])
 
 
+def rewrite_messages(question: str) -> list[dict]:
+    return [
+        {"role": "system", "content": REWRITE_PROMPT},
+        {"role": "user", "content": question},
+    ]
+
+
 def rewrite_query(
     question: str, llm: Callable[[list[dict]], ChatResult]
 ) -> tuple[str | None, Usage]:
     """One LLM call: the new query (None if it is not usable) and its token usage."""
-    reply = llm(
-        [
-            {"role": "system", "content": REWRITE_PROMPT},
-            {"role": "user", "content": question},
-        ]
-    )
+    reply = llm(rewrite_messages(question))
     return check_rewrite(question, reply.text), reply.usage
 
 

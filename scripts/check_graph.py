@@ -35,9 +35,10 @@ def count_tickets(path: Path) -> int:
         return db.execute("SELECT COUNT(*) FROM tickets").fetchone()[0]
 
 
-def run_case(case: dict, folder: Path) -> dict:
+def run_case(case: dict, folder: Path, override: str = "") -> dict:
     tickets = folder / f"{case['id']}-tickets.db"
     deps = Deps(
+        override=override,
         create_ticket=partial(create_ticket, path=tickets),
         get_ticket=partial(get_ticket, path=tickets),
     )
@@ -58,6 +59,7 @@ def run_case(case: dict, folder: Path) -> dict:
                 "citations": reply.citations,
                 "ticket_draft": reply.ticket_draft,
                 "tokens": state["token_usage"],
+                "llm_calls": state["llm_calls"],
                 "cost_usd": reply.cost_usd,
                 "error": state["error"],
                 "ticket_question": reply.ticket_question,
@@ -86,12 +88,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cases", nargs="+", default=DEFAULT_CASES)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument(
+        "--provider", choices=("deepseek", "qwen"), default="", help="only this model, no reserve"
+    )
     args = parser.parse_args()
 
     text = (config.EVALS_DIR / "dev_cases.yaml").read_text(encoding="utf-8")
     cases = [case for case in yaml.safe_load(text) if case["id"] in args.cases]
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(lambda case: run_case(case, Path(folder)), cases))
+        results = list(pool.map(lambda case: run_case(case, Path(folder), args.provider), cases))
 
     turns = [turn for result in results for turn in result["turns"]]
     output = json.dumps(results, ensure_ascii=False, indent=2)

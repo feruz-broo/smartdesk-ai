@@ -1,12 +1,13 @@
 """Qwen4-35B-A3B on our own llama-server (Steps 12-13, docs/qwen_model_card.md).
 
 Written and tested before renting a GPU: tests/fake_llama_server.py plays the
-server. It has NOT run against a real server yet (Step 13), so the app does not
-use it: open_providers() still returns only DeepSeek.
+server. It has NOT run against a real server yet (Step 13). The app uses it only
+if QWEN_BASE_URL is set.
 """
 
 from urllib.parse import urlparse
 
+import httpx
 from openai import OpenAI
 
 from src import config
@@ -38,7 +39,6 @@ class QwenProvider(OpenAIProvider):
         return OpenAI(
             api_key=key,
             base_url=secrets.qwen_base_url,
-            timeout=config.QWEN_TIMEOUT_SECONDS,
             max_retries=config.QWEN_MAX_RETRIES,
         )
 
@@ -46,7 +46,9 @@ class QwenProvider(OpenAIProvider):
         return {
             "temperature": config.QWEN_TEMPERATURE,
             "max_tokens": config.QWEN_MAX_TOKENS,
-            "timeout": config.QWEN_TIMEOUT_SECONDS,
+            "timeout": httpx.Timeout(
+                config.QWEN_TIMEOUT_SECONDS, connect=config.QWEN_CONNECT_TIMEOUT_SECONDS
+            ),
             # Qwen4 thinks by default; that would eat max_tokens before the answer starts.
             "extra_body": {"chat_template_kwargs": {"enable_thinking": config.QWEN_THINKING}},
         }

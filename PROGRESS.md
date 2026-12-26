@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-26
-**Current stage:** Week 3 started: Step 12 done; from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 13: rent a GPU, only after the student approves the price (needs a Vast.ai account with money, see `docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
+**Current stage:** Week 3 started: Steps 12 and 14 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written and frozen (LangSmith upload not done)
+**Next action:** Step 23 (GitHub Actions) or 17 (LangSmith). Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
 **Spent so far:** about $0.21 (DeepSeek: one question, the graph check and the user stories checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -59,7 +59,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 10. DeepSeek provider
   - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` in the Step 11 check
   - [x] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config (`src/config.py`, table in `docs/providers.md`); checked in the DeepSeek docs and with the real model list
-- [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" is left for Step 14
+- [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" works since Step 14 with a fake server
 - [ ] Tag `v0.2`
 
 ## Week 3: Deployment
@@ -69,7 +69,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 12b. Model card studied (`docs/qwen_model_card.md`); GPU memory estimate corrected
   - [x] 12c. Deployment script `deploy/vast.py` + `deploy/start_qwen.sh` (`docs/deployment.md`), tested on fakes only: never run on a real server
 - [ ] 13. Qwen running on Vast.ai with authentication; teardown tested
-- [ ] 14. Model router and fallback (also for `classify`: `xfail` test in `tests/test_qwen.py`)
+- [x] 14. Model router and fallback for every model call (`src/router.py`, `src/privacy.py`, `docs/router.md`), tested with fakes; with a real Qwen server only after Step 13; the choice of model per job is a guess until Step 20
 - [ ] 15. Quantization benchmark: 2 variants plus 1 optimization
 - [ ] 16. Research note
 - [ ] 17. LangSmith traces with secrets redacted
@@ -167,3 +167,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-26 | Ticket details question, current policy next to older documents, temperature 0, repeated story runs | Re-check BM25 weight and chunk size (rerank requests of December are mostly used), then tag `v0.2` |
 | 2026-12-26 | Step 12a–b: Qwen provider with a fake server, no internet in tests, model card | Step 12c: deployment script; BM25 and chunk size re-check, tag `v0.2` |
 | 2026-12-26 | Step 12c: deployment scripts, GPU search hides cards that cannot run our image, cost estimate corrected | Step 13 (with approval); BM25 and chunk size re-check, tag `v0.2` |
+| 2026-12-26 | Step 14: model router, fallback for every call, pause after errors, secrets are not sent | Step 23 or 17; BM25 and chunk size re-check, tag `v0.2` |

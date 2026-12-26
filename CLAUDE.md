@@ -34,6 +34,7 @@ Target layout (create folders as each step needs them):
 - `app.py`: Streamlit UI only, no business logic
 - `src/config.py`: all settings, model IDs, prices and limits
 - `src/graph/`: state, nodes, edges
+- `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
 - `src/retrieval/`: dense, sparse, fusion, rerank
 - `src/tools/`: `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket`
@@ -66,6 +67,7 @@ Target layout (create folders as each step needs them):
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
 - Run dev cases through the whole graph (PAID, about $0.001 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
 - Check the user stories (PAID, 18 messages, about $0.007 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1]`
+- One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`
