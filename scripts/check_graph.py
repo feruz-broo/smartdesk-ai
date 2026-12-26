@@ -9,9 +9,11 @@ Only dev cases can be run; the held-out cases are not read here.
 
 import argparse
 import json
+import sqlite3
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from functools import partial
 from pathlib import Path
 
@@ -26,6 +28,11 @@ from src.graph.nodes import Deps
 from src.tools.tickets import create_ticket, get_ticket
 
 DEFAULT_CASES = ["DEV-25", "DEV-23", "DEV-22", "DEV-08", "DEV-09", "DEV-30"]  # 8 messages
+
+
+def count_tickets(path: Path) -> int:
+    with closing(sqlite3.connect(path)) as db:
+        return db.execute("SELECT COUNT(*) FROM tickets").fetchone()[0]
 
 
 def run_case(case: dict, folder: Path) -> dict:
@@ -53,16 +60,19 @@ def run_case(case: dict, folder: Path) -> dict:
                 "tokens": state["token_usage"],
                 "cost_usd": reply.cost_usd,
                 "error": state["error"],
+                "tickets_saved": 0,
             }
         )
         if reply.ticket_draft:
             done = service.decide(thread, user, reply.idempotency_key, approve=True)
+            service.decide(thread, user, reply.idempotency_key, approve=True)  # a second click
             turns[-1]["after_approval"] = done.content
+            turns[-1]["tickets_saved"] = count_tickets(tickets)
     checkpointer.conn.close()
     return {
         "id": case["id"],
-        "expected_intent": case["expected_intent"],
-        "expected_action": case["expected_action"],
+        "expected_intent": case.get("expected_intent"),
+        "expected_action": case.get("expected_action"),
         "turns": turns,
     }
 
