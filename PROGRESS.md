@@ -53,6 +53,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 7. Reranking and one query rewrite
   - [x] 7a. Rerank 20 hybrid candidates with Pinecone `bge-reranker-v2-m3`, top 5 to the LLM, hybrid order as fallback (`src/retrieval/rerank.py`, `docs/rerank.md`)
   - [x] 7b. Outdated documents left out by default, category/version filters, deduplication (`src/retrieval/cleanup.py`, `docs/rerank.md`); the category is not chosen automatically (reason in `docs/graph.md`)
+  - [x] 7d. Reserve for experiments: the same rerank model on our own computer (`scripts/local_rerank.py`), off by default; similar to Pinecone, not equal
   - [x] 7c. At most one query rewrite when the best rerank score is below 0.25 (`src/retrieval/rewrite.py`, `docs/rerank.md`); ran twice with real DeepSeek in the Step 8 check, benefit not measured
 - [x] 8. LangGraph graph with memory and approval (`src/graph/`, `docs/graph.md`, diagram exported from code); checked with real DeepSeek on 8 dev messages (`scripts/check_graph.py`)
 - [x] 9. Service status and ticket tools (`src/tools/service_status.py`, `src/tools/tickets.py`), built together with Step 8 because the graph needs them
@@ -186,3 +187,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-27 | Step 18a: password, usage limits, source cards, service check | Step 18b: put it online |
 | 2026-12-27 | Step 18b–c: the app is online, put there by the student; a ticket approved there | DeepSeek part of Step 20 |
 | 2026-12-27 | Step 20a: exam program; Step 16: research note about quantization | Step 20b: paid trial on 6 dev cases (waits for approval) |
+| 2026-12-27 | Local reranker as a reserve for experiments; Vast.ai account, API key and SSH key ready (no money, nothing rented) | Step 15 benchmark program (free) or Step 20b: paid trial (both wait for approval) |

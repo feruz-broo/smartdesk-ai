@@ -21,6 +21,7 @@ from pydantic import SecretStr
 
 from src import config
 from src.privacy import HIDDEN, hide_secrets
+from src.retrieval.rerank import rerank_name
 
 EMAIL_RE = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 PHONE_RE = re.compile(r"(?<![\w-])\+?\(?\d{1,4}\)?(?:[ .-]\(?\d{2,4}\)?){2,4}(?![\w-])")
@@ -163,7 +164,7 @@ def finish_turn(run: RunTree | None, state: dict) -> None:
 
 @contextmanager
 def search_step(query: str) -> Iterator[RunTree]:
-    rerank = {"rerank_model": config.RERANK_MODEL, "rerank_candidates": config.RERANK_CANDIDATES}
+    rerank = {"rerank_model": rerank_name(), "rerank_candidates": config.RERANK_CANDIDATES}
     with trace("search", run_type="retriever", inputs={"query": query}, metadata=rerank) as run:
         yield run
 
@@ -216,7 +217,7 @@ def settings() -> dict:
         "embed_model": config.EMBED_MODEL,
         "chunk_size": config.CHUNK_SIZE_TOKENS,
         "hybrid_weights": f"{config.HYBRID_DENSE_WEIGHT}/{config.HYBRID_SPARSE_WEIGHT}",
-        "rerank_model": config.RERANK_MODEL,
+        "rerank_model": rerank_name(),
         "rerank_candidates": config.RERANK_CANDIDATES,
         "chunks_to_llm": config.ANSWER_MAX_CHUNKS,
     }

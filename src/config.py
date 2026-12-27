@@ -107,6 +107,22 @@ RERANK_TRUNCATE = "END"
 RERANK_TIMEOUT_SECONDS = 10.0
 RERANK_MAX_RETRIES = 1
 
+# The same rerank model on our own computer, for experiments when the free Pinecone requests are
+# used up (scripts/local_rerank.py, docs/rerank.md). Off unless RERANK_LOCAL_URL is set; the online
+# app never uses it. Files checked 2026-12-27 on GitHub and Hugging Face.
+RERANK_LOCAL_DIR = Path("D:/smartdesk-rerank")
+RERANK_LOCAL_PORT = 8090
+RERANK_LOCAL_SERVER_URL = (
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13731/"
+    "llama-b13731-bin-win-vulkan-x64.zip"
+)
+RERANK_LOCAL_SERVER_SHA256 = "6491e2f8e19dd9f1f6acf2c5944e01a6ff76cb9330ce0b915489d0b8aba68d19"
+RERANK_LOCAL_MODEL_URL = (
+    "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/"
+    "3093af03b1a635e67b084b1d8c03c5f5e020fd05/bge-reranker-v2-m3-FP16.gguf"
+)
+RERANK_LOCAL_MODEL_SHA256 = "5df93be121c09c43432102ad2b9569d369ccb85c209ca7583e8ccd28f0e41b88"
+
 # Query rewrite (Step 7c): if the best chunk scores below EVIDENCE_MIN_SCORE (reranker
 # scale 0-1), the LLM rewrites the question once and we search again.
 # Chosen on the 30 dev cases after looking at their scores (scripts/eval_evidence.py):
@@ -288,6 +304,8 @@ class Secrets(BaseSettings):
     langsmith_project: str = "smartdesk-ai"
     # Not a secret, but also read from .env: use only this model (experiments, Step 20).
     provider_override: Literal["", "deepseek", "qwen"] = ""
+    # Not a secret: rerank on this computer instead of Pinecone. Empty = Pinecone.
+    rerank_local_url: str = ""
 
 
 def validate_namespace(namespace: str) -> str:
