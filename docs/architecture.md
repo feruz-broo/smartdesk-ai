@@ -133,7 +133,7 @@ sequenceDiagram
 
 | Component | Role | Where | Status |
 |---|---|---|---|
-| Streamlit | chat UI only, no business logic; password and usage limits for the online demo ([hosting.md](hosting.md)) | `app.py`, `src/chat.py`, `src/access.py`, `src/limits.py` | ready for hosting (Step 18), not online yet |
+| Streamlit | chat UI only, no business logic; password and usage limits for the online demo ([hosting.md](hosting.md)) | `app.py`, `src/chat.py`, `src/access.py`, `src/limits.py` | online (Step 18) |
 | LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8) |
 | Router | rule-based model choice, 1 fallback, pause after errors | `src/router.py`, `src/privacy.py`, `src/graph/nodes.py` | done with fake Qwen (Step 14, [router.md](router.md)) |
 | Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` ([deployment.md](deployment.md)) | scripts ready (Step 12), not rented yet (Step 13) |
