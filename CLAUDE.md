@@ -72,6 +72,7 @@ Target layout (create folders as each step needs them):
 - Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
+- Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free)
 - Compare the evaluation cases with their copy in LangSmith (free, changes nothing; `--upload` copies them there): `python scripts/upload_dataset.py`
 - Copy the keys for Streamlit Secrets to the clipboard, with a new demo password: `python scripts/cloud_secrets.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)

@@ -208,6 +208,11 @@ LANGSMITH_TIMEOUT_MS = (3_000, 10_000)  # connect, read; sending never makes the
 # Step 19b: two datasets, so that an experiment on the dev cases cannot touch the held-out ones.
 LANGSMITH_DATASETS = {"dev": "smartdesk-ai-dev", "heldout": "smartdesk-ai-heldout"}
 
+# Exam (Step 20, src/exam.py, docs/evaluation.md). Fixed before the first run.
+EXAM_FACTS_SHARE = 2 / 3  # a correct answer says at least this part of the expected facts
+EXAM_WORKERS = 4  # cases at the same time
+FORECAST_OUTSIDE_OFFICE = 0.2  # questions asked when the office GPU is off; a guess
+
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
 TICKETS_DB = ROOT / "data" / "tickets.db"

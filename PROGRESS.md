@@ -86,7 +86,13 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 19a+. 20 more dev cases (DEV-11 ... DEV-30), added after 6c and 2b; now 30 dev + 40 held-out, held-out unchanged
   - [x] 19b. Two LangSmith datasets, `smartdesk-ai-dev` (30) and `smartdesk-ai-heldout` (40), read back and equal to `evals/` (`scripts/upload_dataset.py`, `src/eval_dataset.py`, 7 tests)
   - [ ] 19c. Student review of the cases
-- [ ] 20. Experiments: RAG, routing, reliability, traffic
+- [ ] 20. Experiments: RAG, routing, reliability, traffic (`docs/evaluation.md`)
+  - [x] 20a. Exam program: plays a case, grades it, LangSmith experiment, human check (`src/exam.py`, `scripts/run_exam.py`, `scripts/exam_report.py`, 22 tests with fakes); rules fixed before the first run
+  - [ ] 20b. Trial on a few dev cases, then all dev cases (PAID)
+  - [ ] 20c. Final exam on the 40 held-out cases (January: rerank limit)
+  - [ ] 20d. Qwen / DeepSeek / router: after Step 13
+  - [x] 20e. Reliability with fakes; preliminary traffic forecast (`scripts/forecast_costs.py`)
+  - [x] 20f. Search connection is reused: about 2.2 s → 0.55 s per search
 - [ ] 21. Cost calculations
 - [ ] 22. Results compared with targets
 - [ ] 23. Tests and GitHub Actions

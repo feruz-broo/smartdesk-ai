@@ -103,6 +103,17 @@ class Tracing:
             self.client.flush(timeout=20)
 
 
+class NestedTracing(Tracing):
+    """For the exam: the question becomes a part of the experiment's own trace."""
+
+    @contextmanager
+    def turn(
+        self, name: str, thread_id: str, inputs: dict, skip: bool = False
+    ) -> Iterator[RunTree | None]:
+        with trace(name, inputs=inputs, metadata=settings()) as run:
+            yield run
+
+
 def open_tracing(tag: str = "app") -> Tracing:
     secrets = config.get_secrets()
     key = secrets.langsmith_api_key.get_secret_value()
