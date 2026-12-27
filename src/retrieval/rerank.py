@@ -9,6 +9,7 @@ Model: Pinecone's hosted bge-reranker-v2-m3 (settings in src/config.py).
 """
 
 from collections.abc import Callable
+from functools import lru_cache
 
 from pinecone import RetryConfig
 from pinecone.errors import (
@@ -54,6 +55,7 @@ def make_reranker(client) -> Reranker:
     return rerank
 
 
+@lru_cache(maxsize=1)  # one connection for all questions
 def default_reranker() -> Reranker:
     """Real reranker with a short timeout and one retry: a chat user is waiting."""
     client = open_client(
