@@ -43,6 +43,22 @@ same text, and no search or rerank request is needed.
 The cheapest setup that passes all of these: JSON success 100%, answers right at least 80%, p95 below 30 s (the time limit of the bot), and it
 fits the card. If Q4 passes, Q5 is chosen only if it is right in at least two more of the 11 answers: one answer can be chance.
 
+## Rehearsal at home, 2026-12-27
+
+The real `UD-Q4_K_M` ran on the student's computer (RTX 5060 8 GB, 32 GB RAM, llama.cpp b13731 Vulkan) to test the program, one round.
+**These numbers are not part of the comparison**: other hardware, another build, most experts in the normal memory.
+Raw data: `evals/results/local_home.json`.
+
+- The program worked without changes: 20 of 20 requests, none cut off, JSON valid in 8 of 8, no invented citations.
+- Coded checks right in 7 of 9. B19 and B20 (ticket category) got `passwords` and `other` instead of `email` and `software`. Both can be
+  argued; the expected answers stay as they were fixed before the first run.
+- The text of the 11 answers is not judged yet.
+- Whole answer: median 8.9 s, slowest 27.3 s; about 28 tokens per second; GPU memory peak 6.1 GiB.
+- Options besides those of `deploy/start_qwen.sh`: `--n-cpu-moe 37 --no-repack -b 2048 -ub 2048`. With all experts in the normal memory and
+  the default batch, the very first request took 100 s, part of it reading the model from the disk.
+- The provider of the bot also worked with it: the health check and the integration test `test_real_model_answers[qwen]` passed.
+- Not tested: the rental, the download on the server, the CUDA image, the tunnel, the whole chat with Qwen.
+
 ## Known weak points
 
 - 20 prompts are few. Speed is reliable, quality only shows large differences.
