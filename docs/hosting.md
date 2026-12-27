@@ -1,6 +1,6 @@
 # Online demo on Streamlit Community Cloud (Step 18)
 
-**Status: the code is ready, the app is not online yet.** The student has to sign in and press the buttons below.
+**Status: online since 2026-12-27:** <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/> (the password is given privately).
 
 ## Put it online (once, free)
 
@@ -52,7 +52,10 @@ gone. The page says so. The assignment allows a clearly labeled resettable demo.
 - Rehearsal on 2026-12-27: a clean copy without `.env`, with made-up keys in `secrets.toml`: closed without the password,
   open with it, clear message for wrong keys.
 - Service check on the student's computer: Pinecone and DeepSeek answer, Qwen is switched off.
-- **Not done yet:** all of this on the real site.
+- The real site, 2026-12-27: the student put it online and signed in; without `APP_PASSWORD` it was closed, as planned. The
+  address answers. LangSmith has the traces of a VPN-403 question (DeepSeek, reranked search, no error, <= $0.0005) and of
+  a ticket draft that waits for approval.
+- **Not done yet on the real site:** Approve and the ticket number, the limits, Qwen (Step 13).
 
 Docs used (2026-12-27): [deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy),
 [secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),

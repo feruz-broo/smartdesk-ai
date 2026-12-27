@@ -4,7 +4,7 @@
 
 An IT support assistant for a fictional small company. It answers questions about VPN, Wi-Fi, email, printers, passwords and software setup from a trusted knowledge base, cites its sources, and creates a support ticket only after the user approves it.
 
-> **Status: in development.** The chat works on a local computer with the DeepSeek API. Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server), the public link (the app is ready for hosting, [docs/hosting.md](docs/hosting.md)) and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
+> **Status: in development.** The chat works with the DeepSeek API, also [online](https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/) (password needed). Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server) and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
 
 ## Features
 

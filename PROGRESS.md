@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-27
 **Current stage:** Week 3 started: Steps 12, 14, 17 and most of 23 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written, frozen and uploaded to LangSmith (student review 19c open)
-**Next action:** Step 18b: the student puts the app online (`docs/hosting.md`); then the DeepSeek part of Step 20 (paid, needs approval); student: 19c, review the cases. Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
+**Next action:** Step 18c: approve a ticket on the real site; then the DeepSeek part of Step 20 (paid, needs approval); student: 19c, review the cases. Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
 **Spent so far:** about $0.25 (DeepSeek: one question, the graph check, the user stories and router checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -75,7 +75,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
 - [ ] 18. Streamlit deployed
   - [x] 18a. App ready for hosting: password, limits per minute and per day, source cards, service check, "resettable demo" label (`docs/hosting.md`, `tests/test_hosting.py`)
-  - [ ] 18b. Online on Streamlit Community Cloud and tested there (needs the student's account)
+  - [x] 18b. Online on Streamlit Community Cloud: <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/>; a question and a ticket draft worked with real services (`docs/hosting.md`)
+  - [ ] 18c. On the real site: approve a ticket; connection to Qwen after Step 13
 
 ## Week 4: Evaluation and delivery (`v1.0`)
 
@@ -176,3 +177,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-26 | No repeated advice after "That did not work", error codes are always searched; English stories 48 of 48 | Step 23 or 17; BM25 and chunk size re-check, tag `v0.2` |
 | 2026-12-27 | Step 17: LangSmith traces; Step 19b: evaluation cases uploaded as two LangSmith datasets | Step 18 or the DeepSeek part of Step 20 |
 | 2026-12-27 | Step 18a: password, usage limits, source cards, service check | Step 18b: put it online |
+| 2026-12-27 | Step 18b: the app is online, put there by the student | Step 18c: approve a ticket there |
