@@ -3,6 +3,7 @@
 No Streamlit here, so it is easy to test. app.py only draws what this returns.
 """
 
+import re
 import uuid
 
 from langgraph.graph.state import CompiledStateGraph
@@ -12,6 +13,7 @@ from pydantic import BaseModel
 from src import config
 from src.graph.build import build_graph, open_checkpointer
 from src.graph.state import new_turn
+from src.limits import UsageLimits
 from src.privacy import hide_secrets
 from src.tracing import Tracing, finish_turn, open_tracing
 
@@ -20,10 +22,20 @@ DECIDE_FIRST_TEXT = "Please approve or reject the ticket draft first."
 NOTHING_TO_DECIDE_TEXT = "This draft is not waiting for a decision any more."
 
 
+class Source(BaseModel):
+    """A card under the answer."""
+
+    citation_id: str
+    title: str
+    section: str
+    excerpt: str
+
+
 class ChatMessage(BaseModel):
     role: str  # "user" or "assistant"
     content: str
     citations: list[str] = []
+    sources: list[Source] = []
     cost_usd: float = 0.0
     error: bool = False
     ticket_draft: dict | None = None  # set: the chat waits for Approve or Reject
@@ -38,8 +50,14 @@ def new_id() -> str:
 
 
 class ChatService:
-    def __init__(self, graph: CompiledStateGraph, tracing: Tracing | None = None):
+    def __init__(
+        self,
+        graph: CompiledStateGraph,
+        tracing: Tracing | None = None,
+        limits: UsageLimits | None = None,
+    ):
         self.graph = graph
+        self.limits = limits  # None: check scripts and tests
         self.tracing = tracing or Tracing()  # off
 
     def _state(self, thread_id: str, user_id: str):
@@ -53,12 +71,17 @@ class ChatService:
         """Answer one message, or return a ticket draft that waits for approval."""
         if self._state(thread_id, user_id).interrupts:
             return ChatMessage(role="assistant", content=DECIDE_FIRST_TEXT, error=True)
+        if self.limits and (problem := self.limits.take(user_id)):
+            return ChatMessage(role="assistant", content=problem, error=True)
         turn = new_turn(thread_id, user_id, message)
         # "I did not send it anywhere" must stay true, so a message with a secret has no trace.
         with self.tracing.turn(
             "question", thread_id, {"question": turn["question"]}, skip=turn["sensitive"]
         ) as trace:
-            return self._run(thread_id, turn, trace)
+            reply = self._run(thread_id, turn, trace)
+        if self.limits:
+            self.limits.add_cost(reply.cost_usd)
+        return reply
 
     def decide(
         self, thread_id: str, user_id: str, key: str, approve: bool, details: str = ""
@@ -88,6 +111,7 @@ class ChatService:
             role="assistant",
             content=WAITING_TEXT if waiting else state["answer"],
             citations=state["citation_ids"],
+            sources=source_cards(state),
             cost_usd=state["cost_estimate"],
             error=bool(state["error"]),
             ticket_draft=state["ticket_draft"] if waiting else None,
@@ -102,6 +126,33 @@ def run_config(thread_id: str) -> dict:
         "configurable": {"thread_id": thread_id},
         "recursion_limit": config.GRAPH_RECURSION_LIMIT,
     }
+
+
+def source_cards(state: dict) -> list[Source]:
+    """One card for every cited chunk, in the order of the citations."""
+    chunks = {chunk["citation_id"]: chunk for chunk in state["retrieved_chunks"]}
+    cards = []
+    for cid in state["citation_ids"]:
+        if chunk := chunks.get(cid):
+            section, excerpt = best_part(chunk["text"], state["query"] or state["question"])
+            title = chunk["title"]
+            cards.append(Source(citation_id=cid, title=title, section=section, excerpt=excerpt))
+    return cards
+
+
+def best_part(text: str, question: str) -> tuple[str, str]:
+    """Heading and beginning of the part of a chunk that shares most words with the question."""
+    words = set(re.findall(r"\w{3,}", question.lower()))
+    parts = re.split(r"^#+ ", text, flags=re.MULTILINE)
+    parts = [part for part in parts if part.partition("\n")[2].strip()]
+    if not parts:
+        return "", text.strip()[: config.SOURCE_EXCERPT_CHARS]
+    best = max(parts, key=lambda part: len(words & set(re.findall(r"\w{3,}", part.lower()))))
+    heading, _, body = best.partition("\n")
+    body = re.sub(r"[*`]", "", body).strip()
+    if len(body) > config.SOURCE_EXCERPT_CHARS:
+        body = body[: config.SOURCE_EXCERPT_CHARS].rsplit(maxsplit=1)[0] + " ..."
+    return heading.strip(), body
 
 
 def describe(state: dict) -> str:
@@ -122,7 +173,8 @@ def describe(state: dict) -> str:
 
 
 def open_service() -> ChatService:
-    return ChatService(build_graph(checkpointer=open_checkpointer()), open_tracing())
+    graph = build_graph(checkpointer=open_checkpointer())
+    return ChatService(graph, open_tracing(), UsageLimits())
 
 
 def total_cost(messages: list[ChatMessage]) -> float:

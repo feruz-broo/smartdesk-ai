@@ -36,6 +36,7 @@ Target layout (create folders as each step needs them):
 - `src/graph/`: state, nodes, edges
 - `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
 - `src/tracing.py`: LangSmith traces; everything goes through `clean()` first (`docs/langsmith.md`)
+- `src/access.py`, `src/limits.py`, `src/health.py`: password, usage limits and service check of the online demo (`docs/hosting.md`)
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
 - `src/retrieval/`: dense, sparse, fusion, rerank
 - `src/tools/`: `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket`
@@ -72,6 +73,7 @@ Target layout (create folders as each step needs them):
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Compare the evaluation cases with their copy in LangSmith (free, changes nothing; `--upload` copies them there): `python scripts/upload_dataset.py`
+- Copy the keys for Streamlit Secrets to the clipboard, with a new demo password: `python scripts/cloud_secrets.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`
 - Qwen server (`docs/deployment.md`): `python deploy/vast.py rent OFFER_ID [--hours 4]` (PAID, asks for "yes") → `start [--variant UD-Q5_K_M] [--public]` → `tunnel` → `status` → `destroy` (stops the payment; always run it after work)

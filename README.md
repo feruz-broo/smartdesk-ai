@@ -4,7 +4,7 @@
 
 An IT support assistant for a fictional small company. It answers questions about VPN, Wi-Fi, email, printers, passwords and software setup from a trusted knowledge base, cites its sources, and creates a support ticket only after the user approves it.
 
-> **Status: in development.** The chat works on a local computer with the DeepSeek API. Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server), hosting and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
+> **Status: in development.** The chat works on a local computer with the DeepSeek API. Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server), the public link (the app is ready for hosting, [docs/hosting.md](docs/hosting.md)) and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
 
 ## Features
 
@@ -14,6 +14,7 @@ An IT support assistant for a fictional small company. It answers questions abou
 - **Service status:** answers "is the VPN down?" from a made-up status file
 - **Model router:** Qwen and DeepSeek behind one interface, with one fallback if a model fails. Until the Qwen server is rented, DeepSeek answers everything
 - **Traces:** every step of every question in LangSmith, without passwords, emails, phone numbers and user IDs ([docs/langsmith.md](docs/langsmith.md))
+- **Protected demo:** password, limits per minute and per day ([docs/hosting.md](docs/hosting.md))
 - **Secrets stay here:** a message with a recognized password, key or card number is not sent to any service
 
 ## Architecture
