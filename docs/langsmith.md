@@ -41,6 +41,24 @@ compare variants.
 
 Known limit: names of people and unusual secrets are not recognized (`docs/router.md`). Use made-up data only.
 
+## Datasets (Step 19b)
+
+A copy of our evaluation cases, for the experiments of Step 20. Code: `src/eval_dataset.py`, `scripts/upload_dataset.py`.
+
+| Dataset | Cases | Used for |
+|---|---|---|
+| `smartdesk-ai-dev` | 30 from `evals/dev_cases.yaml` | tuning |
+| `smartdesk-ai-heldout` | 40 from `evals/heldout_cases.yaml` | only the final comparison |
+
+In one case, `inputs` is what the bot gets (`turns`, and `fault` if a failure must be simulated), `outputs` is what is right
+(facts, chunk IDs, intent, action, refusal), `metadata` has the case ID, kind and notes.
+
+- **Two datasets, not one:** an experiment on the dev cases cannot touch the held-out ones by mistake.
+- **The files in `evals/` are the original.** Edit there, never on the site; `upload_dataset.py` shows the difference and
+  `--upload` restores the copy. Repeating it makes no doubles. It never deletes: extra cases are only reported.
+- **Held-out stays frozen:** if the file does not match `evals/heldout.sha256`, nothing of it is uploaded.
+- These texts are not changed by `clean()`; all of them are made up.
+
 ## Decisions
 
 - **Only through our own client.** The usual way is to set `LANGSMITH_TRACING` for the whole computer, but then texts would
@@ -54,7 +72,8 @@ Known limit: names of people and unusual secrets are not recognized (`docs/route
 - `tests/test_tracing.py`: 21 tests on a fake connection, among them hidden data, fallback, LangSmith down, switched off.
 - `tests/test_integration.py`: one trace sent to the real LangSmith and read back (project `smartdesk-ai-test`; the model
   and the search in it were fakes).
-- **Not done yet:** a trace with a real DeepSeek answer (paid), the dataset and experiments (Steps 19b and 20).
+- Datasets, 2026-12-27: 30 + 40 cases uploaded and read back, all equal to our files; a second upload added nothing.
+- **Not done yet:** a trace with a real DeepSeek answer (paid), the experiments (Step 20).
 
 Docs used (2026-12-27): [mask inputs and outputs](https://docs.langchain.com/langsmith/mask-inputs-outputs),
 [cost tracking](https://docs.langchain.com/langsmith/cost-tracking), [threads](https://docs.langchain.com/langsmith/threads).

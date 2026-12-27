@@ -193,6 +193,8 @@ CACHE_MAX_ANSWERS = 200
 LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"
 LANGSMITH_SAMPLE_RATE = 1.0  # part of the questions that is recorded; 1.0 = all of them
 LANGSMITH_TIMEOUT_MS = (3_000, 10_000)  # connect, read; sending never makes the user wait
+# Step 19b: two datasets, so that an experiment on the dev cases cannot touch the held-out ones.
+LANGSMITH_DATASETS = {"dev": "smartdesk-ai-dev", "heldout": "smartdesk-ai-heldout"}
 
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
