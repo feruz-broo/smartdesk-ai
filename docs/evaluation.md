@@ -53,6 +53,7 @@ A verdict that cannot be read is reported, not guessed.
    overwrites a result.
 
 Rerank has 500 free requests a month and December is nearly used up, so steps 2 (variant `app`) and 3 are planned for January.
+The same model on our own computer is a reserve ([rerank.md](rerank.md)). Its scores differ slightly, so results of the two are never compared.
 
 ## Reliability
 

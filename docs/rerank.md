@@ -91,3 +91,41 @@ Code: `src/retrieval/rewrite.py`, used by `answer_question`.
 - A real test of the query rewrite with DeepSeek (paid).
 - Re-checking the BM25 weight and chunk size after Step 7.
 - Dense vs hybrid vs hybrid + rerank on the 40 held-out cases, with answer quality (Step 20).
+
+## The same model on our own computer (2026-12-27)
+
+A reserve for experiments when the 500 free Pinecone requests are used up. **The bot does not use it**: without the setting
+`RERANK_LOCAL_URL` everything goes to Pinecone, and the online app never gets this setting.
+
+```powershell
+python scripts/local_rerank.py setup    # once: 1.2 GB to D:/smartdesk-rerank, checksums are verified
+python scripts/local_rerank.py start    # keep the window open; Ctrl+C stops it
+# in another terminal, only for the experiment:
+$env:RERANK_LOCAL_URL = "http://127.0.0.1:8090"
+```
+
+- The open model `bge-reranker-v2-m3` in FP16, run by llama.cpp (build b13731, Vulkan). It listens only on this computer.
+- llama.cpp gives raw scores, about -11 to 11. We convert them to 0–1 (sigmoid), as Pinecone does.
+- If the server is off, search keeps the hybrid order and says why, as with Pinecone. An exam stops.
+- Traces and exam results call it `bge-reranker-v2-m3 (local)`.
+
+**Is it equal to Pinecone? Similar, not equal.** Rule fixed before the comparison: the same Recall@5 and MRR@10, and the same side of the
+0.25 evidence limit in all 30 dev cases. **It failed the rule.** The Pinecone numbers are the saved ones from 2026-12-25.
+
+| Search of the app, dev cases | Pinecone | Local |
+|---|---|---|
+| Recall@5 (24 cases) | 1.000 | 1.000 |
+| MRR@10 (24 cases) | 0.938 | 0.917 |
+| Same 5 chunks, any order | – | 21 of 24 |
+| Same best chunk | – | 29 of 30 (not DEV-05) |
+| Same side of 0.25 | – | 29 of 30 (DEV-08: 0.248 → 0.260) |
+| Difference of the best score | – | median about 0.007, largest 0.052 |
+
+We looked for the reason: the processor gives the same scores as the graphics card (4 cases), and extra spaces or line breaks change nothing (30
+cases). So the difference comes from how Pinecone or llama.cpp prepares the model; we do not know which.
+
+**Therefore:** never compare a result with the local reranker to one with Pinecone. The final exam uses Pinecone, because the
+users get it. If the local one is ever needed, all compared variants must be run with it.
+
+Time for 20 chunks: 0.24 s on an RTX 5060, about 13 s on the processor. With 4 questions at once the median was 0.77 s and one request took
+7.1 s. Raw results: `evals/results/rerank_local_dev.csv`, `evals/results/evidence_local_dev.csv`.
