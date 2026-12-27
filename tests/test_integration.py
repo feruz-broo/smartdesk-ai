@@ -5,13 +5,19 @@ python -m pytest -m "integration and not paid" -rs    only the free ones
 A test without its key is skipped, not passed.
 """
 
+import asyncio
+
 import pytest
 
 from src import config
+from src.chat import ChatService, new_id
+from src.graph.build import build_graph, open_checkpointer
 from src.providers.base import InvokeOptions, Provider
 from src.providers.deepseek import DeepSeekProvider
 from src.providers.qwen import QwenProvider
 from src.tools.search_knowledge_base import search_knowledge_base, search_knowledge_base_reranked
+from src.tracing import Tracing, open_client
+from tests.graph_fakes import CID, World
 
 pytestmark = pytest.mark.integration
 
@@ -62,3 +68,38 @@ def test_real_model_answers(provider):
     result = provider.invoke(messages, InvokeOptions(max_tokens=10))
     assert "ready" in result.text.lower()
     assert result.usage.prompt_tokens > 0
+
+
+def test_real_langsmith_gets_a_clean_trace(tmp_path):
+    """Fake model and search, real LangSmith: send one trace and read it back. Free."""
+    key = config.get_secrets().langsmith_api_key.get_secret_value()
+    if not key:
+        pytest.skip("LANGSMITH_API_KEY is empty")
+    client, project, thread = open_client(key), "smartdesk-ai-test", new_id()
+    graph = build_graph(World(tmp_path).deps(), open_checkpointer(tmp_path / "c.db"))
+    service = ChatService(graph, Tracing(client, project, "integration-test"))
+    service.ask(thread, "user-9", "VPN-403, write to anna@corp.example")
+    service.tracing.flush()
+
+    top, everything = asyncio.run(read_back(client, project, thread))
+    assert top, "the trace did not arrive in 20 seconds"
+    assert top.metadata["retrieval_ids"] == [CID]
+    assert "[email]" in everything
+    assert "anna@" not in everything and "user-9" not in everything
+
+
+async def read_back(client, project: str, thread: str):
+    """The top line of the trace (None if it did not arrive) and all texts of the trace."""
+    for _ in range(10):  # LangSmith needs a few seconds before a trace can be read
+        await asyncio.sleep(2)
+        project_id = str((await client.aread_project(project_name=project)).id)
+        found = client.runs.query(
+            project_ids=[project_id],
+            filter=f'and(eq(metadata_key, "thread_id"), eq(metadata_value, "{thread}"))',
+            selects=["ID", "NAME", "END_TIME", "INPUTS", "OUTPUTS", "METADATA", "ERROR"],
+        )
+        runs = [run async for run in found]
+        top = next((run for run in runs if run.name == "question" and run.end_time), None)
+        if top:
+            return top, str(runs)
+    return None, ""

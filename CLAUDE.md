@@ -35,6 +35,7 @@ Target layout (create folders as each step needs them):
 - `src/config.py`: all settings, model IDs, prices and limits
 - `src/graph/`: state, nodes, edges
 - `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
+- `src/tracing.py`: LangSmith traces; everything goes through `clean()` first (`docs/langsmith.md`)
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
 - `src/retrieval/`: dense, sparse, fusion, rerank
 - `src/tools/`: `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket`

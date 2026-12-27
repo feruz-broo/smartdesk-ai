@@ -22,6 +22,7 @@ import yaml
 
 from scripts.check_graph import run_case
 from src import config
+from src.tracing import open_tracing
 
 STEPS_RE = re.compile(r"^\s*1[.)].*^\s*2[.)]", re.MULTILINE | re.DOTALL)
 OFFER_RE = re.compile(r"\?|ticket|тикет|заявк", re.IGNORECASE)
@@ -118,10 +119,13 @@ def main() -> None:
         own_folder = Path(folder) / str(run)
         own_folder.mkdir(exist_ok=True)
         turns = [turn["message"] for turn in story["turns"]]
-        return {"run": run, **run_case({**story, "turns": turns}, own_folder, args.provider)}
+        case = {**story, "turns": turns}
+        return {"run": run, **run_case(case, own_folder, args.provider, tracing)}
 
+    tracing = open_tracing("check_stories")
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda job: play(job, folder), runs))
+    tracing.flush()
 
     passed = Counter()
     for (story, run), result in zip(runs, results, strict=True):
