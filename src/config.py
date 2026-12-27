@@ -148,6 +148,7 @@ DEEPSEEK_MAX_RETRIES = 1  # one retry at most, never unbounded
 
 # health() of every provider: one quick request without retries (Step 10).
 HEALTH_TIMEOUT_SECONDS = 5.0
+HEALTH_CHUNK_ID = "KB-VPN-002#000"  # any chunk that is always there
 
 # Answer (Step 3d): pass only 3-6 chunks to the LLM (limit from CLAUDE.md).
 ANSWER_MAX_CHUNKS = 5
@@ -157,6 +158,17 @@ ANSWER_MAX_WITH_POLICY = 6  # search results and policies together
 
 # Chat UI (Step 4): a very long question costs more tokens, so cap its length.
 CHAT_MAX_QUESTION_CHARS = 1000
+
+# Online demo (Step 18, src/access.py, src/limits.py, docs/hosting.md).
+APP_PASSWORD_MIN_CHARS = 12
+WRONG_PASSWORD_PAUSE_SECONDS = 1.0
+SOURCE_EXCERPT_CHARS = 300
+# For all visitors together; a new day starts at 00:00 UTC. A question costs about $0.001.
+QUESTIONS_PER_MINUTE = 6  # one visitor
+QUESTIONS_PER_MINUTE_ALL = 20
+QUESTIONS_PER_DAY = 200
+USD_PER_DAY = 0.25
+LIMIT_WARNING_SHARE = 0.8  # warn when this part of a daily limit is used
 
 # LangGraph (Step 8, docs/graph.md). Limits per user turn, from CLAUDE.md.
 MAX_REWRITES = 1
@@ -252,10 +264,13 @@ QWEN_GGUF_SHA256 = {
 }
 
 
+ENV_FILE = ROOT / ".env"  # exists only on a developer's computer
+
+
 class Secrets(BaseSettings):
     """API keys, read from the environment or the local .env file."""
 
-    model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
 
     pinecone_api_key: SecretStr = SecretStr("")
     deepseek_api_key: SecretStr = SecretStr("")
@@ -263,6 +278,7 @@ class Secrets(BaseSettings):
     qwen_api_key: SecretStr = SecretStr("")
     vast_api_key: SecretStr = SecretStr("")
     langsmith_api_key: SecretStr = SecretStr("")
+    app_password: SecretStr = SecretStr("")  # visitors of the online demo type it
     langsmith_tracing: bool = False
     langsmith_project: str = "smartdesk-ai"
     # Not a secret, but also read from .env: use only this model (experiments, Step 20).

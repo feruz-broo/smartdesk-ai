@@ -7,8 +7,10 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import src.chat
+from src import access
 from src.chat import ChatMessage, ChatService, count_questions, total_cost
 from src.graph.build import build_graph, open_checkpointer
+from src.limits import UsageLimits
 from tests.graph_fakes import CID, DRAFT, World
 
 APP = str(Path(__file__).resolve().parent.parent / "app.py")
@@ -29,7 +31,8 @@ def test_totals():
 def world(monkeypatch, tmp_path):
     world = World(tmp_path)
     graph = build_graph(world.deps(), open_checkpointer(tmp_path / "c.db"))
-    monkeypatch.setattr(src.chat, "open_service", lambda: ChatService(graph))
+    monkeypatch.setattr(src.chat, "open_service", lambda: ChatService(graph, limits=UsageLimits()))
+    monkeypatch.setattr(access, "access_mode", lambda: "open")
     st.cache_resource.clear()
     yield world
     st.cache_resource.clear()
@@ -44,7 +47,8 @@ def test_app_shows_question_answer_and_sources(world):
     assert world.queries == ["How do I fix VPN error 403?"]
     assert [m.name for m in app.chat_message] == ["user", "assistant"]
     assert "Reconnect" in app.chat_message[1].markdown[0].value
-    assert CID in app.chat_message[1].caption[0].value
+    card = app.chat_message[1].expander[0]
+    assert CID in card.label and card.text[0].value == "Some text."
     assert "Questions in this chat: 1" in [c.value for c in app.sidebar.caption]
 
 
@@ -77,7 +81,10 @@ def test_ticket_buttons(world, button, text):
     assert not app.exception
     assert text in app.chat_message[2].markdown[0].value
     assert not app.chat_input[0].disabled
-    assert [b.key for b in app.button] == ["new_chat"]  # the decision cannot be made twice
+    assert [b.key for b in app.button] == [
+        "new_chat",
+        "check_services",
+    ]  # the decision cannot be made twice
 
 
 def test_blank_question_is_ignored(world):
