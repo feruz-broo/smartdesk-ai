@@ -54,8 +54,8 @@ gone. The page says so. The assignment allows a clearly labeled resettable demo.
 - Service check on the student's computer: Pinecone and DeepSeek answer, Qwen is switched off.
 - The real site, 2026-12-27: the student put it online and signed in; without `APP_PASSWORD` it was closed, as planned. The
   address answers. LangSmith has the traces of a VPN-403 question (DeepSeek, reranked search, no error, <= $0.0005) and of
-  a ticket draft that waits for approval.
-- **Not done yet on the real site:** Approve and the ticket number, the limits, Qwen (Step 13).
+  a ticket draft. The student answered the question under the draft, pressed Approve and got ticket `T-000001`.
+- **Not done yet on the real site:** Reject, the limits, Qwen (Step 13).
 
 Docs used (2026-12-27): [deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy),
 [secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),
