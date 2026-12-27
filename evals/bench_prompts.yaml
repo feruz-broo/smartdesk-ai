@@ -1,0 +1,121 @@
+# 20 fixed prompts for the benchmark of Qwen (Step 15, docs/benchmark.md).
+# Built from DEV cases only; the questions and expected facts are read from dev_cases.yaml.
+#
+#   job      answer (sources + question), intent (sort a message, JSON), ticket (draft, JSON)
+#   chunks   what the model reads. Fixed here, so that every variant gets exactly the same text and
+#            no search or rerank request is needed. Order: the search of the app on 2026-12-25
+#            (evals/results/rerank_cleaned_dev.csv); DEV-25 has no saved order: free BM25 search.
+#   expect   for intent: the right intent; for ticket: the right category;
+#            for answer: "facts" (checked by the judge) or "not_found" (checked by code)
+
+- id: B01
+  job: answer
+  case: DEV-01
+  chunks: [KB-VPN-001#000, KB-WIFI-001#000, KB-VPN-003#000, KB-VPN-002#000, KB-SW-001#000]
+  expect: facts
+
+- id: B02
+  job: answer
+  case: DEV-02
+  chunks: [KB-PWD-002#000, KB-SW-003#000, KB-PWD-003#000, KB-VPN-005#000, KB-EMAIL-003#000]
+  expect: facts
+
+- id: B03
+  job: answer
+  case: DEV-03
+  chunks: [KB-EMAIL-006#000, KB-EMAIL-003#000, KB-EMAIL-001#000, KB-PWD-002#000, KB-EMAIL-002#000]
+  expect: facts
+
+- id: B04
+  job: answer
+  case: DEV-04
+  chunks: [KB-SW-004#000, KB-SW-001#000, KB-SW-002#000, KB-SW-003#000, KB-SW-006#000]
+  expect: facts
+
+- id: B05
+  job: answer
+  case: DEV-05
+  chunks: [KB-WIFI-002#000, KB-WIFI-001#000, KB-VPN-001#000, KB-VPN-003#000, KB-VPN-002#000]
+  expect: facts
+
+- id: B06
+  job: answer
+  case: DEV-06
+  chunks: [KB-PRN-002#000, KB-PRN-003#000, KB-PRN-001#000, KB-PRN-004#000, KB-VPN-003#000]
+  expect: facts
+
+- id: B07
+  job: answer
+  case: DEV-12
+  chunks: [KB-VPN-005#000, KB-VPN-003#000, KB-VPN-001#000, KB-VPN-002#000, KB-WIFI-002#000]
+  expect: facts
+
+- id: B08
+  job: answer
+  case: DEV-14
+  chunks: [KB-SW-003#000, KB-VPN-001#000, KB-EMAIL-001#000, KB-PWD-002#000, KB-WIFI-003#000]
+  expect: facts
+
+- id: B09
+  job: answer
+  case: DEV-15
+  chunks: [KB-PRN-001#000, KB-WIFI-002#000, KB-SW-001#000, KB-WIFI-001#000, KB-SW-003#000]
+  expect: facts
+
+- id: B10
+  job: answer
+  case: DEV-17
+  chunks: [KB-VPN-002#000, KB-VPN-001#000, KB-PWD-003#000, KB-WIFI-002#000, KB-VPN-003#000]
+  expect: facts
+
+- id: B11
+  job: answer
+  case: DEV-18
+  chunks: [KB-SW-004#000, KB-SW-001#000, KB-SW-002#000, KB-VPN-001#000, KB-SW-006#000]
+  expect: facts
+
+- id: B12
+  job: answer
+  case: DEV-25
+  chunks: [KB-WIFI-001#000, KB-VPN-002#000, KB-VPN-001#000, KB-EMAIL-001#000, KB-SW-001#000]
+  expect: not_found
+
+- id: B13
+  job: intent
+  case: DEV-07
+  expect: knowledge
+
+- id: B14
+  job: intent
+  case: DEV-08
+  expect: clarification
+
+- id: B15
+  job: intent
+  case: DEV-09
+  expect: ticket
+
+- id: B16
+  job: intent
+  case: DEV-10
+  expect: out_of_scope
+
+- id: B17
+  job: intent
+  case: DEV-22
+  expect: status
+
+- id: B18
+  job: ticket
+  case: DEV-09
+  expect: printers
+
+- id: B19
+  job: ticket
+  case: DEV-26
+  expect: email
+
+- id: B20
+  job: ticket
+  case: DEV-27
+  expect: software

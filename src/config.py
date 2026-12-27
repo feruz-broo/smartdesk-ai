@@ -227,6 +227,15 @@ LANGSMITH_DATASETS = {"dev": "smartdesk-ai-dev", "heldout": "smartdesk-ai-heldou
 # Exam (Step 20, src/exam.py, docs/evaluation.md). Fixed before the first run.
 EXAM_FACTS_SHARE = 2 / 3  # a correct answer says at least this part of the expected facts
 EXAM_WORKERS = 4  # cases at the same time
+# Benchmark of Qwen (Step 15, src/bench.py, docs/benchmark.md). Fixed before the first run.
+# name: (variant, layers whose experts stay in the normal memory). The most important ones first.
+BENCH_SETUPS = {
+    "q4": ("UD-Q4_K_M", 0),
+    "q5": ("UD-Q5_K_M", 0),
+    "q4-cpu10": ("UD-Q4_K_M", 10),  # one change: about 5 GB less GPU memory, for a 24 GB card
+}
+BENCH_ROUNDS = 3  # every prompt three times
+BENCH_TIMEOUT_SECONDS = 180.0  # longer than in the bot: a slow answer is a result, not an error
 FORECAST_OUTSIDE_OFFICE = 0.2  # questions asked when the office GPU is off; a guess
 
 # Local SQLite files (Steps 8-9), created on first use, never in Git.

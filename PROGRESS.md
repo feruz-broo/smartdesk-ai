@@ -72,6 +72,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [ ] 13. Qwen running on Vast.ai with authentication; teardown tested
 - [x] 14. Model router and fallback for every model call (`src/router.py`, `src/privacy.py`, `docs/router.md`), tested with fakes; with a real Qwen server only after Step 13; the choice of model per job is a guess until Step 20
 - [ ] 15. Quantization benchmark: 2 variants plus 1 optimization
+  - [x] 15a. Program, 20 fixed prompts and rules before the first run (`scripts/bench_qwen.py`, `evals/bench_prompts.yaml`, `docs/benchmark.md`), plan of the rental (`docs/rental_plan.md`); tested with fakes only
+  - [ ] 15b. Measurements on a rented server
 - [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; own measurements only after Step 15
 - [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
 - [ ] 18. Streamlit deployed
@@ -188,3 +190,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-27 | Step 18b–c: the app is online, put there by the student; a ticket approved there | DeepSeek part of Step 20 |
 | 2026-12-27 | Step 20a: exam program; Step 16: research note about quantization | Step 20b: paid trial on 6 dev cases (waits for approval) |
 | 2026-12-27 | Local reranker as a reserve for experiments; Vast.ai account, API key and SSH key ready (no money, nothing rented) | Step 15 benchmark program (free) or Step 20b: paid trial (both wait for approval) |
+| 2026-12-27 | Step 15a: benchmark program and rental plan | Free rehearsal with Qwen on the student's computer; the rental only when the student says so |
