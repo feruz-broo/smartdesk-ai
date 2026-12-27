@@ -4,7 +4,7 @@
 
 An IT support assistant for a fictional small company. It answers questions about VPN, Wi-Fi, email, printers, passwords and software setup from a trusted knowledge base, cites its sources, and creates a support ticket only after the user approves it.
 
-> **Status: in development.** The chat works on a local computer with the DeepSeek API. Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server), LangSmith traces, hosting and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
+> **Status: in development.** The chat works on a local computer with the DeepSeek API. Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server), hosting and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
 
 ## Features
 
@@ -13,11 +13,12 @@ An IT support assistant for a fictional small company. It answers questions abou
 - **Safe tickets:** draft, then approve or reject, then exactly one ticket
 - **Service status:** answers "is the VPN down?" from a made-up status file
 - **Model router:** Qwen and DeepSeek behind one interface, with one fallback if a model fails. Until the Qwen server is rented, DeepSeek answers everything
+- **Traces:** every step of every question in LangSmith, without passwords, emails, phone numbers and user IDs ([docs/langsmith.md](docs/langsmith.md))
 - **Secrets stay here:** a message with a recognized password, key or card number is not sent to any service
 
 ## Architecture
 
-LangSmith and the Qwen server are not connected yet. More diagrams: [docs/architecture.md](docs/architecture.md).
+The Qwen server is not connected yet. More diagrams: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
@@ -66,7 +67,7 @@ On macOS or Linux, activate with `source .venv/bin/activate`.
 Copy-Item .env.example .env
 ```
 
-Fill in `PINECONE_API_KEY` and `DEEPSEEK_API_KEY` in `.env`. Git ignores this file; never commit it. The other keys can stay empty for now.
+Fill in `PINECONE_API_KEY` and `DEEPSEEK_API_KEY` in `.env`. Git ignores this file; never commit it. `LANGSMITH_API_KEY` with `LANGSMITH_TRACING=true` is optional. The other keys can stay empty for now.
 
 ## Usage
 

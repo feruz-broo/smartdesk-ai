@@ -46,6 +46,7 @@ from src.tools.search_knowledge_base import (
 )
 from src.tools.service_status import lookup_service_status, service_ids
 from src.tools.tickets import TICKET_ID_RE, Ticket, add_details, create_ticket, get_ticket
+from src.tracing import finish_llm, finish_search, llm_step, search_step
 
 OUT_OF_SCOPE_TEXT = (
     "I can only help with IT questions: VPN, Wi-Fi, email, printers, passwords and software. "
@@ -155,13 +156,16 @@ class Nodes:
         route = route or self.models.choose(kind, f"small job ({job})", failed)
         while route and not reply:
             started = time.perf_counter()
-            try:
-                reply = self.deps.providers[route.provider].invoke(messages)
-                status = "ok"
-                self.models.breaker.worked(route.provider)
-            except ProviderError as problem:
-                status, error = problem.kind, str(problem)
-                self.models.breaker.failed(route.provider, problem.kind)
+            reason = {"route_reason": route.reason, "fallback": is_fallback}
+            with llm_step(job, route.provider, messages, **reason) as trace:
+                try:
+                    reply = self.deps.providers[route.provider].invoke(messages)
+                    status = "ok"
+                    self.models.breaker.worked(route.provider)
+                except ProviderError as problem:
+                    status, error = problem.kind, str(problem)
+                    self.models.breaker.failed(route.provider, problem.kind)
+                finish_llm(trace, reply, status)
             used = {"prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
             if reply:
                 used = {name: getattr(reply.usage, name) for name in used}
@@ -253,7 +257,10 @@ class Nodes:
         """Hybrid search + rerank. The second time it uses the rewritten query."""
         check_budget(state)
         attempts = spend(state, "read_calls", config.MAX_READ_CALLS)
-        result = self.deps.search(state["rewritten_query"] or state["query"])
+        query = state["rewritten_query"] or state["query"]
+        with search_step(query) as trace:
+            result = self.deps.search(query)
+            finish_search(trace, result)
         if state["search_result"]:
             first = SearchResult.model_validate(state["search_result"])
             result = result if is_better(result, first) else first

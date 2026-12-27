@@ -13,6 +13,7 @@ from src import config
 from src.graph.build import build_graph, open_checkpointer
 from src.graph.state import new_turn
 from src.privacy import hide_secrets
+from src.tracing import Tracing, finish_turn, open_tracing
 
 WAITING_TEXT = "Here is the ticket draft. Nothing is saved until you approve it."
 DECIDE_FIRST_TEXT = "Please approve or reject the ticket draft first."
@@ -37,8 +38,9 @@ def new_id() -> str:
 
 
 class ChatService:
-    def __init__(self, graph: CompiledStateGraph):
+    def __init__(self, graph: CompiledStateGraph, tracing: Tracing | None = None):
         self.graph = graph
+        self.tracing = tracing or Tracing()  # off
 
     def _state(self, thread_id: str, user_id: str):
         """The saved chat. A chat belongs to the user who started it."""
@@ -51,7 +53,12 @@ class ChatService:
         """Answer one message, or return a ticket draft that waits for approval."""
         if self._state(thread_id, user_id).interrupts:
             return ChatMessage(role="assistant", content=DECIDE_FIRST_TEXT, error=True)
-        return self._run(thread_id, new_turn(thread_id, user_id, message))
+        turn = new_turn(thread_id, user_id, message)
+        # "I did not send it anywhere" must stay true, so a message with a secret has no trace.
+        with self.tracing.turn(
+            "question", thread_id, {"question": turn["question"]}, skip=turn["sensitive"]
+        ) as trace:
+            return self._run(thread_id, turn, trace)
 
     def decide(
         self, thread_id: str, user_id: str, key: str, approve: bool, details: str = ""
@@ -67,14 +74,16 @@ class ChatService:
         if approve and details.strip():
             decision["details"] = hide_secrets(details.strip())[0]
         already_paid = snapshot.values["cost_estimate"]  # shown with the draft
-        reply = self._run(thread_id, Command(resume=decision))
+        with self.tracing.turn("ticket decision", thread_id, decision) as trace:
+            reply = self._run(thread_id, Command(resume=decision), trace)
         return reply.model_copy(update={"cost_usd": reply.cost_usd - already_paid})
 
-    def _run(self, thread_id: str, graph_input) -> ChatMessage:
+    def _run(self, thread_id: str, graph_input, trace=None) -> ChatMessage:
         self.graph.invoke(graph_input, run_config(thread_id))
         snapshot = self.graph.get_state(run_config(thread_id))
         state = snapshot.values
         waiting = bool(snapshot.interrupts)
+        finish_turn(trace, state)
         return ChatMessage(
             role="assistant",
             content=WAITING_TEXT if waiting else state["answer"],
@@ -113,7 +122,7 @@ def describe(state: dict) -> str:
 
 
 def open_service() -> ChatService:
-    return ChatService(build_graph(checkpointer=open_checkpointer()))
+    return ChatService(build_graph(checkpointer=open_checkpointer()), open_tracing())
 
 
 def total_cost(messages: list[ChatMessage]) -> float:

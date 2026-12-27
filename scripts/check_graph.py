@@ -26,6 +26,7 @@ from src.chat import ChatService, new_id, run_config
 from src.graph.build import build_graph, open_checkpointer
 from src.graph.nodes import Deps
 from src.tools.tickets import create_ticket, get_ticket
+from src.tracing import Tracing, open_tracing
 
 DEFAULT_CASES = ["DEV-25", "DEV-23", "DEV-22", "DEV-08", "DEV-09", "DEV-30"]  # 8 messages
 
@@ -35,7 +36,7 @@ def count_tickets(path: Path) -> int:
         return db.execute("SELECT COUNT(*) FROM tickets").fetchone()[0]
 
 
-def run_case(case: dict, folder: Path, override: str = "") -> dict:
+def run_case(case: dict, folder: Path, override: str = "", tracing: Tracing | None = None) -> dict:
     tickets = folder / f"{case['id']}-tickets.db"
     deps = Deps(
         override=override,
@@ -43,7 +44,7 @@ def run_case(case: dict, folder: Path, override: str = "") -> dict:
         get_ticket=partial(get_ticket, path=tickets),
     )
     checkpointer = open_checkpointer(folder / f"{case['id']}.db")
-    service = ChatService(build_graph(deps, checkpointer))
+    service = ChatService(build_graph(deps, checkpointer), tracing)
     thread, user, turns = new_id(), new_id(), []
     for message in case["turns"]:
         reply = service.ask(thread, user, message)
@@ -95,8 +96,12 @@ def main() -> None:
 
     text = (config.EVALS_DIR / "dev_cases.yaml").read_text(encoding="utf-8")
     cases = [case for case in yaml.safe_load(text) if case["id"] in args.cases]
+    tracing = open_tracing("check_graph")
     with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(lambda case: run_case(case, Path(folder), args.provider), cases))
+        results = list(
+            pool.map(lambda case: run_case(case, Path(folder), args.provider, tracing), cases)
+        )
+    tracing.flush()
 
     turns = [turn for result in results for turn in result["turns"]]
     output = json.dumps(results, ensure_ascii=False, indent=2)

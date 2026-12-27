@@ -73,8 +73,8 @@ flowchart TB
 
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
     classDef planned fill:#f2f2f2,stroke:#888,stroke-dasharray:5 4,color:#444
-    class router,chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite done
-    class qwen,langsmith planned
+    class router,chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite,langsmith done
+    class qwen planned
 ```
 
 Notes:
@@ -141,7 +141,7 @@ sequenceDiagram
 | Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
 | Tools | `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket` | `src/tools/` | done (Steps 3c, 8) |
 | SQLite | tickets and graph checkpoints | `data/*.db`, not in Git | done (Step 8) |
-| LangSmith | traces of every run, secrets redacted | settings in `src/config.py` | planned (Step 17) |
+| LangSmith | traces of every run, secrets redacted ([langsmith.md](langsmith.md)) | `src/tracing.py` | done (Step 17) |
 | Ingestion | chunk, hash, embed, sync | `scripts/ingest.py`, `src/retrieval/` | done (Steps 2–3b) |
 
 ## 5. Limits per user turn (from CLAUDE.md)

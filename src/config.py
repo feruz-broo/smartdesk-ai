@@ -188,6 +188,12 @@ BREAKER_PAUSE_SECONDS = 60.0
 CACHE_SECONDS = 3600.0  # so an edited document reaches everybody within an hour
 CACHE_MAX_ANSWERS = 200
 
+# LangSmith traces (Step 17, src/tracing.py, docs/langsmith.md). Off unless LANGSMITH_TRACING=true.
+# Checked 2026-12-27 (langchain.com/pricing): the free plan has 5,000 traces a month.
+LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"
+LANGSMITH_SAMPLE_RATE = 1.0  # part of the questions that is recorded; 1.0 = all of them
+LANGSMITH_TIMEOUT_MS = (3_000, 10_000)  # connect, read; sending never makes the user wait
+
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
 CHECKPOINT_DB = ROOT / "data" / "checkpoints.db"
 TICKETS_DB = ROOT / "data" / "tickets.db"
@@ -254,6 +260,9 @@ class Secrets(BaseSettings):
     qwen_base_url: str = ""  # our llama-server, for example https://.../v1
     qwen_api_key: SecretStr = SecretStr("")
     vast_api_key: SecretStr = SecretStr("")
+    langsmith_api_key: SecretStr = SecretStr("")
+    langsmith_tracing: bool = False
+    langsmith_project: str = "smartdesk-ai"
     # Not a secret, but also read from .env: use only this model (experiments, Step 20).
     provider_override: Literal["", "deepseek", "qwen"] = ""
 
