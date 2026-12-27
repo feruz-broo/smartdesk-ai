@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-27
-**Current stage:** Week 3 started: Steps 12, 14, 17 and most of 23 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written and frozen (LangSmith upload not done)
-**Next action:** Step 18 (Streamlit online) or 19b (dataset in LangSmith). Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
+**Current stage:** Week 3 started: Steps 12, 14, 17 and most of 23 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written, frozen and uploaded to LangSmith (student review 19c open)
+**Next action:** Step 18 (Streamlit online), or the DeepSeek part of Step 20 (paid, needs approval); student: 19c, review the cases. Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
 **Spent so far:** about $0.25 (DeepSeek: one question, the graph check, the user stories and router checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
@@ -80,7 +80,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [ ] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
   - [x] 19a. 10 dev + 40 held-out cases in `evals/` (mix from the plan), held-out frozen by fingerprint + test, committed before any tuning
   - [x] 19a+. 20 more dev cases (DEV-11 ... DEV-30), added after 6c and 2b; now 30 dev + 40 held-out, held-out unchanged
-  - [ ] 19b. Upload as a LangSmith dataset
+  - [x] 19b. Two LangSmith datasets, `smartdesk-ai-dev` (30) and `smartdesk-ai-heldout` (40), read back and equal to `evals/` (`scripts/upload_dataset.py`, `src/eval_dataset.py`, 7 tests)
   - [ ] 19c. Student review of the cases
 - [ ] 20. Experiments: RAG, routing, reliability, traffic
 - [ ] 21. Cost calculations
@@ -172,3 +172,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-26 | Step 12c: deployment scripts, GPU search hides cards that cannot run our image, cost estimate corrected | Step 13 (with approval); BM25 and chunk size re-check, tag `v0.2` |
 | 2026-12-26 | Step 14: model router, fallback for every call, pause after errors, secrets are not sent | Step 23 or 17; BM25 and chunk size re-check, tag `v0.2` |
 | 2026-12-26 | No repeated advice after "That did not work", error codes are always searched; English stories 48 of 48 | Step 23 or 17; BM25 and chunk size re-check, tag `v0.2` |
+| 2026-12-27 | Step 17: LangSmith traces; Step 19b: evaluation cases uploaded as two LangSmith datasets | Step 18 or the DeepSeek part of Step 20 |

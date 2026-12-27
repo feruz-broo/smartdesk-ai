@@ -71,6 +71,7 @@ Target layout (create folders as each step needs them):
 - Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
+- Compare the evaluation cases with their copy in LangSmith (free, changes nothing; `--upload` copies them there): `python scripts/upload_dataset.py`
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`
 - Qwen server (`docs/deployment.md`): `python deploy/vast.py rent OFFER_ID [--hours 4]` (PAID, asks for "yes") → `start [--variant UD-Q5_K_M] [--public]` → `tunnel` → `status` → `destroy` (stops the payment; always run it after work)
