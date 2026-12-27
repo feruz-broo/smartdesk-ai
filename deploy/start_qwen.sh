@@ -58,6 +58,9 @@ start_server() {
   # --host 127.0.0.1: nobody can reach the server from outside without a tunnel.
   # -ot ...=CPU and lazy mode: the n-gram table stays on the disk, not on the GPU.
   # -np 1: one request at a time (llama.cpp issue #34920).
+  # QWEN_CPU_MOE > 0 (Step 15): the experts of the first N layers stay in the normal memory.
+  local began=$SECONDS extra=()
+  [ "$QWEN_CPU_MOE" -gt 0 ] && extra=(--n-cpu-moe "$QWEN_CPU_MOE")
   export LLAMA_API_KEY="$QWEN_API_KEY"
   export LD_LIBRARY_PATH="/usr/local/nvidia/lib64:/usr/local/nvidia/lib:${LD_LIBRARY_PATH:-}"
   nohup "$LLAMA_SERVER" \
@@ -65,14 +68,18 @@ start_server() {
     --alias "$QWEN_MODEL" --host 127.0.0.1 --port 8080 --no-ui \
     -ngl 999 -c "$QWEN_CONTEXT" -np 1 \
     --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
-    --reasoning off >"$LOG" 2>&1 &
+    --reasoning off "${extra[@]}" >"$LOG" 2>&1 &
   local pid=$!
   echo "$pid" >"$HOME_DIR/llama-server.pid"
   say "loading the model"
-  for _ in $(seq "${WAIT_STEPS:-120}"); do
-    curl -fs -m 5 -o /dev/null "$URL/health" && return
+  for _ in $(seq "${WAIT_STEPS:-600}"); do
+    if curl -fs -m 5 -o /dev/null "$URL/health"; then
+      echo $((SECONDS - began)) >"$HOME_DIR/load_seconds"
+      say "loaded in $((SECONDS - began)) s"
+      return
+    fi
     kill -0 "$pid" 2>/dev/null || break
-    sleep 5
+    sleep 1
   done
   tail -20 "$LOG"
   fail "the server did not start"

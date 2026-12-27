@@ -213,12 +213,12 @@ def machine(tmp_path, monkeypatch):
         file.write_text(f"#!/usr/bin/env bash\n{body}\n", encoding="utf-8", newline="\n")
         file.chmod(0o755)
 
-    def run(**env):
+    def run(cpu_moe=0, **env):
         (tmp_path / "up").unlink(missing_ok=True)
         before = (
             'export PATH="$PWD/bin:$PATH" HOME_DIR=. LLAMA_SERVER=llama-server WAIT_STEPS=2000\n'
         )
-        script = before + vast.start_input("UD-Q4_K_M", public=False)
+        script = before + vast.start_input("UD-Q4_K_M", False, cpu_moe)
         return subprocess.run(
             [BASH, "-s"],
             input=script.encode(),
@@ -242,6 +242,7 @@ def test_server_script_from_empty_machine_to_ready(machine):
     assert args[args.index("--host") + 1] == "127.0.0.1"  # closed from outside
     assert "per_layer_token_embd=CPU" in args and config.QWEN_MODEL in args
     assert KEY not in args and KEY not in text
+    assert "--n-cpu-moe" not in args and "loaded in" in text
     downloads = (machine.folder / "downloads.txt").read_text(encoding="utf-8").splitlines()
     assert len(downloads) == 2 and all(config.QWEN_GGUF_REVISION in url for url in downloads)
 
@@ -261,6 +262,12 @@ def test_server_script_stops_on_problems(machine, env, problem):
     done = machine(**env)
     text = done.stdout.decode()
     assert done.returncode != 0 and problem in text and "READY" not in text
+
+
+def test_experts_on_the_cpu_only_on_request(machine):
+    assert machine(cpu_moe=10).returncode == 0
+    args = (machine.folder / "args.txt").read_text(encoding="utf-8").split("\n")
+    assert args[args.index("--n-cpu-moe") + 1] == "10"
 
 
 def test_server_script_deletes_a_damaged_file(machine, monkeypatch):

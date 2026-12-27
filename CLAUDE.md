@@ -79,6 +79,7 @@ Target layout (create folders as each step needs them):
 - Redraw the graph diagram after changing `src/graph/`: `python scripts/export_graph.py` (free)
 - Rerank scores of the dev cases, to check `EVIDENCE_MIN_SCORE` (30 rerank requests): `python scripts/eval_evidence.py [--csv evals/results/evidence_dev.csv]`
 - Qwen server (`docs/deployment.md`): `python deploy/vast.py rent OFFER_ID [--hours 4]` (PAID, asks for "yes") → `start [--variant UD-Q5_K_M] [--public]` → `tunnel` → `status` → `destroy` (stops the payment; always run it after work)
+- Benchmark of Qwen variants (`docs/benchmark.md`, order of work: `docs/rental_plan.md`): `python scripts/bench_qwen.py run` on an already rented server (GPU time) → `destroy` → `judge --max-usd 0.05` (PAID, 1–2 cents) → `report`; `run --local NAME` = a server on this computer
 - Live Vast.ai GPU offers that can run our image, free and read-only: `python scripts/vast_offers.py [--vram 48] [--csv docs/gpu_offers_snapshot.csv]`
 
 ## Code conventions

@@ -163,7 +163,7 @@ def ssh_command(instance: dict, *extra: str) -> list[str]:
     ]
 
 
-def start_input(variant: str, public: bool) -> str:
+def start_input(variant: str, public: bool, cpu_moe: int = 0) -> str:
     """What the server's bash reads: the settings, then deploy/start_qwen.sh."""
     key = config.get_secrets().qwen_api_key.get_secret_value()
     if len(key) < 32:
@@ -183,13 +183,14 @@ def start_input(variant: str, public: bool) -> str:
         "QWEN_CONTEXT": config.QWEN_CONTEXT_TOKENS,
         "QWEN_NEED_MIB": round(need_gb * 1024),
         "QWEN_PUBLIC": int(public),
+        "QWEN_CPU_MOE": cpu_moe,
     }
     lines = [f"{name}={shlex.quote(str(value))}" for name, value in settings.items()]
     return "\n".join(lines) + "\n" + START_SCRIPT.read_text(encoding="utf-8")
 
 
-def start(variant: str, public: bool) -> None:
-    script = start_input(variant, public)  # check the key before waiting
+def start(variant: str, public: bool, cpu_moe: int = 0) -> None:
+    script = start_input(variant, public, cpu_moe)  # check the key before waiting
     instance = wait_until_running()
     STATE_DIR.mkdir(exist_ok=True)
     print("Connecting. The first start downloads the model and takes several minutes.")
@@ -206,11 +207,14 @@ def start(variant: str, public: bool) -> None:
         print("Then keep this open in another terminal: python deploy/vast.py tunnel")
 
 
+def tunnel_command(instance: dict) -> list[str]:
+    forward = f"127.0.0.1:{config.QWEN_LOCAL_PORT}:127.0.0.1:8080"
+    return ssh_command(instance, "-N", "-o", "ExitOnForwardFailure=yes", "-L", forward)
+
+
 def tunnel() -> None:
     print("Tunnel is open while this runs. Ctrl+C closes it; the server keeps running and costing.")
-    forward = f"127.0.0.1:{config.QWEN_LOCAL_PORT}:127.0.0.1:8080"
-    options = ("-N", "-o", "ExitOnForwardFailure=yes", "-L", forward)
-    subprocess.run(ssh_command(our_instance(), *options), check=False)
+    subprocess.run(tunnel_command(our_instance()), check=False)
 
 
 def cost_so_far(instance: dict) -> tuple[float, float]:
@@ -267,6 +271,7 @@ def main() -> None:
     command = commands.add_parser("start", help="download the model and start the server")
     command.add_argument("--variant", choices=config.QWEN_GGUF_SHA256, default="UD-Q4_K_M")
     command.add_argument("--public", action="store_true", help="also make an https address")
+    command.add_argument("--cpu-moe", type=int, default=0, help="layers with experts on the CPU")
     for name in ("tunnel", "status", "destroy"):
         commands.add_parser(name)
     args = vars(parser.parse_args())

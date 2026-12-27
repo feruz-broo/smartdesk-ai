@@ -39,7 +39,7 @@ The goal is a short rental: everything slow or easy to get wrong is prepared bef
 Before step 5, put `QWEN_BASE_URL=http://localhost:8080/v1` into `.env`.
 
 `start` can be repeated: finished files are not downloaded again. `start --variant UD-Q5_K_M` switches to the more accurate
-variant (Step 15). `start --public` also makes a temporary `https://` address through Cloudflare, needed when the app
+variant (Step 15), `--cpu-moe N` keeps the experts of the first N layers in the normal memory. `start --public` also makes a temporary `https://` address through Cloudflare, needed when the app
 itself is hosted (Step 18). The address changes on every start.
 
 The app does not use Qwen yet: the router is Step 14.
