@@ -130,6 +130,7 @@ def play(
     service: ChatService, user: str, messages: list[str], tickets: Path, rankings: dict
 ) -> dict:
     thread, key, approved, turns = new_id(), None, False, []
+    tokens = {"prompt_tokens": 0, "completion_tokens": 0}
     for message in messages:
         start = time.perf_counter()
         if key and (YES_RE.match(message) or NO_RE.match(message)):
@@ -138,6 +139,8 @@ def play(
             approved = approved or (yes and not reply.error)
         else:
             reply = service.ask(thread, user, message)
+            used = service.graph.get_state(run_config(thread)).values["token_usage"]
+            tokens = {name: tokens[name] + used[name] for name in tokens}
         seconds = time.perf_counter() - start
         key = reply.idempotency_key or key
         turns.append(
@@ -165,6 +168,7 @@ def play(
         "approved": approved,
         "tickets_created": count_tickets(tickets) - len(SEED_TICKETS),
         "cost_usd": sum(turn["cost_usd"] for turn in turns),
+        "tokens": tokens,
     }
 
 

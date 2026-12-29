@@ -164,19 +164,11 @@ one and keeps it. Measured on 2026-12-27 on the student's computer, the same que
 | before, dense search, 5 times | 3.53, 2.18, 2.29, 2.32, 1.93 |
 | after, hybrid search, 6 times | 3.02 (first, opens the connection), 0.61, 0.60, 0.52, 0.51, 0.56 |
 
-## Traffic forecast (preliminary)
+## Traffic forecast
 
-`python scripts/forecast_costs.py --api-usd 0.00049`: the average of 34 messages of the dev cases, upper bound at peak price.
+`python scripts/cost_report.py --monthly`, explained in [costs.md](costs.md).
 
-| Questions a month | DeepSeek API | GPU always on | GPU 8 h x 22 days + API |
-|---|---|---|---|
-| 100 | $0.05 | $205.13 | $49.47 |
-| 1,000 | $0.49 | $205.13 | $49.55 |
-| 10,000 | $4.90 | $205.13 | $50.44 |
-
-At this price the rented GPU is never cheaper for a small company: it would need hundreds of thousands of questions a month.
-Assumptions: $0.281 an hour (the price we paid), the GPU is fast enough, 20% of the questions
-come outside office hours and go to DeepSeek; the daily start of the server and Pinecone are not included.
+One answer costs about $0.0005 with DeepSeek. A GPU that is always on costs about $205 a month for any number of questions.
 
 ## Commands
 

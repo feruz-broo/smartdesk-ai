@@ -10,9 +10,7 @@ from langsmith import Client
 from langsmith.schemas import Example
 
 from scripts.exam_report import agreement, table, write_sheet
-from scripts.forecast_costs import break_even, monthly
 from scripts.run_exam import Exam, save
-from src import config
 from src.eval_cases import load_cases
 from src.eval_dataset import to_example
 from src.exam import (
@@ -249,12 +247,8 @@ def test_money_limit(world):
     assert "limit" in next(r["problem"] for r in exam.records if r["problem"])
 
 
-# ---- forecast ---------------------------------------------------------------
-
-
-def test_forecast(monkeypatch):
-    monkeypatch.setattr(config, "FORECAST_OUTSIDE_OFFICE", 0.5)
-    first = monthly(0.001, 0.5)[0]
-    assert first["api"] == pytest.approx(0.1)
-    assert first["gpu_always"] == 365 and first["gpu_office"] == pytest.approx(88.05)
-    assert break_even(0.001, 365) == 365_000
+def test_tokens_of_all_messages_are_counted(world):
+    world.scores = [0.9, 0.9]
+    result = play(world, "How do I fix VPN error 403?", "And on my phone?")
+    assert len(world.calls) == 4  # two messages, each: intent and answer
+    assert result["tokens"] == {"prompt_tokens": 400, "completion_tokens": 40}

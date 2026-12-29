@@ -5,7 +5,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 **Last updated:** 2026-12-29
 **Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
 **Next action:** In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam. Then the second GPU rental for 20d, 18d and the video, only after the student's yes (`docs/rental_plan.md`)
-**Spent so far:** about $1.05 (DeepSeek $0.44, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Spent so far:** about $1.04 (DeepSeek $0.43, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -96,9 +96,11 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 20b. Trial on 6 dev cases, then all 30 in three search variants, two fixes, all 30 again: the app is right in 18 of 19 answerable cases, tickets and isolation 100% (`docs/evaluation.md`, 2026-12-29)
   - [ ] 20c. Final exam on the 40 held-out cases (January: rerank limit)
   - [x] 20d. Qwen / DeepSeek / router on the 30 dev cases, 2026-12-29: 18, 18 and 19 of 19 right; Qwen misunderstood the user in 2 of 26, so small jobs stay with DeepSeek (`docs/evaluation.md`)
-  - [x] 20e. Reliability with fakes; preliminary traffic forecast (`scripts/forecast_costs.py`)
+  - [x] 20e. Reliability with fakes; traffic forecast (`scripts/cost_report.py`, `docs/costs.md`)
   - [x] 20f. Search connection is reused: about 2.2 s → 0.55 s per search
 - [ ] 21. Cost calculations
+  - [x] 21a. Spending, cost per right answer, GPU against API, break-even (`docs/costs.md`, `scripts/cost_report.py`)
+  - [ ] 21b. 20% cheaper per right answer: 3 instead of 5 search results, rules written, run waits for approval (PAID, up to 10 cents)
 - [ ] 22. Results compared with targets
 - [ ] 23. Tests and GitHub Actions
   - [x] 23a. Unit tests with fakes (349), including the Streamlit app and simulated outages

@@ -237,6 +237,13 @@ BENCH_SETUPS = {
 }
 BENCH_ROUNDS = 3  # every prompt three times
 BENCH_TIMEOUT_SECONDS = 180.0  # longer than in the bot: a slow answer is a result, not an error
+
+# Costs (Step 21, scripts/cost_report.py, docs/costs.md). Measured on the 34 messages of the 30
+# dev cases on 2026-12-29, DeepSeek at the peak price.
+COST_PER_QUESTION_USD = 0.00049  # DeepSeek does everything
+COST_PER_QUESTION_WITH_QWEN_USD = 0.00013  # what DeepSeek still costs if Qwen writes the answers
+QWEN_SECONDS_PER_QUESTION = 2.3  # 77 s for the 34 messages, the server is never idle
+EXAM_RIGHT_SHARE = 18 / 19
 FORECAST_OUTSIDE_OFFICE = 0.2  # questions asked when the office GPU is off; a guess
 
 # Local SQLite files (Steps 8-9), created on first use, never in Git.
