@@ -262,7 +262,9 @@ QWEN_MAX_TOKENS = 800
 QWEN_TIMEOUT_SECONDS = 30.0
 QWEN_CONNECT_TIMEOUT_SECONDS = 5.0  # a switched-off server is noticed quickly
 QWEN_MAX_RETRIES = 0
-QWEN_GPU_USD_PER_HOUR = 0.428  # RTX A6000 48 GB on 2026-12-26; set the real price when renting
+QWEN_GPU_USD_PER_HOUR = (
+    0.281  # Quadro RTX 8000 48 GB, rented 2026-12-29; change it for another card
+)
 VAST_SEARCH_URL = "https://console.vast.ai/api/v0/bundles/"  # public offer search, no key
 VAST_API_URL = "https://console.vast.ai/api"  # renting and deleting, needs VAST_API_KEY
 VAST_TIMEOUT_SECONDS = 30.0

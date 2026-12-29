@@ -1,8 +1,9 @@
 # Research note: quantization and inference (Step 16)
 
-Written 2026-12-27 from the sources at the end. **We have not run Qwen yet.** Every number is marked:
+Written 2026-12-27 from the sources at the end. **Written before our first run of Qwen**; our measurements are in
+[benchmark.md](benchmark.md). Every number is marked:
 **[source]** published by others, **[file]** read from the header of the real model file, **[calc]** our arithmetic,
-**[ours]** measured in this project. Our own benchmark is Step 15 and is not done.
+**[ours]** measured in this project. Our own benchmark is Step 15.
 
 ## Short version
 
@@ -136,7 +137,7 @@ A less accurate model can also cost more per solved question: wrong answers lead
 | KV cache | context × parallel requests × cache precision; **not** with weight bits | 0.31 GiB [calc] |
 | State of the linear-attention layers | parallel requests; **not** with context | about 0.06 GiB [calc] |
 | Runtime buffers | batch size, backend, some settings | 1–2 GiB, a guess |
-| **Total** | | **about 24 GiB, not measured** |
+| **Total** | | **about 24 GiB; measured 2026-12-29: 22.0 GiB** [ours] |
 
 The KV cache keeps the keys and values of earlier tokens, so that they are not calculated again. It is unusually small here: only 10 of 40
 layers use full attention, so a token takes 20 KiB. At the maximum context of about 1 million tokens it would still be 20 GiB, almost

@@ -184,7 +184,7 @@ PROGRAMS = {
     # Downloads write the file name into the file; the server answers like llama-server.
     "curl": r"""args="$*"; out=""; auth=""
     while [ $# -gt 0 ]; do
-      case "$1" in -o) out="$2"; shift;; -H) auth=$(cat "${2#@}"); shift;; esac
+      case "$1" in -o) out="$2"; shift;; -H) [ "${2#@}" != "$2" ] && auth=$(cat "${2#@}"); shift;; esac
       url="$1"; shift
     done
     case "$url" in
@@ -242,7 +242,7 @@ def test_server_script_from_empty_machine_to_ready(machine):
     assert args[args.index("--host") + 1] == "127.0.0.1"  # closed from outside
     assert "per_layer_token_embd=CPU" in args and config.QWEN_MODEL in args
     assert KEY not in args and KEY not in text
-    assert "--n-cpu-moe" not in args and "loaded in" in text
+    assert "--n-cpu-moe" not in args and "loaded in" in text and "first answer in" in text
     downloads = (machine.folder / "downloads.txt").read_text(encoding="utf-8").splitlines()
     assert len(downloads) == 2 and all(config.QWEN_GGUF_REVISION in url for url in downloads)
 
@@ -275,3 +275,15 @@ def test_server_script_deletes_a_damaged_file(machine, monkeypatch):
     done = machine()
     assert done.returncode != 0 and b"wrong checksum" in done.stdout
     assert list((machine.folder / "models").iterdir()) == []
+
+
+def test_ssh_options_have_no_quotes():
+    """ssh on Windows refuses a quoted path: 'invalid quotes' (first rental, 2026-12-29)."""
+    command = vast.ssh_command({"ssh_port": 1, "ssh_host": "host"})
+    assert not any('"' in part for part in command)
+
+
+def test_server_finds_its_own_libraries():
+    """They are next to llama-server; SSH does not have the path (first rental, 2026-12-29)."""
+    script = vast.START_SCRIPT.read_text(encoding="utf-8")
+    assert 'LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER"):' in script

@@ -1,0 +1,151 @@
+[
+  {
+    "id": "DEV-23",
+    "expected_intent": "knowledge",
+    "expected_action": "answer",
+    "turns": [
+      {
+        "message": "I want to use my personal Android tablet at the office.",
+        "intent": "knowledge",
+        "query": "I want to use my personal Android tablet at the office.",
+        "rewritten_query": "personal Android tablet office Wi-Fi",
+        "chunks": [
+          "KB-WIFI-002#000",
+          "KB-WIFI-004#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-003#000",
+          "KB-VPN-003#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "To use your personal Android tablet at the office, register it first:\n\n1. Make sure it has a screen lock (PIN, password or biometrics), still receives security updates, and is not rooted [KB-WIFI-004#000].\n2. Open `devices.kestrel.example` on the tablet using KR-Guest or mobile data [KB-WIFI-004#000].\n3. Sign in with your company email address and password and approve the MFA prompt [KB-WIFI-004#000].\n4. Accept the terms and give the device a name [KB-WIFI-004#000].\n5. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that personal devices are never allowed on KR-Corp [KB-WIFI-002#000]. You can have up to 2 personal devices, and registration lasts 12 months [KB-WIFI-004#000]. KR-Devices gives internet access and company email in the mobile mail app, but not file shares or the VPN [KB-WIFI-004#000].\n\nWould you like me to create a support ticket to help with the registration?",
+        "citations": [
+          "KB-WIFI-004#000",
+          "KB-WIFI-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3067,
+          "completion_tokens": 294
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.17,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 413,
+            "completion_tokens": 46,
+            "cost_usd": 0.000103836
+          },
+          {
+            "job": "rewrite",
+            "provider": "deepseek",
+            "reason": "small job (rewrite)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.57,
+            "prompt_tokens_estimate": 134,
+            "prompt_tokens": 122,
+            "completion_tokens": 6,
+            "cost_usd": 4.3799999999999994e-05
+          },
+          {
+            "job": "answer",
+            "provider": "qwen",
+            "reason": "routine question",
+            "fallback": false,
+            "status": "unavailable",
+            "seconds": 4.12,
+            "prompt_tokens_estimate": 2634,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_usd": 0.0
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "fallback: qwen failed (unavailable)",
+            "fallback": true,
+            "status": "ok",
+            "seconds": 2.11,
+            "prompt_tokens_estimate": 2634,
+            "prompt_tokens": 2532,
+            "completion_tokens": 242,
+            "cost_usd": 0.001012368
+          }
+        ],
+        "cost_usd": 0.001160004,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0
+      },
+      {
+        "message": "How do I register it?",
+        "intent": "knowledge",
+        "query": "How do I register my personal Android tablet to use it at the office?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-004#000",
+          "KB-WIFI-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-003#000",
+          "KB-PWD-002#000"
+        ],
+        "answer": "The registration steps were already covered in the earlier answer, so there is nothing new I can add from the sources I checked [KB-WIFI-004#000].\n\nWould you like me to create a support ticket to help with the registration?",
+        "citations": [
+          "KB-WIFI-004#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 2897,
+          "completion_tokens": 87
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.59,
+            "prompt_tokens_estimate": 573,
+            "prompt_tokens": 549,
+            "completion_tokens": 39,
+            "cost_usd": 9.860399999999999e-05
+          },
+          {
+            "job": "answer",
+            "provider": "qwen",
+            "reason": "routine question",
+            "fallback": false,
+            "status": "unavailable",
+            "seconds": 4.1,
+            "prompt_tokens_estimate": 2442,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_usd": 0.0
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "fallback: qwen failed (unavailable)",
+            "fallback": true,
+            "status": "ok",
+            "seconds": 0.91,
+            "prompt_tokens_estimate": 2442,
+            "prompt_tokens": 2348,
+            "completion_tokens": 48,
+            "cost_usd": 0.0004985759999999999
+          }
+        ],
+        "cost_usd": 0.0005971799999999999,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0
+      }
+    ]
+  }
+]

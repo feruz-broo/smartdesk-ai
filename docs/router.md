@@ -4,7 +4,8 @@ Decides which model gets each call: Qwen or DeepSeek. Simple rules, no extra mod
 decision has a reason. Code: `src/router.py` (rules), `src/privacy.py` (secrets), `src/graph/nodes.py` (`quick_reply`,
 `router`, `ask_llm`). Settings: `src/config.py`.
 
-**Not tried with a real Qwen server yet** (Step 13). Tested with fakes: `tests/test_router.py`, `tests/test_qwen.py`.
+Tried with a real Qwen server on 2026-12-29 (Step 13): routine answers went to Qwen, small jobs to DeepSeek; with the tunnel closed DeepSeek
+answered instead (`evals/results/router_two_models.json`, `router_tunnel_closed.json`). Fakes: `tests/test_router.py`, `tests/test_qwen.py`.
 
 Checked with the real DeepSeek on 2026-12-26 (`evals/results/router_qwen_down.json`): Qwen had an address where nothing
 answers. DEV-02 was routed to Qwen, failed after 4.1 s, and DeepSeek gave the right answer in 1.0 s. DEV-26 (a ticket)

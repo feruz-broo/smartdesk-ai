@@ -1,7 +1,35 @@
 # Benchmark of Qwen variants (Step 15)
 
-**Status, 2026-12-27: the program is ready and tested with fakes. Nothing is measured yet: no server was rented.**
-The rules below were written before the first run. Numbers will be in `evals/quant_benchmark.csv`.
+**Status, 2026-12-29: all three setups are measured on one rented card. The answers are not judged yet, so the final choice is open.**
+The rules below were written before the first run. All numbers: `evals/quant_benchmark.csv`, raw data: `evals/results/bench_*.json`.
+
+## Results, 2026-12-29
+
+Quadro RTX 8000 48 GB, $0.281 per hour, llama.cpp v1.2.0 CUDA, 60 requests per setup.
+
+| | `q4` | `q5` | `q4-cpu10` |
+|---|---|---|---|
+| File, GB | 35.18 | 42.38 | 35.18 |
+| Peak GPU memory, GiB | 22.0 | 25.0 | 17.8 |
+| Peak RAM, GB (without the mapped file) | 23.6 (4.6) | 26.9 (4.5) | 32.8 (4.6) |
+| Time to first token p50 / p95, s | 1.6 / 2.1 | 1.7 / 2.2 | 5.5 / 7.6 |
+| Whole answer p50 / p95, s | 2.5 / 6.4 | 2.5 / 6.9 | 7.4 / 13.6 |
+| Tokens per second | 78 | 80 | 49 |
+| First request of a new process, s | 7.7 | 8.1 | 15.8 |
+| Valid JSON | 100% | 100% | 100% |
+| Right by code (9 prompts) | 8 | 7 | 7 |
+| Answers with a valid citation / invented citations | 100% / 0 | 100% / 0 | 100% / 0 |
+| Answers right (11, by the judge) | not done | not done | not done |
+
+- **Q5 is not slower than Q4**, it only needs 3 GiB more GPU memory. Q4 is ahead by one prompt, which can be chance.
+- **Moving the experts of 10 layers to the normal memory** saves 4.3 GiB and makes a whole answer about 3 times slower. It still stays
+  below the limit of 30 s.
+- All mistakes are the ticket categories of B19 and B20, also seen in the rehearsal. Both can be argued; the expected answers were not changed.
+- Every setup gave the same text in all three rounds, so three rounds measure speed, not quality: quality rests on 20 answers.
+- Q4 peaked at 22.0 GiB, less than the 25 GiB we planned with. A 24 GB card could be enough. Not tried.
+- **Cold start:** the 7.7 s above are with the model file already in the memory of the machine. Right after the download, loading took 107 s and
+  the first two answers did not come within the 30 s of the bot. These were seen by chance, not measured by the program. `start` now asks
+  one question itself, so that the user does not wait.
 
 ## What is compared
 

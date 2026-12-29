@@ -129,7 +129,7 @@ def rented(monkeypatch, tmp_path):
     server, started = StreamingServer(), []
     monkeypatch.setattr(bench_qwen, "RESULTS", tmp_path)
     monkeypatch.setattr(bench_qwen, "TABLE", tmp_path / "table.csv")
-    monkeypatch.setattr(bench_qwen.vast, "start", lambda *args: started.append(args))
+    monkeypatch.setattr(bench_qwen.vast, "start", lambda *args, warm_up: started.append(args))
     monkeypatch.setattr(
         bench_qwen.vast, "our_instance", lambda: {"id": 7, "ssh_port": 1, "ssh_host": "h"}
     )

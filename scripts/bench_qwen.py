@@ -134,7 +134,8 @@ def run_rented(names: list[str], rounds: int) -> None:
             print(f"{name}: already measured, skipped ({result_file(name).name})")
             continue
         variant, cpu_moe = config.BENCH_SETUPS[name]
-        vast.start(variant, False, cpu_moe)  # a new server process: the first request is cold
+        # A new server process without a warm-up question: the first request is cold.
+        vast.start(variant, False, cpu_moe, warm_up=False)
         instance = vast.our_instance()
         with subprocess.Popen(vast.tunnel_command(instance), stdin=subprocess.DEVNULL) as tunnel:
             try:

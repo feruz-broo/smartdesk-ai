@@ -1,7 +1,7 @@
 # Qwen server: rent, start, delete
 
-Step 12c. **Not tried on a real server yet**: everything here was tested only on fakes (`tests/test_deploy.py`).
-The first real run is Step 13.
+Step 12c. **Used for a real rental on 2026-12-29** (Step 13): Quadro RTX 8000 48 GB, server 68697512, 40 minutes, $0.39 with the downloads.
+The results are at the end.
 
 The goal is a short rental: everything slow or easy to get wrong is prepared before the payment starts.
 
@@ -30,7 +30,7 @@ The goal is a short rental: everything slow or easy to get wrong is prepared bef
 |---|---|---|---|
 | 1 | `python scripts/vast_offers.py --vram 48` | list of suitable cards with the real price | no |
 | 2 | `python deploy/vast.py rent OFFER_ID` | shows the price, rents only after a typed `yes` | **starts** |
-| 3 | `python deploy/vast.py start` | downloads the model, checks it, starts the server, checks the key | runs |
+| 3 | `python deploy/vast.py start` | downloads the model, checks it, starts the server, checks the key, asks one question to warm up | runs |
 | 4 | `python deploy/vast.py tunnel` | connects this computer to the server; keep the window open | runs |
 | 5 | `python scripts/check_provider.py` | is Qwen reachable (second window) | runs |
 | 6 | `python deploy/vast.py status` | hours and cost so far | runs |
@@ -42,7 +42,6 @@ Before step 5, put `QWEN_BASE_URL=http://localhost:8080/v1` into `.env`.
 variant (Step 15), `--cpu-moe N` keeps the experts of the first N layers in the normal memory. `start --public` also makes a temporary `https://` address through Cloudflare, needed when the app
 itself is hosted (Step 18). The address changes on every start.
 
-The app does not use Qwen yet: the router is Step 14.
 
 ## What protects the money
 
@@ -60,13 +59,31 @@ The app does not use Qwen yet: the router is Step 14.
 - The owner of the rented machine could in theory see what runs on it. We send only synthetic data.
 - Versions are fixed: the llama.cpp image by digest, the model by revision and SHA-256, cloudflared by SHA-256.
 
-## To check in Step 13
+## The first rental, 2026-12-29 (Step 13)
 
-- Does Vast.ai accept an image given by digest?
-- Does the self-delete timer work?
-- Real GPU memory (`nvidia-smi`). The need of about 25 GiB for Q4_K_M is a calculation.
-- Is thinking off, and how long do the download and the loading take?
-- Does the HTTPS address work?
+| Fact | Value |
+|---|---|
+| Server | Vast.ai 68697512, Michigan, Quadro RTX 8000 48 GB, driver 615.71.10, Xeon Gold 6244, 100 GB disk |
+| Price | $0.281 per hour; 0.66 h; $0.39 taken from the account, with 78 GB of downloads |
+| From `rent` to the first `READY` | 11 minutes, with two errors on the way; the 35 GB of Q4 took about 6 minutes |
+| Settings | those of `deploy/start_qwen.sh`: context 16,384, one request at a time, thinking off |
+| GPU memory, `UD-Q4_K_M` | 22.0 GiB at the peak (we had calculated 25) |
+| Without the key / with the key | 401 / 200, through the tunnel and through the HTTPS address |
+| Teardown | `destroy`: the account has 0 servers |
+
+**Checked with the bot:** 6 dev cases with Qwen only (`evals/results/graph_check_qwen_vast.json`; DEV-08 timed out there because the server was
+cold, and passed when repeated), both models with the router (`router_two_models.json`), and the closed tunnel: DeepSeek answered
+instead after about 4 s (`router_tunnel_closed.json`).
+
+**Two mistakes that the fakes did not show, both fixed:**
+
+1. `ssh` on Windows refuses a quoted path in `UserKnownHostsFile`.
+2. In an SSH session `llama-server` does not find its libraries in `/app`; the script now adds the folder.
+
+**Good to know:** a new HTTPS address may be unknown to the DNS of the home internet for some minutes. It worked from the server and with another
+DNS. Whether Streamlit Cloud reaches it at once is not tested.
+
+**Not seen:** the self-delete timer was running on the server, but we deleted the server earlier, so its work is not proven.
 
 ## Sources (read 2026-12-26)
 
