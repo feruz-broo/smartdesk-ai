@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-27
-**Current stage:** Week 3 started: Steps 12, 14, 17 and most of 23 done (Step 13 postponed: no money for the GPU yet); from Week 2 the search re-check and tag `v0.2` are open; Step 19 cases written, frozen and uploaded to LangSmith (student review 19c open)
-**Next action:** the DeepSeek part of Step 20 (paid, needs approval); student: 19c, review the cases. Postponed by the student: Step 13, renting a GPU (`docs/deployment.md`). Still open from Week 2: Re-check BM25 weight and chunk size on the 30 dev cases; then tag `v0.2`.
+**Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
+**Next action:** Step 20b, a paid trial on 6 dev cases (needs approval). In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam, the second GPU rental (20d and 18d)
 **Spent so far:** about $0.25 (DeepSeek: one question, the graph check, the user stories and router checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
 
 ## Step 0: Preparation
