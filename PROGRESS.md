@@ -2,10 +2,10 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-29
 **Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
 **Next action:** Step 20b, a paid trial on 6 dev cases (needs approval). In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam, the second GPU rental (20d and 18d)
-**Spent so far:** about $0.25 (DeepSeek: one question, the graph check, the user stories and router checks; Pinecone free tier; see `docs/cost_ledger.csv`) (planning budget about $25, instructor approval pending)
+**Spent so far:** about $0.65 (DeepSeek $0.26, Vast.ai $0.39, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -19,7 +19,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [ ] Accounts and keys: Pinecone, DeepSeek, LangSmith, Vast.ai
 - [x] `docs/cost_ledger.csv` (no spending recorded yet)
 - [x] `docs/ai_use_log.md`
-- [ ] Budget approved by the instructor
+- [x] Budget approved by the instructor
 
 ## Week 1: Foundation (`v0.1`)
 
