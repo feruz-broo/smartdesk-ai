@@ -57,7 +57,8 @@ gone. The page says so. The assignment allows a clearly labeled resettable demo.
   a ticket draft. The student answered the question under the draft, pressed Approve and got ticket `T-000001`.
 - The real site with Qwen, 2026-12-29: the student added the two lines. LangSmith shows 4 answers by Qwen in 2.8 to 6.9 s, small jobs by
   DeepSeek, one ticket rejected and one approved.
-- **Not done yet on the real site:** the limits; DeepSeek taking over after the Qwen server is gone.
+- After the server was deleted the site still had its address: Qwen failed after 0.3 s, DeepSeek answered the same question, 3.5 s in all.
+- **Not done yet on the real site:** the limits.
 
 Docs used (2026-12-27): [deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy),
 [secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),

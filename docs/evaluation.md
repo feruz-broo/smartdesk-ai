@@ -152,7 +152,7 @@ Simulated with fakes; part of the normal tests, so it is checked on every pull r
 | approval is sent twice | one ticket | `test_approve_creates_exactly_one_ticket` |
 | a question takes too long or costs too much | stops before the next call | `test_turn_budget_stops_before_the_next_call` |
 
-With a real Qwen server: the closed tunnel (`evals/results/router_tunnel_closed.json`).
+With a real Qwen server: the closed tunnel (`evals/results/router_tunnel_closed.json`) and the site after the server was deleted ([hosting.md](hosting.md)).
 
 ## Faster search (measured)
 
