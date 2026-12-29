@@ -1,6 +1,6 @@
 # Benchmark of Qwen variants (Step 15)
 
-**Status, 2026-12-29: all three setups are measured on one rented card. The answers are not judged yet, so the final choice is open.**
+**Status, 2026-12-29: done. All three setups were measured on one rented card and judged. Choice: `UD-Q4_K_M`, fully on the GPU.**
 The rules below were written before the first run. All numbers: `evals/quant_benchmark.csv`, raw data: `evals/results/bench_*.json`.
 
 ## Results, 2026-12-29
@@ -19,7 +19,8 @@ Quadro RTX 8000 48 GB, $0.281 per hour, llama.cpp v1.2.0 CUDA, 60 requests per s
 | Valid JSON | 100% | 100% | 100% |
 | Right by code (9 prompts) | 8 | 7 | 7 |
 | Answers with a valid citation / invented citations | 100% / 0 | 100% / 0 | 100% / 0 |
-| Answers right (11, by the judge) | not done | not done | not done |
+| Answers right (11, by the judge) | 10 (91%) | 10 (91%) | 10 (91%) |
+| Answers supported by their sources | 100% | 100% | 100% |
 
 - **Q5 is not slower than Q4**, it only needs 3 GiB more GPU memory. Q4 is ahead by one prompt, which can be chance.
 - **Moving the experts of 10 layers to the normal memory** saves 4.3 GiB and makes a whole answer about 3 times slower. It still stays
@@ -65,6 +66,17 @@ same text, and no search or rerank request is needed.
 | Right (by code) | intent, ticket category, and "not found" for the question without an answer |
 | Citations | answers with at least one valid citation; number of invented ones |
 | Answers right | 11 answers of round 1, DeepSeek as judge, the rule of [evaluation.md](evaluation.md): 2/3 of the facts and nothing against them |
+
+## The choice: `q4`
+
+- All three setups pass every rule. **Q5 is right in as many answers as Q4 (10 of 11)**, and it needed two more, so Q4 stays.
+- `q4-cpu10` passes too, but on the same card it costs the same per hour and answers about 3 times slower. It would only pay off on a clearly
+  cheaper card, and when we looked (2026-12-25) a 24 GB card cost almost as much as a 48 GB one.
+- The one wrong answer is the same in all setups: B09, adding a printer by IP address. The expected fact "this method is obsolete" is not
+  in the source the model got: it follows only from the outdated document that the bot hides. So it says nothing about quantization.
+- In B09 `q4` and `q4-cpu10` began with `NOT_FOUND`, so the bot would have shown "not found"; `q5` explained the right way. One case, not a proof.
+- Claude read the Q4 and Q5 answers next to the expected facts and agrees with the judge. The student has not read them yet.
+- **Limit:** 11 answers on development questions cannot show a small difference in quality.
 
 ## How we choose
 

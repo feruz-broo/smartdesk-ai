@@ -71,11 +71,11 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 12c. Deployment script `deploy/vast.py` + `deploy/start_qwen.sh` (`docs/deployment.md`), tested on fakes only: never run on a real server
 - [x] 13. Qwen running on Vast.ai with authentication; teardown tested (2026-12-29, RTX 8000, 40 minutes, $0.39; `docs/deployment.md`)
 - [x] 14. Model router and fallback for every model call (`src/router.py`, `src/privacy.py`, `docs/router.md`), tested with fakes; with a real Qwen server only after Step 13; the choice of model per job is a guess until Step 20
-- [ ] 15. Quantization benchmark: 2 variants plus 1 optimization
+- [x] 15. Quantization benchmark: 2 variants plus 1 optimization
   - [x] 15a. Program, 20 fixed prompts and rules before the first run (`scripts/bench_qwen.py`, `evals/bench_prompts.yaml`, `docs/benchmark.md`), plan of the rental (`docs/rental_plan.md`); tested with fakes only
   - [x] Free rehearsal with the real Q4 model on the student's computer: the program works (`docs/benchmark.md`); not a result for the comparison
   - [x] 15b. Measurements on a rented server: Q4, Q5, Q4 with 10 layers of experts on the CPU (`evals/quant_benchmark.csv`)
-  - [ ] 15c. Judge the 11 answers (paid, 1–2 cents, needs approval) and choose the setup
+  - [x] 15c. Answers judged (10 of 11 right in every setup, $0.007); choice: `UD-Q4_K_M` fully on the GPU (`docs/benchmark.md`)
 - [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; own measurements only after Step 15
 - [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
 - [ ] 18. Streamlit deployed
@@ -148,6 +148,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | Rerank with `bge-reranker-v2-m3` on 20 candidates, 5 to the LLM; used in the app although our own rule said no | Free (500 requests a month, blocked above that). Dev: Recall@5 0.979 → 1.000, MRR@10 0.917 → 0.875. The rule needed both not to fall; kept because the assignment requires reranking. Details in `docs/rerank.md` |
 | 2026-12-25 | The app searches only `current` documents; the outdated list comes from `data/kb`, not from Pinecone metadata | No re-upload needed. Dev: outdated chunks in the top 5 fell 17 → 0, MRR@10 0.875 → 0.938, Recall@5 stayed 1.000. Old documents are still found by `doc_id` or `version` |
 | 2026-12-25 | Weak evidence = best rerank score below 0.25; then one LLM rewrite and one more search | Below 0.25 are 5 of 6 dev cases without an answer and 2 of 24 with one. Chosen after seeing the scores. No loop in the code, so never more than one rewrite |
+| 2026-12-29 | Qwen variant: `UD-Q4_K_M`, fully on the GPU | Q5 gave the same quality on 11 judged answers and needs 3 GiB more; experts on the CPU make answers 3 times slower on the same card |
 
 ## Work log
 
@@ -195,3 +196,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-27 | Step 15a: benchmark program and rental plan | Free rehearsal with Qwen on the student's computer; the rental only when the student says so |
 | 2026-12-27 | Rehearsal of the benchmark with the real Qwen at home (free) | Rental 1 (steps 13 and 15) only when the student says so; Step 20b paid trial waits for approval |
 | 2026-12-29 | First rental: Step 13 done, Step 15 measured, server deleted | Step 15c: judge the answers (waits for approval), then Step 20b |
+| 2026-12-29 | Step 15 finished: answers judged, `UD-Q4_K_M` chosen | Step 20b: paid trial on 6 dev cases (waits for approval) |

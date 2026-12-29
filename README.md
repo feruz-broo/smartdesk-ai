@@ -112,6 +112,6 @@ All documents, users and tickets are synthetic. The project does not connect to 
 - [Smart_desk.md](Smart_desk.md): step-by-step plan (in Russian)
 - [PROGRESS.md](PROGRESS.md): current status
 - [docs/research_quantization.md](docs/research_quantization.md): research note about quantization and inference
-- [docs/benchmark.md](docs/benchmark.md): Qwen Q4, Q5 and partial CPU offload: rules and results (answers not judged yet)
+- [docs/benchmark.md](docs/benchmark.md): Qwen Q4, Q5 and partial CPU offload: rules, results and the choice
 - [docs/deployment.md](docs/deployment.md): how to rent, start and delete the Qwen server
 - [CLAUDE.md](CLAUDE.md): rules for working on this project with Claude Code

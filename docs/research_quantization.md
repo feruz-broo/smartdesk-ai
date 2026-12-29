@@ -218,7 +218,9 @@ on a provider, stable prices.
    FlashAttention on/off is the simple reserve. Context length and KV precision are poor choices here: they can save less than 0.3 GiB.
 4. **DeepSeek remains the economical choice** for our traffic; Qwen is the self-hosted comparison and reserve.
 
-**Still to be measured in Step 15:** real GPU memory, time to first token, tokens per second, p50/p95, quality on our questions, valid JSON,
+**Result, 2026-12-29: Q4 stays**, Q5 was not better on our 11 judged answers ([benchmark.md](benchmark.md)).
+
+**Measured in Step 15:** real GPU memory, time to first token, tokens per second, p50/p95, quality on our questions, valid JSON,
 cold start. If the measurements disagree with this note, the note will be corrected.
 
 ## Sources (read 2026-12-27)
