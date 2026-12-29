@@ -144,7 +144,9 @@ def wait_until_running() -> dict:
         status = instance.get("actual_status")
         if status == "running":
             return instance
-        if status in DEAD:
+        # Vast.ai stops a machine that could not load the image; it would say "loading" for ever.
+        gave_up = instance.get("intended_status") == "stopped"
+        if status in DEAD or gave_up:
             break
         print(f"Server is {status or 'being created'}, waiting...")
         time.sleep(15)
