@@ -268,7 +268,9 @@ def grade(expected: dict, result: dict, verdict: dict | None) -> dict[str, float
             scores["correct"] = enough and not verdict["contradicts"]
             scores["all_facts"] = said == len(verdict["facts"]) and not verdict["contradicts"]
         else:
-            scores["abstained"] = verdict["declined"]
+            # The graph's own question back is a fact; the judge sometimes does not count it.
+            asked_back = result["action"] == "ask_clarification"
+            scores["abstained"] = asked_back or verdict["declined"]
         if result["citations"]:
             scores["supported"] = verdict["supported"]
     return {name: float(value) for name, value in scores.items()}

@@ -154,6 +154,13 @@ def test_refusal_is_graded_by_the_judge(world):
     assert not {"action", "correct", "recall_at_5", "supported"} & set(scores)
 
 
+def test_question_back_is_not_left_to_the_judge(world):
+    world.intent = {"intent": "clarification", "clarification": "Which code do you see?"}
+    result = play(world, "I got an error code.")
+    scores = grade(expected("ask_clarification", chunks=()), result, {**GOOD, "declined": False})
+    assert (scores["action"], scores["abstained"]) == (1, 1)
+
+
 def test_judge_sees_answer_facts_and_only_cited_sources(world):
     model = FakeJudge(GOOD)
     verdict, cost = judge(model, ["VPN?"], play(world, "VPN?"), ["a", "b", "c"])
