@@ -5,7 +5,9 @@ and replies look the same. So sending, reading and error handling are here, and
 each provider only says what is different: address, settings and price.
 """
 
+import threading
 import time
+from collections.abc import Callable
 
 from openai import OpenAI
 
@@ -26,6 +28,31 @@ BROKEN_FINISH = {
     "aborted": "unavailable",
     "content_filter": "bad_response",
 }
+
+
+def within(seconds: float, call: Callable):
+    """The result of call(), or TimeoutError after `seconds` in total.
+
+    The timeout of the `openai` package is not enough: it starts again after every byte, and a
+    busy DeepSeek sends an empty line about once a minute, for up to 10 minutes. The late call
+    ends in the background; nobody reads its answer.
+    """
+    outcome = {}
+
+    def run() -> None:
+        try:
+            outcome["value"] = call()
+        except Exception as error:  # noqa: BLE001 (raised again below, for the caller)
+            outcome["error"] = error
+
+    thread = threading.Thread(target=run, daemon=True)
+    thread.start()
+    thread.join(seconds)
+    if thread.is_alive():
+        raise TimeoutError
+    if "error" in outcome:
+        raise outcome["error"]
+    return outcome["value"]
 
 
 class OpenAIProvider:
@@ -71,9 +98,13 @@ class OpenAIProvider:
             request["response_format"] = {"type": "json_object"}
 
         client = self.client
+        limit = request["timeout"]  # a number, or httpx.Timeout with a shorter one to connect
+        allowed = getattr(limit, "read", limit)
         started = time.perf_counter()
         try:
-            response = client.chat.completions.create(**request)
+            response = within(allowed, lambda: client.chat.completions.create(**request))
+        except TimeoutError:
+            raise ProviderError(self.name, "timeout") from None
         except API_ERRORS as error:
             raise normalize_error(self.name, error) from None  # its text may repeat the request
         seconds = time.perf_counter() - started

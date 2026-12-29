@@ -1,8 +1,7 @@
 """Qwen4-35B-A3B on our own llama-server (Steps 12-13, docs/qwen_model_card.md).
 
-Written and tested before renting a GPU: tests/fake_llama_server.py plays the
-server. It has NOT run against a real server yet (Step 13). The app uses it only
-if QWEN_BASE_URL is set.
+The app uses it only if QWEN_BASE_URL is set. In the tests tests/fake_llama_server.py
+plays the server; a real one was used on 2026-12-29 (Step 13).
 """
 
 from urllib.parse import urlparse

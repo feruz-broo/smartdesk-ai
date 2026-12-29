@@ -10,7 +10,7 @@ from pinecone.errors import PineconeError
 from streamlit.testing.v1 import AppTest
 
 import src.chat
-from scripts.cloud_secrets import to_toml
+from scripts.cloud_secrets import qwen_toml, to_toml
 from src import access, config, health
 from src.chat import ChatService, best_part, source_cards
 from src.graph.build import build_graph, open_checkpointer
@@ -219,3 +219,14 @@ def test_text_for_the_secrets_field():
     assert values["DEEPSEEK_API_KEY"] == 'd"\\' and values["APP_PASSWORD"] == PASSWORD
     assert values["LANGSMITH_TRACING"] == "true"  # a real true would be ignored by Streamlit
     assert "VAST_API_KEY" not in values
+
+
+def test_two_lines_that_connect_the_site_to_qwen():
+    lines = tomllib.loads(qwen_toml("https://a.trycloudflare.com/v1", "key"))
+    assert lines == {"QWEN_BASE_URL": "https://a.trycloudflare.com/v1", "QWEN_API_KEY": "key"}
+
+
+@pytest.mark.parametrize(("url", "key"), [("http://localhost:8080/v1", "k"), ("https://a/v1", "")])
+def test_no_qwen_lines_that_cannot_work(url, key):
+    with pytest.raises(ValueError):
+        qwen_toml(url, key)

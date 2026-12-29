@@ -43,7 +43,7 @@ gone. The page says so. The assignment allows a clearly labeled resettable demo.
 - Every merge into `main` updates the app.
 - Logs, restart and settings: **Manage app** in the lower right corner (only for the owner).
 - Qwen: the site cannot use the SSH tunnel of our computer. It needs `start --public` ([deployment.md](deployment.md)) and
-  `QWEN_BASE_URL`, `QWEN_API_KEY` in Secrets. Not tried yet (Step 13).
+  `QWEN_BASE_URL`, `QWEN_API_KEY` in Secrets: `python scripts/cloud_secrets.py --qwen ADDRESS` copies both lines.
 - A new demo password: change `APP_PASSWORD` in Secrets and reboot the app.
 
 ## Checked
