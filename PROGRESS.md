@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-29
 **Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
-**Next action:** Step 20b, a paid trial on 6 dev cases (needs approval). In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam, the second GPU rental (20d and 18d)
+**Next action:** Step 20b on the dev cases (waits for DeepSeek: outage on 2026-12-29). In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam. Then the second GPU rental for 20d, 18d and the video, only after the student's yes (`docs/rental_plan.md`)
 **Spent so far:** about $0.65 (DeepSeek $0.26, Vast.ai $0.39, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
