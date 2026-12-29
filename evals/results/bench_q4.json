@@ -16,7 +16,8 @@
     "context": 16384,
     "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-v1.2.0",
     "server": 68697512,
-    "usd_per_hour": 0.281
+    "usd_per_hour": 0.281,
+    "judge_usd": 0.00393
   },
   "summary": {
     "requests": 60,
@@ -70,6 +71,16 @@
           "KB-VPN-003#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -90,6 +101,15 @@
           "KB-PWD-002#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -111,6 +131,15 @@
           "KB-EMAIL-003#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -131,6 +160,16 @@
           "KB-SW-004#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -151,6 +190,16 @@
           "KB-WIFI-002#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -172,6 +221,16 @@
           "KB-PRN-003#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -193,6 +252,15 @@
           "KB-VPN-001#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -213,6 +281,16 @@
           "KB-SW-003#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -233,6 +311,15 @@
           "KB-PRN-001#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          false
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -254,6 +341,16 @@
           "KB-PWD-003#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
@@ -275,6 +372,16 @@
           "KB-SW-001#000"
         ],
         "invalid_citations": []
+      },
+      "verdict": {
+        "facts": [
+          true,
+          true,
+          true
+        ],
+        "contradicts": false,
+        "supported": true,
+        "declined": false
       }
     },
     {
