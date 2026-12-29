@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-29
-**Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
-**Next action:** In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam. Then the second GPU rental for 20d, 18d and the video, only after the student's yes (`docs/rental_plan.md`)
+**Current stage:** Week 4. Done: Steps 0–19. Open: 20 (final exam), 21 (the 20% goal), 22, 23 (one paid test), 24, tags `v0.2` and `v1.0`
+**Next action:** branch `feat/costs` (no pull request yet): with the student's yes run 21b (rules in `docs/costs.md`, up to 10 cents) and the paid DeepSeek test of 23c (under 1 cent), then tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
 **Spent so far:** about $1.04 (DeepSeek $0.43, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
@@ -78,7 +78,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 15c. Answers judged (10 of 11 right in every setup, $0.007); choice: `UD-Q4_K_M` fully on the GPU (`docs/benchmark.md`)
 - [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; own measurements only after Step 15
 - [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
-- [ ] 18. Streamlit deployed
+- [x] 18. Streamlit deployed
   - [x] 18a. App ready for hosting: password, limits per minute and per day, source cards, service check, "resettable demo" label (`docs/hosting.md`, `tests/test_hosting.py`)
   - [x] 18b. Online on Streamlit Community Cloud: <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/>; a question and a ticket draft worked with real services (`docs/hosting.md`)
   - [x] 18c. A ticket approved on the real site (`T-000001`)
