@@ -86,11 +86,11 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 ## Week 4: Evaluation and delivery (`v1.0`)
 
-- [ ] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
+- [x] 19. 50 scenarios labeled and frozen. **Do this before tuning search in steps 6–7**
   - [x] 19a. 10 dev + 40 held-out cases in `evals/` (mix from the plan), held-out frozen by fingerprint + test, committed before any tuning
   - [x] 19a+. 20 more dev cases (DEV-11 ... DEV-30), added after 6c and 2b; now 30 dev + 40 held-out, held-out unchanged
   - [x] 19b. Two LangSmith datasets, `smartdesk-ai-dev` (30) and `smartdesk-ai-heldout` (40), read back and equal to `evals/` (`scripts/upload_dataset.py`, `src/eval_dataset.py`, 7 tests)
-  - [ ] 19c. Student review of the cases
+  - [x] 19c. Student review of the dev cases, 2026-12-29: DEV-01 to DEV-20 read in a short Russian version, no changes; DEV-21 to DEV-30 not read, by the student's choice. DEV-15 stays as it is, although the bot cannot know one of its facts
 - [ ] 20. Experiments: RAG, routing, reliability, traffic (`docs/evaluation.md`)
   - [x] 20a. Exam program: plays a case, grades it, LangSmith experiment, human check (`src/exam.py`, `scripts/run_exam.py`, `scripts/exam_report.py`, 22 tests with fakes); rules fixed before the first run
   - [ ] 20b. Trial on a few dev cases, then all dev cases (PAID)
