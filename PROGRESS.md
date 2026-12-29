@@ -5,7 +5,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 **Last updated:** 2026-12-29
 **Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
 **Next action:** In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam. Then the second GPU rental for 20d, 18d and the video, only after the student's yes (`docs/rental_plan.md`)
-**Spent so far:** about $0.81 (DeepSeek $0.42, Vast.ai $0.39, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Spent so far:** about $1.05 (DeepSeek $0.44, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -82,7 +82,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 18a. App ready for hosting: password, limits per minute and per day, source cards, service check, "resettable demo" label (`docs/hosting.md`, `tests/test_hosting.py`)
   - [x] 18b. Online on Streamlit Community Cloud: <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/>; a question and a ticket draft worked with real services (`docs/hosting.md`)
   - [x] 18c. A ticket approved on the real site (`T-000001`)
-  - [ ] 18d. Connection from the site to Qwen: after Step 13
+  - [x] 18d. The site answered with Qwen on the rented server, 2026-12-29 (`docs/hosting.md`)
 
 ## Week 4: Evaluation and delivery (`v1.0`)
 
@@ -95,7 +95,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 20a. Exam program: plays a case, grades it, LangSmith experiment, human check (`src/exam.py`, `scripts/run_exam.py`, `scripts/exam_report.py`, 22 tests with fakes); rules fixed before the first run
   - [x] 20b. Trial on 6 dev cases, then all 30 in three search variants, two fixes, all 30 again: the app is right in 18 of 19 answerable cases, tickets and isolation 100% (`docs/evaluation.md`, 2026-12-29)
   - [ ] 20c. Final exam on the 40 held-out cases (January: rerank limit)
-  - [ ] 20d. Qwen / DeepSeek / router: DeepSeek is done (`exam_dev2_app.json`); Qwen and the router need the second rental
+  - [x] 20d. Qwen / DeepSeek / router on the 30 dev cases, 2026-12-29: 18, 18 and 19 of 19 right; Qwen misunderstood the user in 2 of 26, so small jobs stay with DeepSeek (`docs/evaluation.md`)
   - [x] 20e. Reliability with fakes; preliminary traffic forecast (`scripts/forecast_costs.py`)
   - [x] 20f. Search connection is reused: about 2.2 s → 0.55 s per search
 - [ ] 21. Cost calculations
@@ -198,3 +198,4 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-29 | First rental: Step 13 done, Step 15 measured, server deleted | Step 15c: judge the answers (waits for approval), then Step 20b |
 | 2026-12-29 | Step 15 finished: answers judged, `UD-Q4_K_M` chosen | Step 20b: paid trial on 6 dev cases (waits for approval) |
 | 2026-12-29 | Step 20b: all dev cases, two bot errors fixed (endless waiting for a busy DeepSeek, DEV-23); plan for the second rental | January: search re-check, final exam; then the rental, after the student's yes |
+| 2026-12-29 | Second rental: the site with Qwen (18d), Qwen / DeepSeek / router (20d), video recorded by the student; server deleted | January: search re-check, tag `v0.2`, final exam |

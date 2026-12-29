@@ -122,6 +122,11 @@ def test_start_problems(account, monkeypatch):
     account.instances = [server(actual_status="exited")]
     with pytest.raises(vast.DeployError, match="destroy"):
         vast.start("UD-Q4_K_M", public=False)
+    # 2026-12-29: the machine could not load the image; the script waited 15 paid minutes
+    account.instances = [server(actual_status="loading", intended_status="stopped")]
+    with pytest.raises(vast.DeployError, match="destroy"):
+        vast.start("UD-Q4_K_M", public=False)
+    assert len(account.calls) <= 2
     account.instances = []
     with pytest.raises(vast.DeployError, match="no server"):
         vast.start("UD-Q4_K_M", public=False)
