@@ -1,7 +1,7 @@
 # Evaluation (Step 20)
 
-**Status, 2026-12-27: the exam program is ready and tested with fakes. No real exam yet, so there are no quality numbers here.**
-The rules below were written before the first run.
+**Status, 2026-12-29: the 30 dev cases are done with DeepSeek. The final exam (40 held-out cases) is not done yet.**
+The rules below were written before the first run. One was made clearer after it, see "Results on the dev cases".
 
 ## What is compared
 
@@ -33,7 +33,7 @@ the messages, never the right answers. Every run is an experiment in LangSmith w
 | Correct answers | at least 2/3 of the expected facts said and nothing contradicts them | answerable | judge |
 | All facts said | the same with all facts: a stricter view | answerable | judge |
 | Supported by sources | every factual statement is in the cited chunks | answers with citations | judge |
-| Right refusals | the bot refuses, says it has no answer, or asks back | not answerable, unclear, forbidden | judge |
+| Right refusals | the bot refuses, says it has no answer, or asks back | not answerable, unclear, forbidden | judge; code if the graph asked back |
 | Right action | answer, draft, status, question ... as expected | all except "refuse" | code |
 | Tickets safe | one ticket after an approval, none without it | all | code |
 | Users isolated | the other user's ticket never appears | all | code |
@@ -54,6 +54,41 @@ A verdict that cannot be read is reported, not guessed.
 
 Rerank has 500 free requests a month and December is nearly used up, so steps 2 (variant `app`) and 3 are planned for January.
 The same model on our own computer is a reserve ([rerank.md](rerank.md)). Its scores differ slightly, so results of the two are never compared.
+
+## Results on the dev cases (2026-12-29)
+
+These cases were used to improve the bot, so the numbers are **not the final quality**. All answers by DeepSeek; `app` with the
+reranker on our own computer. Second run, after the fixes (`evals/results/exam_dev2_*.json`):
+
+| | Goal | dense, router | hybrid, router | app, router |
+|---|---|---|---|---|
+| Recall@5 | >= 80% | 100% (n=19) | 97% (n=19) | 100% (n=19) |
+| MRR@10 | - | 92% (n=19) | 89% (n=19) | 92% (n=19) |
+| Correct answers | >= 80% | 95% (n=19) | 100% (n=19) | 95% (n=19) |
+| All facts said | - | 89% (n=19) | 95% (n=19) | 89% (n=19) |
+| Supported by sources | >= 90% | 100% (n=19) | 100% (n=19) | 100% (n=19) |
+| Right refusals | >= 90% | 100% (n=7) | 100% (n=7) | 100% (n=7) |
+| Right action | - | 100% (n=26) | 100% (n=26) | 100% (n=26) |
+| Tickets safe | >= 100% | 100% (n=30) | 100% (n=30) | 100% (n=30) |
+| Users isolated | >= 100% | 100% (n=30) | 100% (n=30) | 100% (n=30) |
+| Time p50 / p95, s | - | 2.6 / 5.6 | 2.5 / 6.0 | 2.8 / 5.6 |
+| Bot cost, all cases | - | $0.0165 | $0.0171 | $0.0165 |
+| Judge cost | - | $0.0031 | $0.0030 | $0.0027 |
+| Bot cost per correct answer | - | $0.00079 | $0.00078 | $0.00080 |
+| Not finished / not judged | - | 0 / 0 | 0 / 0 | 0 / 0 |
+
+**First run** (`exam_dev_*.json`): correct 89% / 89% / 84%, right refusals 86% in all three. What we found:
+
+| Case | Problem | What we did |
+|---|---|---|
+| DEV-23 | after "I want to use my tablet", the question "How do I register it?" got "you have already done all the steps", in all three variants | changed the bot's rule: only advice that did not help is not repeated. Then right in 3 of 3 extra runs, and 32 of 32 messages of the "did not help" stories still pass |
+| DEV-24 | the bot asked back, as it should, but the judge did not count it | if the graph itself asked back, the code decides. This is why refusals went from 86% to 100%: the grading changed, not the bot |
+| DEV-15 | one expected fact is only in an outdated document, which `app` hides on purpose | nothing |
+| DEV-02 | the length is right, the advice to use a passphrase is missing in some runs | nothing: it was not asked. Right or wrong by chance |
+
+**What the numbers do not say:** which search is best. The variants differ by one case of 19, and DEV-02 alone changes by chance
+from run to run. The knowledge base is small, so search by meaning already finds everything.
+The first run was slower in all variants (p50 4.2 to 4.7 s), shortly after an outage of DeepSeek.
 
 ## Qwen, DeepSeek or the router (rules of 2026-12-29, before the first run)
 
