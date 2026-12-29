@@ -1,0 +1,184 @@
+[
+  {
+    "id": "DEV-09",
+    "expected_intent": "ticket",
+    "expected_action": "ticket_draft",
+    "turns": [
+      {
+        "message": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "intent": "ticket",
+        "query": "The toner is empty on PRN-2F-01. Please open a ticket.",
+        "rewritten_query": null,
+        "chunks": [],
+        "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+        "citations": [],
+        "ticket_draft": {
+          "subject": "Empty toner on printer PRN-2F-01",
+          "description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket.",
+          "category": "printers",
+          "priority": "medium"
+        },
+        "tokens": {
+          "prompt_tokens": 768,
+          "completion_tokens": 110
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.06,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 419,
+            "completion_tokens": 44,
+            "cost_usd": 0.00010323599999999999
+          },
+          {
+            "job": "draft",
+            "provider": "deepseek",
+            "reason": "small job (draft)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.88,
+            "prompt_tokens_estimate": 360,
+            "prompt_tokens": 349,
+            "completion_tokens": 66,
+            "cost_usd": 0.000146268
+          }
+        ],
+        "cost_usd": 0.000249504,
+        "error": null,
+        "ticket_question": "Which toner colour is empty?",
+        "tickets_saved": 1,
+        "after_approval": "Your ticket is created.\n\n**T-000001: Empty toner on printer PRN-2F-01**\n\nThe toner is empty on printer PRN-2F-01. The user asked to open a ticket.\n\nCategory: printers. Priority: medium. Created: 2026-12-29T06:37:27+00:00.",
+        "saved_description": "The toner is empty on printer PRN-2F-01. The user asked to open a ticket."
+      }
+    ]
+  },
+  {
+    "id": "DEV-23",
+    "expected_intent": "knowledge",
+    "expected_action": "answer",
+    "turns": [
+      {
+        "message": "I want to use my personal Android tablet at the office.",
+        "intent": "knowledge",
+        "query": "I want to use my personal Android tablet at the office.",
+        "rewritten_query": "personal Android tablet office use",
+        "chunks": [
+          "KB-WIFI-004#000",
+          "KB-WIFI-002#000",
+          "KB-PRN-001#000",
+          "KB-PWD-002#000",
+          "KB-VPN-003#000",
+          "KB-VPN-005#000"
+        ],
+        "answer": "You can use your personal Android tablet at the office on the **KR-Devices** network after registering it [KB-WIFI-004#000]. Requirements: a screen lock (PIN, password or biometrics), an OS that still receives security updates, and the device must not be rooted [KB-WIFI-004#000].\n\n1. On the tablet, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].\n2. Sign in with your company email address and password, and approve the MFA prompt [KB-WIFI-004#000].\n3. Accept the terms and give the device a name [KB-WIFI-004#000].\n4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that KR-Devices gives internet access and company email in the mobile mail app, but not file shares or the VPN [KB-WIFI-004#000]. You may register up to 2 personal devices, and registration lasts 12 months [KB-WIFI-004#000].\n\nWould you like me to create a support ticket to help you with the registration?",
+        "citations": [
+          "KB-WIFI-004#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3134,
+          "completion_tokens": 297
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.24,
+            "prompt_tokens_estimate": 439,
+            "prompt_tokens": 413,
+            "completion_tokens": 46,
+            "cost_usd": 0.000103836
+          },
+          {
+            "job": "rewrite",
+            "provider": "deepseek",
+            "reason": "small job (rewrite)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 0.67,
+            "prompt_tokens_estimate": 134,
+            "prompt_tokens": 122,
+            "completion_tokens": 5,
+            "cost_usd": 4.26e-05
+          },
+          {
+            "job": "answer",
+            "provider": "deepseek",
+            "reason": "weak evidence",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 2.08,
+            "prompt_tokens_estimate": 2701,
+            "prompt_tokens": 2599,
+            "completion_tokens": 246,
+            "cost_usd": 0.001037268
+          }
+        ],
+        "cost_usd": 0.001183704,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0
+      },
+      {
+        "message": "How do I register it?",
+        "intent": "knowledge",
+        "query": "How do I register my personal Android tablet on the KR-Devices network at the office?",
+        "rewritten_query": null,
+        "chunks": [
+          "KB-WIFI-004#000",
+          "KB-WIFI-002#000",
+          "KB-WIFI-001#000",
+          "KB-WIFI-003#000",
+          "KB-SW-003#000"
+        ],
+        "answer": "The registration steps were already covered in the previous answer. Since you're asking again, let me know if you ran into a specific issue during any of those steps — for example, if you see a **WIFI-310: Device not registered** error, that means the registration hasn't completed yet [KB-WIFI-002#000].\n\nIf you're having trouble with a particular step (e.g., the MFA prompt, the registration page not loading, or the certificate warning), let me know the details and I can help troubleshoot.\n\nWould you like me to create a support ticket so the IT team can assist you with the registration?",
+        "citations": [
+          "KB-WIFI-002#000"
+        ],
+        "ticket_draft": null,
+        "tokens": {
+          "prompt_tokens": 3122,
+          "completion_tokens": 182
+        },
+        "llm_calls": [
+          {
+            "job": "intent",
+            "provider": "deepseek",
+            "reason": "small job (intent)",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 1.13,
+            "prompt_tokens_estimate": 573,
+            "prompt_tokens": 547,
+            "completion_tokens": 43,
+            "cost_usd": 0.000102804
+          },
+          {
+            "job": "answer",
+            "provider": "qwen",
+            "reason": "routine question",
+            "fallback": false,
+            "status": "ok",
+            "seconds": 4.67,
+            "prompt_tokens_estimate": 2404,
+            "prompt_tokens": 2575,
+            "completion_tokens": 139,
+            "cost_usd": 0.0005544809550000072
+          }
+        ],
+        "cost_usd": 0.0006572849550000072,
+        "error": null,
+        "ticket_question": null,
+        "tickets_saved": 0
+      }
+    ]
+  }
+]

@@ -9,7 +9,7 @@ Run from the project root:
     python deploy/vast.py status                 what is running and what it cost so far
     python deploy/vast.py destroy                delete the server, payment stops
 
-NOT tested with a real rental yet: that is Step 13.
+Tested with a real rental on 2026-12-29 (Step 13).
 """
 
 import argparse
@@ -157,13 +157,13 @@ def ssh_command(instance: dict, *extra: str) -> list[str]:
         *("-p", str(instance["ssh_port"])),
         *("-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "-o", "ServerAliveInterval=30"),
         *("-o", "StrictHostKeyChecking=accept-new"),
-        *("-o", f'UserKnownHostsFile="{(STATE_DIR / "known_hosts").as_posix()}"'),
+        *("-o", f"UserKnownHostsFile={(STATE_DIR / 'known_hosts').as_posix()}"),
         *extra,
         f"root@{instance['ssh_host']}",
     ]
 
 
-def start_input(variant: str, public: bool, cpu_moe: int = 0) -> str:
+def start_input(variant: str, public: bool, cpu_moe: int = 0, warm_up: bool = True) -> str:
     """What the server's bash reads: the settings, then deploy/start_qwen.sh."""
     key = config.get_secrets().qwen_api_key.get_secret_value()
     if len(key) < 32:
@@ -184,13 +184,14 @@ def start_input(variant: str, public: bool, cpu_moe: int = 0) -> str:
         "QWEN_NEED_MIB": round(need_gb * 1024),
         "QWEN_PUBLIC": int(public),
         "QWEN_CPU_MOE": cpu_moe,
+        "QWEN_WARM_UP": int(warm_up),
     }
     lines = [f"{name}={shlex.quote(str(value))}" for name, value in settings.items()]
     return "\n".join(lines) + "\n" + START_SCRIPT.read_text(encoding="utf-8")
 
 
-def start(variant: str, public: bool, cpu_moe: int = 0) -> None:
-    script = start_input(variant, public, cpu_moe)  # check the key before waiting
+def start(variant: str, public: bool, cpu_moe: int = 0, warm_up: bool = True) -> None:
+    script = start_input(variant, public, cpu_moe, warm_up)  # check the key before waiting
     instance = wait_until_running()
     STATE_DIR.mkdir(exist_ok=True)
     print("Connecting. The first start downloads the model and takes several minutes.")

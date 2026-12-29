@@ -62,7 +62,8 @@ start_server() {
   local began=$SECONDS extra=()
   [ "$QWEN_CPU_MOE" -gt 0 ] && extra=(--n-cpu-moe "$QWEN_CPU_MOE")
   export LLAMA_API_KEY="$QWEN_API_KEY"
-  export LD_LIBRARY_PATH="/usr/local/nvidia/lib64:/usr/local/nvidia/lib:${LD_LIBRARY_PATH:-}"
+  # /app: the libraries of llama-server are next to it, and an SSH session does not know that.
+  export LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER"):/usr/local/nvidia/lib64:/usr/local/nvidia/lib:${LD_LIBRARY_PATH:-}"
   nohup "$LLAMA_SERVER" \
     -m "$MODELS/Qwen4-35B-A3B-${QWEN_VARIANT}-00001-of-00002.gguf" \
     --alias "$QWEN_MODEL" --host 127.0.0.1 --port 8080 --no-ui \
@@ -98,6 +99,17 @@ check_key() {
   say "without the key: 401, with the key: 200"
 }
 
+warm_up() {
+  # The first answers after a cold start took more than 30 s (first rental, 2026-12-29),
+  # so the script asks the first question, not the user. The benchmark switches this off.
+  local began=$SECONDS
+  curl -fs -m 180 -o /dev/null -H @<(echo "Authorization: Bearer $QWEN_API_KEY") \
+    -H "Content-Type: application/json" "$URL/v1/chat/completions" \
+    -d "{\"model\":\"$QWEN_MODEL\",\"max_tokens\":50,\"messages\":[{\"role\":\"user\",\"content\":\"How do I connect to the VPN?\"}]}" ||
+    fail "the server does not answer a question"
+  say "first answer in $((SECONDS - began)) s"
+}
+
 open_public_address() {
   # A free Cloudflare tunnel: an https address without opening a port.
   local bin="$HOME_DIR/cloudflared" log="$HOME_DIR/cloudflared.log" address
@@ -125,6 +137,7 @@ main() {
   download_all
   start_server
   check_key
+  [ "$QWEN_WARM_UP" = 1 ] && warm_up
   [ "$QWEN_PUBLIC" = 1 ] && open_public_address
   say "GPU memory in use: $(nvidia-smi --query-gpu=memory.used --format=csv,noheader | head -1)"
   say "READY"

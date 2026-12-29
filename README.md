@@ -4,7 +4,7 @@
 
 An IT support assistant for a fictional small company. It answers questions about VPN, Wi-Fi, email, printers, passwords and software setup from a trusted knowledge base, cites its sources, and creates a support ticket only after the user approves it.
 
-> **Status: in development.** The chat works with the DeepSeek API, also [online](https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/) (password needed). Not done yet: the Qwen server on a rented GPU (its code is tested only with a fake server) and the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
+> **Status: in development.** The chat works with the DeepSeek API, also [online](https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/) (password needed). The Qwen server was rented and measured on 2026-12-29 and then deleted, so the online demo uses DeepSeek. Not done yet: the final evaluation. Details: [PROGRESS.md](PROGRESS.md).
 
 ## Features
 
@@ -12,14 +12,14 @@ An IT support assistant for a fictional small company. It answers questions abou
 - **Honest refusals:** says so when the knowledge base has no answer
 - **Safe tickets:** draft, then approve or reject, then exactly one ticket
 - **Service status:** answers "is the VPN down?" from a made-up status file
-- **Model router:** Qwen and DeepSeek behind one interface, with one fallback if a model fails. Until the Qwen server is rented, DeepSeek answers everything
+- **Model router:** Qwen and DeepSeek behind one interface, with one fallback if a model fails. While no Qwen server is rented, DeepSeek answers everything
 - **Traces:** every step of every question in LangSmith, without passwords, emails, phone numbers and user IDs ([docs/langsmith.md](docs/langsmith.md))
 - **Protected demo:** password, limits per minute and per day ([docs/hosting.md](docs/hosting.md))
 - **Secrets stay here:** a message with a recognized password, key or card number is not sent to any service
 
 ## Architecture
 
-The Qwen server is not connected yet. More diagrams: [docs/architecture.md](docs/architecture.md).
+The Qwen server runs only while it is rented. More diagrams: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
@@ -112,6 +112,6 @@ All documents, users and tickets are synthetic. The project does not connect to 
 - [Smart_desk.md](Smart_desk.md): step-by-step plan (in Russian)
 - [PROGRESS.md](PROGRESS.md): current status
 - [docs/research_quantization.md](docs/research_quantization.md): research note about quantization and inference
-- [docs/benchmark.md](docs/benchmark.md): rules of the Qwen benchmark (not measured yet)
+- [docs/benchmark.md](docs/benchmark.md): Qwen Q4, Q5 and partial CPU offload: rules and results (answers not judged yet)
 - [docs/deployment.md](docs/deployment.md): how to rent, start and delete the Qwen server
 - [CLAUDE.md](CLAUDE.md): rules for working on this project with Claude Code

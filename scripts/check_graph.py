@@ -97,7 +97,8 @@ def main() -> None:
     text = (config.EVALS_DIR / "dev_cases.yaml").read_text(encoding="utf-8")
     cases = [case for case in yaml.safe_load(text) if case["id"] in args.cases]
     tracing = open_tracing("check_graph")
-    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=4) as pool:
+    workers = 1 if args.provider == "qwen" else 4  # our Qwen server answers one request at a time
+    with tempfile.TemporaryDirectory() as folder, ThreadPoolExecutor(workers) as pool:
         results = list(
             pool.map(lambda case: run_case(case, Path(folder), args.provider, tracing), cases)
         )
