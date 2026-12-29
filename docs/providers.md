@@ -7,7 +7,7 @@ The graph never talks to DeepSeek directly. It uses one interface, so Qwen (Step
 | `invoke(messages, options)` | sends the messages, returns text, model and usage | paid |
 | `health()` | asks `GET /models`: API reachable, key valid, our model offered; 5 s, no retry, never raises | free |
 
-- Interface and errors: `src/providers/base.py`. Common code for the OpenAI API format: `src/providers/openai_api.py`. DeepSeek: `src/providers/deepseek.py`. Qwen: `src/providers/qwen.py` (tested only with a fake server; the app uses it when `QWEN_BASE_URL` is set). List of providers: `open_providers()`.
+- Interface and errors: `src/providers/base.py`. Common code for the OpenAI API format: `src/providers/openai_api.py`. DeepSeek: `src/providers/deepseek.py`. Qwen: `src/providers/qwen.py` (the app uses it when `QWEN_BASE_URL` is set). List of providers: `open_providers()`.
 - **Options** of one call: `temperature`, `max_tokens`, `timeout_seconds`, `json_mode`. An empty option means the default from `src/config.py`.
 - **Usage**: input, output and cached tokens, and `cost_usd`. Each provider computes its own price. For DeepSeek it is an upper bound (peak price).
 
@@ -24,6 +24,11 @@ Every failure becomes a `ProviderError` with one of these kinds:
 | `no_balance` | HTTP 402 |
 | `bad_request` | HTTP 400, 422 and other 4xx |
 | `bad_response` | empty or unreadable reply, content filter |
+
+**The time limit is for the whole call** (`within()` in `src/providers/openai_api.py`), retry included. Before 2026-12-29 it was
+only the limit of the `openai` package, which starts again after every byte. That day DeepSeek was overloaded and sent an empty line once a
+minute ([its docs](https://api-docs.deepseek.com/quick_start/rate_limit) say it does this for up to 10 minutes), so the bot waited for
+minutes and never tried the reserve model. A test plays such a server.
 
 The error text is our own. The provider's text is dropped because it may repeat the question or a part of the key.
 When a call fails with a `ProviderError`, the graph tries the other model once per question ([router.md](router.md)).

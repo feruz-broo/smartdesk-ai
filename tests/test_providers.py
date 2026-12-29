@@ -1,6 +1,9 @@
 """Tests for the provider interface and DeepSeek, with fakes (no network, no cost)."""
 
 import json
+import socketserver
+import threading
+import time
 from types import SimpleNamespace
 
 import httpx
@@ -58,7 +61,37 @@ def set_key(monkeypatch, key):
     monkeypatch.setattr(config, "get_secrets", lambda: secrets)
 
 
+class BusyDeepSeek(socketserver.BaseRequestHandler):
+    """Says 200 at once, then only an empty line now and then, like the real one when it is busy."""
+
+    def handle(self):
+        self.request.recv(65536)
+        head = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked"
+        try:
+            self.request.sendall(f"{head}\r\n\r\n".encode())
+            for _ in range(40):
+                self.request.sendall(b"1\r\n\n\r\n")
+                time.sleep(0.1)
+        except OSError:
+            pass  # the client has gone
+
+
 # --- invoke ---
+
+
+def test_empty_lines_of_a_busy_service_do_not_stretch_the_timeout():
+    """2026-12-29: DeepSeek was overloaded and the bot waited for minutes instead of 60 s."""
+    with socketserver.ThreadingTCPServer(("127.0.0.1", 0), BusyDeepSeek) as server:
+        server.daemon_threads = True
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_address[1]}"
+        provider = DeepSeekProvider(openai.OpenAI(api_key="k", base_url=url, max_retries=1))
+        started = time.perf_counter()
+        with pytest.raises(ProviderError) as caught:
+            provider.invoke([], InvokeOptions(timeout_seconds=0.5))
+        server.shutdown()
+    assert caught.value.kind == "timeout"
+    assert time.perf_counter() - started < 2
 
 
 def test_invoke_uses_config_defaults():
