@@ -55,6 +55,17 @@ A verdict that cannot be read is reported, not guessed.
 Rerank has 500 free requests a month and December is nearly used up, so steps 2 (variant `app`) and 3 are planned for January.
 The same model on our own computer is a reserve ([rerank.md](rerank.md)). Its scores differ slightly, so results of the two are never compared.
 
+## Qwen, DeepSeek or the router (rules of 2026-12-29, before the first run)
+
+- The 30 dev cases, three runs: `--provider deepseek`, `--provider qwen`, and without it (the router). Same search (`app`), same judge.
+- December has no Pinecone rerank requests left for this, so all three use the reranker on our own computer. Their numbers are
+  compared only with each other, never with a run that used Pinecone.
+- Qwen costs the time of its calls x the price of the GPU per hour. Waiting hours are counted separately, in the forecast.
+- **A model may do a kind of job** if with it at most one case fewer is correct, at most one action fewer is right, and tickets and
+  isolation stay at 100%. If both may, the cheaper one per call goes first. One case is about 5 percentage points: 19 dev cases are
+  answerable, so smaller differences mean nothing.
+- The dev cases choose the routes. The held-out cases are not used for this.
+
 ## Reliability
 
 Simulated with fakes; part of the normal tests, so it is checked on every pull request.

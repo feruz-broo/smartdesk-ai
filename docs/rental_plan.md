@@ -63,7 +63,21 @@
 - [ ] Настоящая сумма со страницы Billing записана в `docs/cost_ledger.csv`
 - [ ] Прочитать 11 ответов самому
 
-## Не в этот раз
+## Вторая аренда (шаги 18 и 20)
 
-- Подключение сайта к Qwen (`start --public`) и экзамен с Qwen: вторая аренда, в январе.
-- Запись видео: третья аренда.
+Та же карта, RTX 8000. Аренда начинается, только когда DeepSeek работает: он проверяет ответы.
+
+| Что делаем | Команда | Кто |
+|---|---|---|
+| Всё без видеокарты уже готово, домашний rerank включён | `python scripts/local_rerank.py start` | Claude |
+| **Начинается оплата** | `python deploy/vast.py rent НОМЕР --hours 3` | Claude |
+| Запускаем Qwen с адресом https | `python deploy/vast.py start --public` | Claude |
+| 30 учебных вопросов: только Qwen, потом оба вместе | `python scripts/run_exam.py --variant app ...` | Claude |
+| Копируем две строки для сайта | `python scripts/cloud_secrets.py --qwen АДРЕС` | Claude |
+| Вставляем их в Streamlit: **Manage app → Settings → Secrets**, под старыми строками, **Save** | сайт | студент |
+| Задаём вопрос на сайте, в **Details** должно быть `qwen` | сайт | студент |
+| **Удаляем сервер** | `python deploy/vast.py destroy` | Claude |
+| Ещё один вопрос на сайте: отвечает DeepSeek | сайт | студент |
+| Убираем эти две строки из Secrets | сайт | студент |
+
+Запись видео: третья аренда.
