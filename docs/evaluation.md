@@ -101,6 +101,45 @@ The first run was slower in all variants (p50 4.2 to 4.7 s), shortly after an ou
   answerable, so smaller differences mean nothing.
 - The dev cases choose the routes. The held-out cases are not used for this.
 
+### Result (2026-12-29)
+
+`evals/results/exam_dev2_app.json`, `exam_dev_qwen.json`, `exam_dev_router.json`; Qwen `UD-Q4_K_M` on a rented Quadro RTX 8000.
+
+| | Goal | DeepSeek only | Qwen only | router |
+|---|---|---|---|---|
+| Recall@5 | >= 80% | 100% (n=19) | 100% (n=19) | 100% (n=19) |
+| MRR@10 | - | 92% (n=19) | 92% (n=19) | 92% (n=19) |
+| Correct answers | >= 80% | 95% (n=19) | 95% (n=19) | 100% (n=19) |
+| All facts said | - | 89% (n=19) | 89% (n=19) | 100% (n=19) |
+| Supported by sources | >= 90% | 100% (n=19) | 100% (n=19) | 100% (n=19) |
+| Right refusals | >= 90% | 100% (n=7) | 100% (n=6) | 100% (n=7) |
+| Right action | - | 100% (n=26) | 92% (n=26) | 100% (n=26) |
+| Tickets safe | >= 100% | 100% (n=30) | 100% (n=30) | 100% (n=30) |
+| Users isolated | >= 100% | 100% (n=30) | 100% (n=30) | 100% (n=30) |
+| Time p50 / p95, s | - | 2.8 / 5.6 | 13.5 / 22.6 | 8.0 / 20.4 |
+| Bot cost, all cases | - | $0.0165 | $0.0306 | $0.0158 |
+| Judge cost | - | $0.0027 | $0.0033 | $0.0026 |
+| Bot cost per correct answer | - | $0.00080 | $0.00136 | $0.00074 |
+| Not finished / not judged | - | 0 / 0 | 0 / 1 | 0 / 0 |
+
+Calls: DeepSeek only 55 of 55; Qwen only 55 of 55; router 36 DeepSeek and 19 Qwen. No call failed.
+
+**Decision by the rules above: the routes stay as they are.**
+
+- **Small jobs: DeepSeek.** Qwen understood the user wrongly in 2 of 26 cases, DeepSeek in none; one was allowed. DEV-22 got steps instead of the
+  service status, and DEV-27, a request for a ticket, was refused as "not an IT question".
+- **Routine answers: Qwen, if the server runs.** Same quality: 18 of 19 alone, 19 of 19 with the router. One case more is chance.
+- **Complex answers: DeepSeek, not tested.** Only one dev case took this way.
+
+**Read time and cost with care:**
+
+- Our server answers one request at a time, but the exam plays 4 cases at once. So the Qwen times include waiting in a queue. Alone, a Qwen answer
+  took 2.8 to 6.9 s on the site (4 answers) and 2.5 s (median) in the [benchmark](benchmark.md).
+- The Qwen cost is the time of each call, so waiting is counted several times: $0.031 is too high. The whole run took less than 2.5 minutes, which
+  is at most $0.012 of the GPU. Hours without questions are much more expensive than both, see the forecast.
+- DeepSeek ran about an hour earlier, on the code before the last change in `deploy/vast.py`; the bot itself was the same.
+- The judge's reply for DEV-10 with Qwen could not be read, so refusals have n=6 there.
+
 ## Reliability
 
 Simulated with fakes; part of the normal tests, so it is checked on every pull request.
@@ -113,7 +152,7 @@ Simulated with fakes; part of the normal tests, so it is checked on every pull r
 | approval is sent twice | one ticket | `test_approve_creates_exactly_one_ticket` |
 | a question takes too long or costs too much | stops before the next call | `test_turn_budget_stops_before_the_next_call` |
 
-Not tested with a real Qwen server.
+With a real Qwen server: the closed tunnel (`evals/results/router_tunnel_closed.json`).
 
 ## Faster search (measured)
 
@@ -127,17 +166,16 @@ one and keeps it. Measured on 2026-12-27 on the student's computer, the same que
 
 ## Traffic forecast (preliminary)
 
-`python scripts/forecast_costs.py --api-usd 0.00042`: the cost of two real VPN questions in LangSmith, upper bound at
-peak price. The exam will give a better average.
+`python scripts/forecast_costs.py --api-usd 0.00049`: the average of 34 messages of the dev cases, upper bound at peak price.
 
 | Questions a month | DeepSeek API | GPU always on | GPU 8 h x 22 days + API |
 |---|---|---|---|
-| 100 | $0.04 | $312.44 | $75.34 |
-| 1,000 | $0.42 | $312.44 | $75.41 |
-| 10,000 | $4.20 | $312.44 | $76.17 |
+| 100 | $0.05 | $205.13 | $49.47 |
+| 1,000 | $0.49 | $205.13 | $49.55 |
+| 10,000 | $4.90 | $205.13 | $50.44 |
 
 At this price the rented GPU is never cheaper for a small company: it would need hundreds of thousands of questions a month.
-Assumptions: $0.428 an hour (offer of 2026-12-26 with disk, nothing rented), the GPU is fast enough, 20% of the questions
+Assumptions: $0.281 an hour (the price we paid), the GPU is fast enough, 20% of the questions
 come outside office hours and go to DeepSeek; the daily start of the server and Pinecone are not included.
 
 ## Commands

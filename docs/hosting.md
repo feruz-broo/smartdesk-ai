@@ -55,7 +55,9 @@ gone. The page says so. The assignment allows a clearly labeled resettable demo.
 - The real site, 2026-12-27: the student put it online and signed in; without `APP_PASSWORD` it was closed, as planned. The
   address answers. LangSmith has the traces of a VPN-403 question (DeepSeek, reranked search, no error, <= $0.0005) and of
   a ticket draft. The student answered the question under the draft, pressed Approve and got ticket `T-000001`.
-- **Not done yet on the real site:** Reject, the limits, Qwen (Step 13).
+- The real site with Qwen, 2026-12-29: the student added the two lines. LangSmith shows 4 answers by Qwen in 2.8 to 6.9 s, small jobs by
+  DeepSeek, one ticket rejected and one approved.
+- **Not done yet on the real site:** the limits; DeepSeek taking over after the Qwen server is gone.
 
 Docs used (2026-12-27): [deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy),
 [secrets](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management),

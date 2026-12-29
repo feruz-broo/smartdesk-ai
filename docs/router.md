@@ -26,8 +26,8 @@ needs only small jobs, so Qwen was not asked at all. One real fallback is a proo
 | 9 | Time or money of one question is used up | no new call; the found documents are listed |
 | 10 | No model works | clear message, plus the found documents if there are any |
 
-Rules 6–8 are a **first guess, not measured**: DeepSeek is the only model checked on our questions (Step 11), and the
-Qwen server is paid by the hour whether it works or waits. Step 20 compares Qwen only, DeepSeek only and the router.
+Rules 7 and 8 were checked on the 30 dev cases on 2026-12-29: Qwen answers as well as DeepSeek, but misunderstood the user in 2 of 26 cases
+([evaluation.md](evaluation.md)). Rule 6 is still a guess.
 
 If `QWEN_BASE_URL` is empty, Qwen does not take part and DeepSeek does everything.
 

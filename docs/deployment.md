@@ -81,9 +81,17 @@ instead after about 4 s (`router_tunnel_closed.json`).
 2. In an SSH session `llama-server` does not find its libraries in `/app`; the script now adds the folder.
 
 **Good to know:** a new HTTPS address may be unknown to the DNS of the home internet for some minutes. It worked from the server and with another
-DNS. Whether Streamlit Cloud reaches it at once is not tested.
+DNS (seen in both rentals). Streamlit Cloud reached it within minutes on 2026-12-29.
 
 **Not seen:** the self-delete timer was running on the server, but we deleted the server earlier, so its work is not proven.
+
+## The second rental, 2026-12-29 (Steps 18 and 20)
+
+- **A broken machine first:** 68716975 in California could not load our image ("retries exceeded") and stayed at "loading". The script waited 15
+  minutes; now it stops as soon as Vast.ai gives up. Deleted.
+- **Then the server of the first rental again** (68719205, Michigan, RTX 8000, $0.281 per hour): `READY` in about 10 minutes, 0.42 h in all.
+- The very first answer after loading took 72 s; `start` asks it itself, so no user waits for it.
+- Both together took $0.22 from the account, read just after the deletion. 0 servers left.
 
 ## Sources (read 2026-12-26)
 

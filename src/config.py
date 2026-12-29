@@ -202,9 +202,10 @@ HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
 
 # Model router (Step 14, src/router.py, docs/router.md). The first usable model in the list
 # gets the job, the next one is the reserve. Qwen takes part only if QWEN_BASE_URL is set.
-# NOT measured yet, a first guess to check in Step 20:
-# - routine answers: Qwen, because the rented GPU is paid by the hour anyway;
-# - the rest: DeepSeek, the only model we have checked on our own questions (Step 11).
+# Checked on the 30 dev cases on 2026-12-29 (docs/evaluation.md):
+# - routine answers: Qwen, as good as DeepSeek, and the rented GPU is paid by the hour anyway;
+# - small jobs: DeepSeek, because Qwen misunderstood the user in 2 of 26 cases;
+# - complex answers: DeepSeek, a guess: only one dev case is complex.
 ROUTES = {
     "helper": ("deepseek", "qwen"),
     "routine": ("qwen", "deepseek"),
