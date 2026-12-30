@@ -2,10 +2,10 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-29
-**Current stage:** Week 4. Done: Steps 0–19. Open: 20 (final exam), 21 (the 20% goal), 22, 23 (one paid test), 24, tags `v0.2` and `v1.0`
-**Next action:** branch `feat/costs` (no pull request yet): with the student's yes run 21b (rules in `docs/costs.md`, up to 10 cents) and the paid DeepSeek test of 23c (under 1 cent), then tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
-**Spent so far:** about $1.04 (DeepSeek $0.43, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Last updated:** 2026-12-30
+**Current stage:** Week 4. Done: Steps 0–19, 21. Open: 20 (final exam), 22, 23 (one paid test), 24, tags `v0.2` and `v1.0`
+**Next action:** merge the pull request of `feat/costs`; with the student's yes run the paid DeepSeek test of 23c (under 1 cent), then tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
+**Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -98,9 +98,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 20d. Qwen / DeepSeek / router on the 30 dev cases, 2026-12-29: 18, 18 and 19 of 19 right; Qwen misunderstood the user in 2 of 26, so small jobs stay with DeepSeek (`docs/evaluation.md`)
   - [x] 20e. Reliability with fakes; traffic forecast (`scripts/cost_report.py`, `docs/costs.md`)
   - [x] 20f. Search connection is reused: about 2.2 s → 0.55 s per search
-- [ ] 21. Cost calculations
+- [x] 21. Cost calculations
   - [x] 21a. Spending, cost per right answer, GPU against API, break-even (`docs/costs.md`, `scripts/cost_report.py`)
-  - [ ] 21b. 20% cheaper per right answer: 3 instead of 5 search results, rules written, run waits for approval (PAID, up to 10 cents)
+  - [x] 21b. 20% cheaper per right answer: **not reached**. 3 instead of 5 search results: +1% and -7% with the real cache, same quality; the app keeps 5 (`docs/costs.md`, section 4)
 - [ ] 22. Results compared with targets
 - [ ] 23. Tests and GitHub Actions
   - [x] 23a. Unit tests with fakes (349), including the Streamlit app and simulated outages

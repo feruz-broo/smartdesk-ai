@@ -1,6 +1,6 @@
 # Costs (Step 21)
 
-**Status, 2026-12-29: spending, cost per answer and break-even are done. The 20% saving is an experiment that has not been run yet.**
+**Status, 2026-12-30: done. The goal of 20% cheaper per right answer was not reached (section 4).**
 
 All numbers come from `docs/cost_ledger.csv`, the results in `evals/results/` and the token counts in LangSmith.
 Tables: `python scripts/cost_report.py` and `python scripts/cost_report.py --monthly` (free).
@@ -10,9 +10,9 @@ Tables: `python scripts/cost_report.py` and `python scripts/cost_report.py --mon
 | Service | Paid | What for |
 |---|---|---|
 | Vast.ai | $0.61 | two rentals: 0.66 h, then 0.26 h (a broken machine) and 0.42 h; disk and downloads included |
-| DeepSeek | $0.43 | tests, evaluation, judge; an upper bound at the peak price |
+| DeepSeek | $0.48 | tests, evaluation, judge; an upper bound at the peak price |
 | Pinecone, LangSmith, Streamlit Cloud, GitHub | $0.00 | free plans |
-| **Total** | **$1.04** | planned: $25 |
+| **Total** | **$1.09** | planned: $25 |
 
 - GPU cost = hours x price + downloads. We took the change of the account credit, so nothing is counted twice and idle time is inside.
 - **Not included:** the Claude subscription of the student (price not stated), our own computer and electricity.
@@ -70,7 +70,29 @@ Goal of the assignment: at least 20% cheaper per right answer, at most 5 points 
 - We report the price with the real cache and the tokens, because the cache changes from run to run.
 - If it fails, the app keeps 5 and we say so.
 
-**Result:** not run yet.
+**Result, 2026-12-30: not reached. The app keeps 5 results.**
+
+| | 5, run 1 | 3, run 1 | 5, run 2 | 3, run 2 |
+|---|---|---|---|---|
+| Right answers (of 19) | 18 | 18 | 18 | 19 |
+| Sources / refusals / tickets / isolation | all 100% | all 100% | all 100% | all 100% |
+| Input tokens | 65,455 | 48,574 | 65,438 | 48,569 |
+| Input tokens from the cache | 82% | 74% | 83% | 78% |
+| **Cost of one right answer** | **$0.00040** | **$0.00040** | **$0.00038** | **$0.00035** |
+| The same tokens without any cache | $0.00118 | $0.00091 | $0.00119 | $0.00087 |
+
+- Quality was not the problem: no right answer was lost. Safety stayed at 100%.
+- With the real cache, 3 results were 1% more expensive in the first pair and 7% cheaper in the second. The rule asked for 20%.
+- **Why:** 3 results mean 26% less input text, but DeepSeek takes 50 times less money for text that it has seen before. We ask the same 30
+  questions again and again, so about 80% of the text came from the cache and there was little left to save. The answers, which are never
+  cached, cost the same in all runs.
+- Without a cache the saving would be 23% and 26%. This is a calculation, not a bill, and we did not choose it as the measure before the run,
+  so we do not count it as a success. Real users ask different questions and hit the cache less often, so the real saving is probably
+  between the two numbers. We have not measured it.
+- The one extra right answer is DEV-15, which changes by chance.
+- Do not compare these prices with section 2: there the cache was used less.
+- Limits: 30 cases, two pairs, the local reranker instead of Pinecone. Price of the experiment: $0.046.
+- Data: `evals/results/exam_costs_*.json`.
 
 ## 5. What already saves money
 
