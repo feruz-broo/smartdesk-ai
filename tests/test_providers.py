@@ -217,3 +217,59 @@ def test_health_reports_problems_and_never_raises():
     assert not down.ok and "unavailable" in down.problem and "secret" not in down.problem
     retired = DeepSeekProvider(FakeOpenAI(models=["other"])).health()
     assert not retired.ok and "not offered" in retired.problem
+
+
+# --- an answer in pieces ---
+
+
+def pieces(*texts, finish="stop"):
+    """Like DeepSeek: the usage comes with the last piece."""
+    usage = SimpleNamespace(prompt_tokens=900, completion_tokens=50, prompt_cache_hit_tokens=400)
+    for text in texts:
+        choice = SimpleNamespace(delta=SimpleNamespace(content=text), finish_reason=None)
+        yield SimpleNamespace(model="deepseek-flash", choices=[choice], usage=None)
+    if finish:
+        choice = SimpleNamespace(delta=SimpleNamespace(content=None), finish_reason=finish)
+        yield SimpleNamespace(model="deepseek-flash", choices=[choice], usage=usage)
+
+
+def streaming(stream):
+    client = FakeOpenAI()
+    client.chat.completions.create = lambda **kwargs: stream
+    return DeepSeekProvider(client)
+
+
+def test_pieces_are_shown_and_the_price_is_the_same():
+    shown = []
+    result = streaming(pieces("Re", "connect")).invoke([], on_text=shown.append)
+    assert shown == ["Re", "Reconnect"] and result.text == "Reconnect"
+    assert result.usage == DeepSeekProvider(FakeOpenAI()).invoke([]).usage
+
+
+@pytest.mark.parametrize("finish", [None, "insufficient_system_resource"])
+def test_answer_that_breaks_off_is_an_error(finish):
+    with pytest.raises(ProviderError) as caught:
+        streaming(pieces("Do not", finish=finish)).invoke([], on_text=lambda text: None)
+    assert caught.value.kind == "unavailable"
+
+
+def test_connection_lost_in_the_middle_is_an_error():
+    def lost():
+        yield from pieces("Do", finish=None)
+        raise openai.APIConnectionError(request=REQUEST)
+
+    with pytest.raises(ProviderError) as caught:
+        streaming(lost()).invoke([], on_text=lambda text: None)
+    assert caught.value.kind == "unavailable"
+
+
+def test_slow_pieces_do_not_stretch_the_timeout():
+    def slow():
+        while True:
+            time.sleep(0.05)
+            yield from pieces("a", finish=None)
+
+    started = time.perf_counter()
+    with pytest.raises(ProviderError) as caught:
+        streaming(slow()).invoke([], InvokeOptions(timeout_seconds=0.3), lambda text: None)
+    assert caught.value.kind == "timeout" and time.perf_counter() - started < 1

@@ -5,6 +5,7 @@ No Streamlit here, so it is easy to test. app.py only draws what this returns.
 
 import re
 import uuid
+from collections.abc import Callable
 
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
@@ -44,6 +45,29 @@ class ChatMessage(BaseModel):
     details: str = ""  # diagnostics: intent, model, attempts
 
 
+class LiveText:
+    """Shows an answer while it is written.
+
+    Streamlit stops a script with an exception inside show() when the user clicks something or
+    closes the page. The turn must still be finished, saved and counted, so the exception waits.
+    """
+
+    def __init__(self, write: Callable[[str], object]):
+        self.write = write
+        self.interrupted: BaseException | None = None
+
+    def show(self, text: str) -> None:
+        if self.interrupted is None:
+            try:
+                self.write(text)
+            except BaseException as stop:  # noqa: BLE001 (raised again in finish)
+                self.interrupted = stop
+
+    def finish(self) -> None:
+        if self.interrupted is not None:
+            raise self.interrupted
+
+
 def new_id() -> str:
     """A random ID that nobody can guess, for a user or a chat."""
     return uuid.uuid4().hex
@@ -67,8 +91,18 @@ class ChatService:
             raise PermissionError("this chat belongs to another user")
         return snapshot
 
-    def ask(self, thread_id: str, user_id: str, message: str) -> ChatMessage:
-        """Answer one message, or return a ticket draft that waits for approval."""
+    def ask(
+        self,
+        thread_id: str,
+        user_id: str,
+        message: str,
+        on_text: Callable[[str], None] | None = None,
+    ) -> ChatMessage:
+        """Answer one message, or return a ticket draft that waits for approval.
+
+        on_text: called with the checked text of the answer so far, while it is written.
+        "" = start again, because the first model failed. The result is always the final word.
+        """
         if self._state(thread_id, user_id).interrupts:
             return ChatMessage(role="assistant", content=DECIDE_FIRST_TEXT, error=True)
         if self.limits and (problem := self.limits.take(user_id)):
@@ -78,7 +112,7 @@ class ChatService:
         with self.tracing.turn(
             "question", thread_id, {"question": turn["question"]}, skip=turn["sensitive"]
         ) as trace:
-            reply = self._run(thread_id, turn, trace)
+            reply = self._run(thread_id, turn, trace, on_text)
         if self.limits:
             self.limits.add_cost(reply.cost_usd)
         return reply
@@ -101,8 +135,11 @@ class ChatService:
             reply = self._run(thread_id, Command(resume=decision), trace)
         return reply.model_copy(update={"cost_usd": reply.cost_usd - already_paid})
 
-    def _run(self, thread_id: str, graph_input, trace=None) -> ChatMessage:
-        self.graph.invoke(graph_input, run_config(thread_id))
+    def _run(self, thread_id: str, graph_input, trace=None, on_text=None) -> ChatMessage:
+        # "custom" = only what the node `generate` shows, never its unchecked raw text.
+        for text in self.graph.stream(graph_input, run_config(thread_id), stream_mode="custom"):
+            if on_text:
+                on_text(text)
         snapshot = self.graph.get_state(run_config(thread_id))
         state = snapshot.values
         waiting = bool(snapshot.interrupts)

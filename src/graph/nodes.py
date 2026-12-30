@@ -6,7 +6,7 @@ named after_* reads the state and names the next node.
 Rules enforced here in code, not by the LLM:
 - limits per turn (spend, check_budget), at most one reserve model (ask_llm);
 - a message with a password or key goes to no outside service (quick_reply);
-- only retrieved chunk IDs may be cited (validate);
+- only retrieved chunk IDs may be cited (validate), also while the answer is being written;
 - a ticket is written only in create_ticket, and only if approval_state is
   "approved", which only the user's click can set.
 """
@@ -18,24 +18,34 @@ from dataclasses import dataclass, field
 from functools import wraps
 from typing import Literal
 
+from langgraph.config import get_stream_writer
 from langgraph.types import interrupt
 from pinecone.errors import PineconeError
 
 from src import config
-from src.answer import NOT_FOUND, NOT_FOUND_TEXT, UNGROUNDED_TEXT, build_messages, check_citations
+from src.answer import (
+    NOT_FOUND,
+    NOT_FOUND_TEXT,
+    UNGROUNDED_TEXT,
+    build_messages,
+    check_citations,
+    safe_part,
+)
 from src.graph.prompts import (
     CLASSIFY_PROMPT,
     DEFAULT_CLARIFICATION,
     TICKET_PROMPT,
+    check_summary,
     format_chat,
     parse_classification,
     parse_draft,
     parse_question,
     standalone_query,
+    summary_messages,
 )
 from src.graph.state import State
 from src.providers import open_providers
-from src.providers.base import ChatResult, Provider, ProviderError
+from src.providers.base import ChatResult, OnText, Provider, ProviderError
 from src.retrieval.policies import with_current_policy
 from src.retrieval.rewrite import check_rewrite, codes, is_better, is_weak, rewrite_messages
 from src.router import AnswerCache, JobKind, Route, Router, answer_kind, greeting_reply
@@ -145,11 +155,13 @@ class Nodes:
         messages: list[dict],
         kind: JobKind = "helper",
         route: Route | None = None,
+        on_text: OnText | None = None,
     ) -> tuple[ChatResult | None, dict]:
         """One LLM job: the chosen model, and after an error the reserve model.
 
         Returns the reply and the fields to save. No reply = nobody answered, and
         the fields contain the error. Every call, also a failed one, is logged.
+        on_text: gets the text while it is written; "" if the model failed in the middle.
         """
         calls, failed = list(state["llm_calls"]), list(state["failed_providers"])
         attempts, tokens = dict(state["attempts"]), dict(state["token_usage"])
@@ -161,7 +173,7 @@ class Nodes:
             reason = {"route_reason": route.reason, "fallback": is_fallback}
             with llm_step(job, route.provider, messages, **reason) as trace:
                 try:
-                    reply = self.deps.providers[route.provider].invoke(messages)
+                    reply = self.deps.providers[route.provider].invoke(messages, on_text=on_text)
                     status = "ok"
                     self.models.breaker.worked(route.provider)
                 except ProviderError as problem:
@@ -187,6 +199,8 @@ class Nodes:
                 }
             )
             if not reply:
+                if on_text:
+                    on_text("")
                 failed.append(route.provider)
                 why = f"fallback: {route.provider} failed ({status})"
                 route = None
@@ -231,10 +245,23 @@ class Nodes:
         return update
 
     @guarded
+    def summarize(self, state: State) -> dict:
+        """A long chat: replace its older messages by a summary. The full text stays saved."""
+        done = state.get("summarized", 0)
+        old = state["messages"][done : -1 - config.HISTORY_MESSAGES]
+        before = state.get("summary", "")
+        reply, log = self.ask_llm(state, "summary", summary_messages(before, old))
+        # The summary only helps, so an error does not stop the turn. The next question tries again.
+        summary = check_summary(reply.text, before, old) if reply else None
+        if summary is None:
+            return {**log, "error": None}
+        return {**log, "summary": summary, "summarized": done + len(old)}
+
+    @guarded
     def classify(self, state: State) -> dict:
         """Find the intent, make the question complete with the chat memory."""
         message, history = state["question"], state["messages"][:-1]
-        prompt = [{"role": "system", "content": CLASSIFY_PROMPT}, *format_chat(history, message)]
+        prompt = [{"role": "system", "content": CLASSIFY_PROMPT}, *chat_memory(state)]
         reply, log = self.ask_llm(state, "intent", prompt)
         if reply is None:
             return log
@@ -304,7 +331,10 @@ class Nodes:
 
     @guarded
     def generate(self, state: State) -> dict:
-        """Ask the chosen model to answer from the chunks; AFTER an error, the reserve model."""
+        """Ask the chosen model to answer from the chunks; AFTER an error, the reserve model.
+
+        The answer is shown while it is written, but only its checked part (safe_part).
+        """
         hits = [SearchHit.model_validate(chunk) for chunk in state["retrieved_chunks"]]
         question = state["question"]
         if state["query"] != question:
@@ -313,7 +343,16 @@ class Nodes:
         route = Route(state["provider"], state["route_reason"])
         earlier = [m["content"] for m in state["messages"] if m["role"] == "assistant"]
         prompt = build_messages(question, hits, earlier[-1] if earlier else "")
-        reply, log = self.ask_llm(state, "answer", prompt, kind, route)
+        allowed, show, shown = [hit.citation_id for hit in hits], get_stream_writer(), ""
+
+        def on_text(raw: str) -> None:
+            nonlocal shown
+            text = safe_part(raw, allowed)
+            if text != shown:
+                show(text)
+                shown = text
+
+        reply, log = self.ask_llm(state, "answer", prompt, kind, route, on_text)
         last = log["llm_calls"][-1]
         return {
             **log,
@@ -366,8 +405,7 @@ class Nodes:
     def ticket_draft(self, state: State) -> dict:
         """Prepare a draft. Nothing is saved here."""
         check_budget(state)
-        messages = format_chat(state["messages"][:-1], state["question"])
-        prompt = [{"role": "system", "content": TICKET_PROMPT}, *messages]
+        prompt = [{"role": "system", "content": TICKET_PROMPT}, *chat_memory(state)]
         reply, log = self.ask_llm(state, "draft", prompt)
         if reply is None:
             return log
@@ -430,6 +468,12 @@ class Nodes:
         return {"messages": [{"role": "assistant", "content": state["answer"]}]}
 
 
+def chat_memory(state: State) -> list[dict]:
+    """The chat for the LLM: a summary of the older messages, the last ones and the new one."""
+    recent = state["messages"][state.get("summarized", 0) : -1]
+    return format_chat(recent, state["question"], state.get("summary", ""))
+
+
 def show_ticket(ticket: Ticket) -> str:
     """The saved ticket, with the detail the user added before Approve."""
     description = ticket.description.replace("\n", "\n\n")  # Markdown joins single lines
@@ -446,10 +490,13 @@ def to_plain(result: SearchResult) -> dict:
 # ---- conditional edges ----------------------------------------------------
 
 
-def after_quick_reply(state: State) -> Literal["classify", "finish", "recover"]:
+def after_quick_reply(state: State) -> Literal["summarize", "classify", "finish", "recover"]:
     if state["error"]:
         return "recover"
-    return "finish" if state["answer"] else "classify"
+    if state["answer"]:
+        return "finish"
+    waiting = len(state["messages"]) - 1 - state.get("summarized", 0)
+    return "summarize" if waiting >= config.SUMMARY_AFTER_MESSAGES else "classify"
 
 
 def after_classify(

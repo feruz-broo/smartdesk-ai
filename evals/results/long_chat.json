@@ -1,0 +1,2008 @@
+{
+ "summary": {
+  "totals": {
+   "chats": 2,
+   "first_problem_in_draft": 2,
+   "summary_calls": 4,
+   "input_tokens_of_memory_jobs": 24333,
+   "cost_of_memory_jobs_usd": 0.005291,
+   "cost_usd": 0.013317,
+   "errors": 0,
+   "live_answers": 19,
+   "first_text_seconds_p50": 2.69,
+   "whole_answer_seconds_p50": 2.84,
+   "parts_are_beginnings": true
+  },
+  "chats": [
+   {
+    "turns": [
+     {
+      "message": "Kestrel Connect shows VPN-502 when I work from Hamburg. What does it mean?",
+      "intent": "knowledge",
+      "answer": "VPN-502 means the VPN gateway is down or under maintenance [KB-VPN-002#001]. Check the service status page first — do not reinstall the client, as it will not help [KB-VPN-002#001]. If the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 6.52,
+      "first_text_seconds": 6.36,
+      "parts_shown": 51,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.2,
+        "prompt_tokens_estimate": 444,
+        "prompt_tokens": 420,
+        "completion_tokens": 44,
+        "cost_usd": 0.000103536
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.98,
+        "prompt_tokens_estimate": 2815,
+        "prompt_tokens": 2709,
+        "completion_tokens": 95,
+        "cost_usd": 0.000588012
+       }
+      ],
+      "cost_usd": 0.0006915479999999999,
+      "ticket_draft": null
+     },
+     {
+      "message": "I waited and tried again, it did not help.",
+      "intent": "knowledge",
+      "answer": "The only remaining step in the source is the one you've already reached: if the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001]. There are no further steps in that article beyond what you've already done [KB-VPN-002#001].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.07,
+      "first_text_seconds": 2.92,
+      "parts_shown": 25,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.03,
+        "prompt_tokens_estimate": 549,
+        "prompt_tokens": 528,
+        "completion_tokens": 57,
+        "cost_usd": 0.000113904
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.69,
+        "prompt_tokens_estimate": 2821,
+        "prompt_tokens": 2713,
+        "completion_tokens": 84,
+        "cost_usd": 0.0008770679999999999
+       }
+      ],
+      "cost_usd": 0.000990972,
+      "ticket_draft": null
+     },
+     {
+      "message": "Different question: how big can my mailbox be?",
+      "intent": "knowledge",
+      "answer": "Your personal mailbox can hold up to **50 GB** [KB-EMAIL-006#000]. You'll get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.83,
+      "first_text_seconds": 2.69,
+      "parts_shown": 35,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.84,
+        "prompt_tokens_estimate": 654,
+        "prompt_tokens": 627,
+        "completion_tokens": 31,
+        "cost_usd": 0.00011240399999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.68,
+        "prompt_tokens_estimate": 2242,
+        "prompt_tokens": 2197,
+        "completion_tokens": 73,
+        "cost_usd": 0.00018221999999999997
+       }
+      ],
+      "cost_usd": 0.00029462399999999995,
+      "ticket_draft": null
+     },
+     {
+      "message": "And how large can an attachment be?",
+      "intent": "knowledge",
+      "answer": "An email, including its attachments, can be up to **25 MB** [KB-EMAIL-006#000]. Files larger than that should be shared as a link from the company file share rather than split into several emails [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.7,
+      "first_text_seconds": 2.59,
+      "parts_shown": 33,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.87,
+        "prompt_tokens_estimate": 731,
+        "prompt_tokens": 713,
+        "completion_tokens": 32,
+        "cost_usd": 0.00010177199999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.72,
+        "prompt_tokens_estimate": 2201,
+        "prompt_tokens": 2124,
+        "completion_tokens": 66,
+        "cost_usd": 0.000264816
+       }
+      ],
+      "cost_usd": 0.000366588,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I add an office printer?",
+      "intent": "knowledge",
+      "answer": "On Windows:\n\n1. Open **Company Portal** and install **Kestrel Printers** — this adds all printers and drivers [KB-PRN-001#000].\n2. Alternatively, go to **Settings → Bluetooth & devices → Printers & scanners → Add device** and choose a printer starting with `PRN-` or `KR-SecurePrint` [KB-PRN-001#000].\n3. Print a test page [KB-PRN-001#000].\n\nOn macOS, install **Kestrel Printers** from Company Portal, then open **System Settings → Printers & Scanners** — the printers are listed automatically [KB-PRN-001#000]. You don't need administrator rights and shouldn't download drivers from the internet [KB-PRN-001#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.04,
+      "first_text_seconds": 2.76,
+      "parts_shown": 79,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.84,
+        "prompt_tokens_estimate": 811,
+        "prompt_tokens": 792,
+        "completion_tokens": 32,
+        "cost_usd": 8.784e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.88,
+        "prompt_tokens_estimate": 2156,
+        "prompt_tokens": 2135,
+        "completion_tokens": 176,
+        "cost_usd": 0.000701172
+       }
+      ],
+      "cost_usd": 0.000789012,
+      "ticket_draft": null
+     },
+     {
+      "message": "The printer shows PRN-401 when I release my print job.",
+      "intent": "knowledge",
+      "answer": "PRN-401 means your badge is not registered for secure printing, or the card reader cannot read it [KB-PRN-002#000].\n\n1. Hold the badge flat on the reader for 2 seconds [KB-PRN-002#000].\n2. If it still fails, register your badge at reception — tap it on the registration reader and enter your employee number; registration works immediately [KB-PRN-003#000].\n3. You can also release the job by entering your employee number and PIN on the printer screen [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.71,
+      "first_text_seconds": 2.51,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.86,
+        "prompt_tokens_estimate": 955,
+        "prompt_tokens": 948,
+        "completion_tokens": 40,
+        "cost_usd": 0.000106608
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.77,
+        "prompt_tokens_estimate": 2587,
+        "prompt_tokens": 2542,
+        "completion_tokens": 129,
+        "cost_usd": 0.00027765599999999993
+       }
+      ],
+      "cost_usd": 0.00038426399999999994,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I connect my own phone to the office Wi-Fi?",
+      "intent": "knowledge",
+      "answer": "To connect your personal phone, you first need to register it, then join the **KR-Devices** network (personal devices are never allowed on KR-Corp) [KB-WIFI-002#000][KB-WIFI-004#000].\n\n1. On the phone, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].\n2. Sign in with your company email address and password, and approve the MFA prompt [KB-WIFI-004#000].\n3. Accept the terms and give the device a name [KB-WIFI-004#000].\n4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that KR-Devices gives internet access and company email in the mobile mail app, but not file shares or the VPN [KB-WIFI-004#000]. Would you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 4.86,
+      "first_text_seconds": 4.58,
+      "parts_shown": 83,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "summary",
+        "provider": "deepseek",
+        "reason": "small job (summary)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.05,
+        "prompt_tokens_estimate": 498,
+        "prompt_tokens": 484,
+        "completion_tokens": 104,
+        "cost_usd": 0.00027
+       },
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.55,
+        "prompt_tokens_estimate": 919,
+        "prompt_tokens": 890,
+        "completion_tokens": 37,
+        "cost_usd": 0.00019850399999999998
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.89,
+        "prompt_tokens_estimate": 3045,
+        "prompt_tokens": 2911,
+        "completion_tokens": 200,
+        "cost_usd": 0.000962772
+       }
+      ],
+      "cost_usd": 0.001431276,
+      "ticket_draft": null
+     },
+     {
+      "message": "How many devices can I register?",
+      "intent": "knowledge",
+      "answer": "You can register up to **2** personal devices per employee [KB-WIFI-004#000]. Registration lasts **12 months**, after which you must register the device again [KB-WIFI-004#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.76,
+      "first_text_seconds": 2.68,
+      "parts_shown": 24,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.94,
+        "prompt_tokens_estimate": 1058,
+        "prompt_tokens": 1038,
+        "completion_tokens": 37,
+        "cost_usd": 0.000130008
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.77,
+        "prompt_tokens_estimate": 2446,
+        "prompt_tokens": 2358,
+        "completion_tokens": 56,
+        "cost_usd": 0.00058644
+       }
+      ],
+      "cost_usd": 0.0007164480000000001,
+      "ticket_draft": null
+     },
+     {
+      "message": "What is the minimum length for a password?",
+      "intent": "knowledge",
+      "answer": "The minimum password length is **14 characters**; a passphrase of several random words is recommended [KB-PWD-002#000]. Note that an older document (v1) specified 8 characters, but the current policy replaces it [KB-PWD-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.89,
+      "first_text_seconds": 2.74,
+      "parts_shown": 27,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.76,
+        "prompt_tokens_estimate": 1131,
+        "prompt_tokens": 1108,
+        "completion_tokens": 33,
+        "cost_usd": 0.000108576
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.06,
+        "prompt_tokens_estimate": 2519,
+        "prompt_tokens": 2469,
+        "completion_tokens": 69,
+        "cost_usd": 0.000371916
+       }
+      ],
+      "cost_usd": 0.000480492,
+      "ticket_draft": null
+     },
+     {
+      "message": "Does it expire?",
+      "intent": "clarification",
+      "answer": "What should not expire — the password, the device registration, or something else?",
+      "error": null,
+      "search_mode": null,
+      "seconds": 1.9,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502, PRN-401.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device in Settings; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card reader cannot read it; hold badge flat 2 seconds, register badge at reception with employee number, or release with employee number and PIN. No ...",
+      "llm_calls": [
+       {
+        "job": "summary",
+        "provider": "deepseek",
+        "reason": "small job (summary)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.28,
+        "prompt_tokens_estimate": 671,
+        "prompt_tokens": 646,
+        "completion_tokens": 230,
+        "cost_usd": 0.0004698
+       },
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.6,
+        "prompt_tokens_estimate": 987,
+        "prompt_tokens": 942,
+        "completion_tokens": 45,
+        "cost_usd": 0.000223704
+       }
+      ],
+      "cost_usd": 0.000693504,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I request a program that is not in Company Portal?",
+      "intent": "knowledge",
+      "answer": "Create a ticket in category **Software** and include: the program name and version, the vendor's website, why you need it for your work, the yearly license cost if known, and how many people need it [KB-SW-002#000].\n\nIt then goes through approval: your manager approves the business need, IT security reviews the program (3 to 5 working days), Finance approves the cost if a paid license is needed, and IT adds the program to Company Portal for you [KB-SW-002#000]. Note that free programs, trials and browser extensions also need approval [KB-SW-002#000].\n\nWould you like me to create a support ticket for this request?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.86,
+      "first_text_seconds": 2.66,
+      "parts_shown": 66,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502, PRN-401.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device in Settings; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card reader cannot read it; hold badge flat 2 seconds, register badge at reception with employee number, or release with employee number and PIN. No ...",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.92,
+        "prompt_tokens_estimate": 1026,
+        "prompt_tokens": 976,
+        "completion_tokens": 37,
+        "cost_usd": 0.00011140799999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.75,
+        "prompt_tokens_estimate": 1928,
+        "prompt_tokens": 1861,
+        "completion_tokens": 142,
+        "cost_usd": 0.000691068
+       }
+      ],
+      "cost_usd": 0.000802476,
+      "ticket_draft": null
+     },
+     {
+      "message": "Open a ticket about the first problem I told you about.",
+      "intent": "ticket",
+      "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+      "error": null,
+      "search_mode": null,
+      "seconds": 1.56,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502, PRN-401.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page, do not reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device in Settings; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card reader cannot read it; hold badge flat 2 seconds, register badge at reception with employee number, or release with employee number and PIN. No ...",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.88,
+        "prompt_tokens_estimate": 1171,
+        "prompt_tokens": 1111,
+        "completion_tokens": 37,
+        "cost_usd": 0.00011427600000000002
+       },
+       {
+        "job": "draft",
+        "provider": "deepseek",
+        "reason": "small job (draft)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.66,
+        "prompt_tokens_estimate": 1092,
+        "prompt_tokens": 1041,
+        "completion_tokens": 73,
+        "cost_usd": 0.0003622679999999999
+       }
+      ],
+      "cost_usd": 0.0004765439999999999,
+      "ticket_draft": {
+       "subject": "VPN-502 when connecting with Kestrel Connect from Hamburg",
+       "description": "Kestrel Connect shows error VPN-502 when working from Hamburg. The user waited and tried again, but it did not help. The suggested steps did not help.",
+       "category": "vpn",
+       "priority": "medium"
+      }
+     }
+    ],
+    "first_problem_in_draft": true
+   },
+   {
+    "turns": [
+     {
+      "message": "Kestrel Connect shows VPN-502 when I work from Hamburg. What does it mean?",
+      "intent": "knowledge",
+      "answer": "VPN-502 means the VPN gateway is down or under maintenance [KB-VPN-002#001]. Check the service status page first — don't reinstall the client, as it won't help [KB-VPN-002#001]. If the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 6.64,
+      "first_text_seconds": 6.48,
+      "parts_shown": 49,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.0,
+        "prompt_tokens_estimate": 444,
+        "prompt_tokens": 420,
+        "completion_tokens": 44,
+        "cost_usd": 0.000103536
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.79,
+        "prompt_tokens_estimate": 2815,
+        "prompt_tokens": 2709,
+        "completion_tokens": 95,
+        "cost_usd": 0.000588012
+       }
+      ],
+      "cost_usd": 0.0006915479999999999,
+      "ticket_draft": null
+     },
+     {
+      "message": "I waited and tried again, it did not help.",
+      "intent": "knowledge",
+      "answer": "I found related documents but could not give an answer backed by them. I can help you create a support ticket instead.",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 4.08,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.02,
+        "prompt_tokens_estimate": 548,
+        "prompt_tokens": 528,
+        "completion_tokens": 57,
+        "cost_usd": 0.000113904
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.76,
+        "prompt_tokens_estimate": 2820,
+        "prompt_tokens": 2713,
+        "completion_tokens": 88,
+        "cost_usd": 0.000204492
+       }
+      ],
+      "cost_usd": 0.000318396,
+      "ticket_draft": null
+     },
+     {
+      "message": "Different question: how big can my mailbox be?",
+      "intent": "knowledge",
+      "answer": "Your personal mailbox can hold up to **50 GB** [KB-EMAIL-006#000]. You get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.7,
+      "first_text_seconds": 2.54,
+      "parts_shown": 35,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.99,
+        "prompt_tokens_estimate": 594,
+        "prompt_tokens": 567,
+        "completion_tokens": 31,
+        "cost_usd": 9.4404e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.65,
+        "prompt_tokens_estimate": 2191,
+        "prompt_tokens": 2153,
+        "completion_tokens": 72,
+        "cost_usd": 0.00016782
+       }
+      ],
+      "cost_usd": 0.00026222400000000003,
+      "ticket_draft": null
+     },
+     {
+      "message": "And how large can an attachment be?",
+      "intent": "knowledge",
+      "answer": "An email, including attachments, can be up to **25 MB** [KB-EMAIL-006#000]. Files larger than 25 MB should be shared as a link from the company file share rather than split into several emails [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.47,
+      "first_text_seconds": 2.39,
+      "parts_shown": 34,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.81,
+        "prompt_tokens_estimate": 670,
+        "prompt_tokens": 652,
+        "completion_tokens": 32,
+        "cost_usd": 8.3472e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.67,
+        "prompt_tokens_estimate": 2200,
+        "prompt_tokens": 2123,
+        "completion_tokens": 67,
+        "cost_usd": 0.00015282
+       }
+      ],
+      "cost_usd": 0.00023629199999999998,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I add an office printer?",
+      "intent": "knowledge",
+      "answer": "On Windows:\n\n1. Open **Company Portal** and install **Kestrel Printers** — this adds all printers and drivers [KB-PRN-001#000].\n2. Alternatively, go to **Settings → Bluetooth & devices → Printers & scanners → Add device** and choose a printer starting with `PRN-` or `KR-SecurePrint` [KB-PRN-001#000].\n3. Print a test page [KB-PRN-001#000].\n\nOn macOS, install **Kestrel Printers** from Company Portal, then open **System Settings → Printers & Scanners** — the printers are listed automatically [KB-PRN-001#000]. You don't need administrator rights and shouldn't download drivers from the internet [KB-PRN-001#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.5,
+      "first_text_seconds": 3.23,
+      "parts_shown": 79,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.87,
+        "prompt_tokens_estimate": 749,
+        "prompt_tokens": 732,
+        "completion_tokens": 32,
+        "cost_usd": 0.000107472
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.78,
+        "prompt_tokens_estimate": 2155,
+        "prompt_tokens": 2136,
+        "completion_tokens": 176,
+        "cost_usd": 0.00028752
+       }
+      ],
+      "cost_usd": 0.000394992,
+      "ticket_draft": null
+     },
+     {
+      "message": "The printer shows PRN-401 when I release my print job.",
+      "intent": "knowledge",
+      "answer": "PRN-401 means your badge is not registered for secure printing, or the card reader cannot read it [KB-PRN-002#000].\n\n1. Hold the badge flat on the reader for 2 seconds [KB-PRN-002#000].\n2. If it still fails, register your badge at reception — tap it on the registration reader and enter your employee number; registration works immediately [KB-PRN-003#000].\n3. You can also release the job by entering your employee number and PIN on the printer screen [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.76,
+      "first_text_seconds": 2.58,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.92,
+        "prompt_tokens_estimate": 894,
+        "prompt_tokens": 888,
+        "completion_tokens": 40,
+        "cost_usd": 0.00012623999999999998
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.69,
+        "prompt_tokens_estimate": 2587,
+        "prompt_tokens": 2542,
+        "completion_tokens": 129,
+        "cost_usd": 0.00024002399999999998
+       }
+      ],
+      "cost_usd": 0.00036626399999999993,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I connect my own phone to the office Wi-Fi?",
+      "intent": "knowledge",
+      "answer": "To connect your personal phone, you first need to register it, then join the **KR-Devices** network (personal devices are never allowed on KR-Corp) [KB-WIFI-002#000][KB-WIFI-004#000].\n\n1. On the phone, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].\n2. Sign in with your company email address and password and approve the MFA prompt [KB-WIFI-004#000].\n3. Accept the terms and give the device a name [KB-WIFI-004#000].\n4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that KR-Devices gives internet access and company email in the mobile mail app, but not file shares or the VPN [KB-WIFI-004#000]. Would you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 4.21,
+      "first_text_seconds": 3.92,
+      "parts_shown": 83,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Still open: VPN-502 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "summary",
+        "provider": "deepseek",
+        "reason": "small job (summary)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.18,
+        "prompt_tokens_estimate": 437,
+        "prompt_tokens": 423,
+        "completion_tokens": 128,
+        "cost_usd": 0.0002805
+       },
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.48,
+        "prompt_tokens_estimate": 947,
+        "prompt_tokens": 915,
+        "completion_tokens": 37,
+        "cost_usd": 0.000206004
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.15,
+        "prompt_tokens_estimate": 3045,
+        "prompt_tokens": 2911,
+        "completion_tokens": 199,
+        "cost_usd": 0.00032182799999999997
+       }
+      ],
+      "cost_usd": 0.0008083319999999999,
+      "ticket_draft": null
+     },
+     {
+      "message": "How many devices can I register?",
+      "intent": "knowledge",
+      "answer": "You can register up to **2** personal devices per employee [KB-WIFI-004#000]. Registration lasts **12 months**, after which you must register the device again [KB-WIFI-004#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.53,
+      "first_text_seconds": 2.44,
+      "parts_shown": 24,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Still open: VPN-502 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.84,
+        "prompt_tokens_estimate": 1086,
+        "prompt_tokens": 1063,
+        "completion_tokens": 37,
+        "cost_usd": 9.9876e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.64,
+        "prompt_tokens_estimate": 2445,
+        "prompt_tokens": 2357,
+        "completion_tokens": 56,
+        "cost_usd": 0.00017218799999999999
+       }
+      ],
+      "cost_usd": 0.000272064,
+      "ticket_draft": null
+     },
+     {
+      "message": "What is the minimum length for a password?",
+      "intent": "knowledge",
+      "answer": "The minimum password length is **14 characters**; a passphrase of several random words is recommended [KB-PWD-002#000]. Note that an older document (v1) specified 8 characters, but the current policy replaced it [KB-PWD-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.84,
+      "first_text_seconds": 2.7,
+      "parts_shown": 27,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Still open: VPN-502 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. No ticket numbers.",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.76,
+        "prompt_tokens_estimate": 1159,
+        "prompt_tokens": 1133,
+        "completion_tokens": 33,
+        "cost_usd": 0.00011607599999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.6,
+        "prompt_tokens_estimate": 2519,
+        "prompt_tokens": 2469,
+        "completion_tokens": 69,
+        "cost_usd": 0.000146124
+       }
+      ],
+      "cost_usd": 0.0002622,
+      "ticket_draft": null
+     },
+     {
+      "message": "Does it expire?",
+      "intent": "clarification",
+      "answer": "What does \"it\" refer to — the password, the device registration, or something else?",
+      "error": null,
+      "search_mode": null,
+      "seconds": 2.24,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502 unresolved; PRN-401 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device starting with PRN- or KR-SecurePrint; print test page; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card ...",
+      "llm_calls": [
+       {
+        "job": "summary",
+        "provider": "deepseek",
+        "reason": "small job (summary)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.44,
+        "prompt_tokens_estimate": 699,
+        "prompt_tokens": 671,
+        "completion_tokens": 269,
+        "cost_usd": 0.0005241
+       },
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.79,
+        "prompt_tokens_estimate": 988,
+        "prompt_tokens": 944,
+        "completion_tokens": 48,
+        "cost_usd": 0.000227904
+       }
+      ],
+      "cost_usd": 0.000752004,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I request a program that is not in Company Portal?",
+      "intent": "knowledge",
+      "answer": "Create a ticket in category **Software** and include: the program name and version, the vendor's website, why you need it for your work, the yearly license cost if known, and how many people need it [KB-SW-002#000].\n\nThe request then goes through approval: your manager approves the business need, IT security reviews the program (3 to 5 working days), Finance approves the cost if a paid license is needed, and IT adds the program to Company Portal for you [KB-SW-002#000]. Note that free programs, free trials and browser extensions also need approval [KB-SW-002#000].\n\nWould you like me to create a support ticket for this request?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.82,
+      "first_text_seconds": 2.58,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502 unresolved; PRN-401 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device starting with PRN- or KR-SecurePrint; print test page; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card ...",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.51,
+        "prompt_tokens_estimate": 1027,
+        "prompt_tokens": 981,
+        "completion_tokens": 37,
+        "cost_usd": 0.00011290799999999998
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.09,
+        "prompt_tokens_estimate": 1929,
+        "prompt_tokens": 1864,
+        "completion_tokens": 144,
+        "cost_usd": 0.00024278399999999998
+       }
+      ],
+      "cost_usd": 0.00035569199999999995,
+      "ticket_draft": null
+     },
+     {
+      "message": "Open a ticket about the first problem I told you about.",
+      "intent": "ticket",
+      "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+      "error": null,
+      "search_mode": null,
+      "seconds": 1.66,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "User: Kestrel Connect shows VPN-502 when working from Hamburg; waited and tried again, did not help. Asked how big the mailbox can be. Asked how large an attachment can be. Asked how to add an office printer. Printer shows PRN-401 when releasing a print job. Still open: VPN-502 unresolved; PRN-401 unresolved.\nAssistant: VPN-502 means VPN gateway down or under maintenance; check service status page first, don't reinstall client; if no outage and error lasts over 30 minutes, create ticket with category VPN. Could not answer the retry question from documents, offered a support ticket. Personal mailbox up to 50 GB, warning at 45 GB, at 50 GB cannot send and error MAIL-552. Email including attachments up to 25 MB; larger files shared as link from company file share. On Windows, install Kestrel Printers via Company Portal or add device starting with PRN- or KR-SecurePrint; print test page; no admin rights, no internet drivers. PRN-401 means badge not registered for secure printing or card ...",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.84,
+        "prompt_tokens_estimate": 1172,
+        "prompt_tokens": 1111,
+        "completion_tokens": 44,
+        "cost_usd": 0.000122676
+       },
+       {
+        "job": "draft",
+        "provider": "deepseek",
+        "reason": "small job (draft)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.81,
+        "prompt_tokens_estimate": 1093,
+        "prompt_tokens": 1041,
+        "completion_tokens": 100,
+        "cost_usd": 0.000357036
+       }
+      ],
+      "cost_usd": 0.000479712,
+      "ticket_draft": {
+       "subject": "VPN-502 when connecting with Kestrel Connect from Hamburg",
+       "description": "Kestrel Connect shows error VPN-502 when working from Hamburg. The user waited and tried again, but it did not help. The suggested steps did not help. The issue is still unresolved.",
+       "category": "vpn",
+       "priority": "medium"
+      }
+     }
+    ],
+    "first_problem_in_draft": true
+   }
+  ]
+ },
+ "whole_chat": {
+  "totals": {
+   "chats": 2,
+   "first_problem_in_draft": 2,
+   "summary_calls": 0,
+   "input_tokens_of_memory_jobs": 27250,
+   "cost_of_memory_jobs_usd": 0.003658,
+   "cost_usd": 0.008405,
+   "errors": 0,
+   "live_answers": 20,
+   "first_text_seconds_p50": 2.6950000000000003,
+   "whole_answer_seconds_p50": 2.87,
+   "parts_are_beginnings": true
+  },
+  "chats": [
+   {
+    "turns": [
+     {
+      "message": "Kestrel Connect shows VPN-502 when I work from Hamburg. What does it mean?",
+      "intent": "knowledge",
+      "answer": "VPN-502 means the VPN gateway is down or under maintenance [KB-VPN-002#001]. Check the service status page first — do not reinstall the client, as it will not help [KB-VPN-002#001]. If the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 4.06,
+      "first_text_seconds": 3.89,
+      "parts_shown": 51,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.34,
+        "prompt_tokens_estimate": 444,
+        "prompt_tokens": 420,
+        "completion_tokens": 44,
+        "cost_usd": 0.000103536
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.64,
+        "prompt_tokens_estimate": 2815,
+        "prompt_tokens": 2709,
+        "completion_tokens": 95,
+        "cost_usd": 0.00017406
+       }
+      ],
+      "cost_usd": 0.000277596,
+      "ticket_draft": null
+     },
+     {
+      "message": "I waited and tried again, it did not help.",
+      "intent": "knowledge",
+      "answer": "The only remaining step in the source is: if the service status page shows no outage and the error has lasted more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001]. Nothing else new is left in that article.\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.79,
+      "first_text_seconds": 2.7,
+      "parts_shown": 19,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.12,
+        "prompt_tokens_estimate": 549,
+        "prompt_tokens": 528,
+        "completion_tokens": 57,
+        "cost_usd": 0.000113904
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.64,
+        "prompt_tokens_estimate": 2821,
+        "prompt_tokens": 2713,
+        "completion_tokens": 66,
+        "cost_usd": 0.00014046000000000002
+       }
+      ],
+      "cost_usd": 0.00025436400000000003,
+      "ticket_draft": null
+     },
+     {
+      "message": "Different question: how big can my mailbox be?",
+      "intent": "knowledge",
+      "answer": "Your personal mailbox can be up to **50 GB** [KB-EMAIL-006#000]. You get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000]. Note that an older document (v1) listed a 10 GB limit, but the current version raised it to 50 GB [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.99,
+      "first_text_seconds": 2.74,
+      "parts_shown": 56,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.14,
+        "prompt_tokens_estimate": 637,
+        "prompt_tokens": 609,
+        "completion_tokens": 31,
+        "cost_usd": 0.000107004
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.73,
+        "prompt_tokens_estimate": 2229,
+        "prompt_tokens": 2187,
+        "completion_tokens": 107,
+        "cost_usd": 0.00018238800000000002
+       }
+      ],
+      "cost_usd": 0.000289392,
+      "ticket_draft": null
+     },
+     {
+      "message": "And how large can an attachment be?",
+      "intent": "knowledge",
+      "answer": "An email, including its attachments, can be up to **25 MB** [KB-EMAIL-006#000]. Files larger than 25 MB should be shared as a link from the company file share rather than split into several emails [KB-EMAIL-006#000]. An older document (v1) listed 20 MB, but the current version raised it to 25 MB [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.53,
+      "first_text_seconds": 2.38,
+      "parts_shown": 51,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.88,
+        "prompt_tokens_estimate": 742,
+        "prompt_tokens": 729,
+        "completion_tokens": 32,
+        "cost_usd": 0.00010657200000000001
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.64,
+        "prompt_tokens_estimate": 2225,
+        "prompt_tokens": 2150,
+        "completion_tokens": 99,
+        "cost_usd": 0.000236952
+       }
+      ],
+      "cost_usd": 0.000343524,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I add an office printer?",
+      "intent": "knowledge",
+      "answer": "On Windows:\n\n1. Open **Company Portal** and install **Kestrel Printers** — this adds all printers and drivers [KB-PRN-001#000].\n2. Alternatively, go to **Settings → Bluetooth & devices → Printers & scanners → Add device** and pick a printer starting with `PRN-` or `KR-SecurePrint` [KB-PRN-001#000].\n3. Print a test page [KB-PRN-001#000].\n\nOn macOS, install **Kestrel Printers** from Company Portal, then open **System Settings → Printers & Scanners** — the printers appear automatically [KB-PRN-001#000]. You don't need administrator rights and shouldn't download drivers from the internet [KB-PRN-001#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.82,
+      "first_text_seconds": 2.56,
+      "parts_shown": 78,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.84,
+        "prompt_tokens_estimate": 847,
+        "prompt_tokens": 841,
+        "completion_tokens": 32,
+        "cost_usd": 0.00010253999999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.76,
+        "prompt_tokens_estimate": 2177,
+        "prompt_tokens": 2160,
+        "completion_tokens": 175,
+        "cost_usd": 0.00029351999999999997
+       }
+      ],
+      "cost_usd": 0.00039605999999999995,
+      "ticket_draft": null
+     },
+     {
+      "message": "The printer shows PRN-401 when I release my print job.",
+      "intent": "knowledge",
+      "answer": "PRN-401 means your badge is not registered for secure printing, or the card reader cannot read it [KB-PRN-002#000].\n\n1. Hold the badge flat on the reader for 2 seconds [KB-PRN-002#000].\n2. If it still fails, register your badge at reception — tap it on the registration reader and enter your employee number; registration works immediately [KB-PRN-003#000].\n3. You can also release the job by entering your employee number and PIN on the printer screen [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 4.09,
+      "first_text_seconds": 3.91,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.86,
+        "prompt_tokens_estimate": 991,
+        "prompt_tokens": 999,
+        "completion_tokens": 40,
+        "cost_usd": 0.000121908
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.78,
+        "prompt_tokens_estimate": 2586,
+        "prompt_tokens": 2541,
+        "completion_tokens": 129,
+        "cost_usd": 0.000277356
+       }
+      ],
+      "cost_usd": 0.000399264,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I connect my own phone to the office Wi-Fi?",
+      "intent": "knowledge",
+      "answer": "To connect your personal phone, you first need to register it, then join the **KR-Devices** network (personal devices are never allowed on KR-Corp) [KB-WIFI-002#000][KB-WIFI-004#000].\n\n1. On the phone, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].\n2. Sign in with your company email address and password and approve the MFA prompt [KB-WIFI-004#000].\n3. Accept the terms and give the device a name [KB-WIFI-004#000].\n4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that KR-Devices gives internet access and company email in the mobile mail app, but not file shares or the VPN [KB-WIFI-004#000]. Would you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.14,
+      "first_text_seconds": 2.85,
+      "parts_shown": 83,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.89,
+        "prompt_tokens_estimate": 1135,
+        "prompt_tokens": 1137,
+        "completion_tokens": 37,
+        "cost_usd": 0.000122076
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.19,
+        "prompt_tokens_estimate": 3045,
+        "prompt_tokens": 2911,
+        "completion_tokens": 199,
+        "cost_usd": 0.00032182799999999997
+       }
+      ],
+      "cost_usd": 0.00044390399999999996,
+      "ticket_draft": null
+     },
+     {
+      "message": "How many devices can I register?",
+      "intent": "knowledge",
+      "answer": "You can register up to **2** personal devices per employee [KB-WIFI-004#000]. Each registration lasts **12 months**, after which you must register the device again [KB-WIFI-004#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.85,
+      "first_text_seconds": 2.76,
+      "parts_shown": 25,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.91,
+        "prompt_tokens_estimate": 1274,
+        "prompt_tokens": 1285,
+        "completion_tokens": 37,
+        "cost_usd": 0.000128844
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.57,
+        "prompt_tokens_estimate": 2445,
+        "prompt_tokens": 2357,
+        "completion_tokens": 57,
+        "cost_usd": 0.00013575599999999998
+       }
+      ],
+      "cost_usd": 0.0002646,
+      "ticket_draft": null
+     },
+     {
+      "message": "What is the minimum length for a password?",
+      "intent": "knowledge",
+      "answer": "The minimum password length is **14 characters**; a passphrase of several random words is recommended [KB-PWD-002#000].",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.62,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.83,
+        "prompt_tokens_estimate": 1348,
+        "prompt_tokens": 1356,
+        "completion_tokens": 33,
+        "cost_usd": 0.000145344
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.68,
+        "prompt_tokens_estimate": 2520,
+        "prompt_tokens": 2470,
+        "completion_tokens": 28,
+        "cost_usd": 0.00013485599999999998
+       }
+      ],
+      "cost_usd": 0.0002802,
+      "ticket_draft": null
+     },
+     {
+      "message": "Does it expire?",
+      "intent": "knowledge",
+      "answer": "No — there is no scheduled expiry. Change your password only when you suspect someone knows it, or when IT asks you to [KB-PWD-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.01,
+      "first_text_seconds": 2.95,
+      "parts_shown": 11,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.15,
+        "prompt_tokens_estimate": 1387,
+        "prompt_tokens": 1393,
+        "completion_tokens": 30,
+        "cost_usd": 0.00011521200000000001
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.78,
+        "prompt_tokens_estimate": 2571,
+        "prompt_tokens": 2462,
+        "completion_tokens": 46,
+        "cost_usd": 0.0005680080000000001
+       }
+      ],
+      "cost_usd": 0.00068322,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I request a program that is not in Company Portal?",
+      "intent": "knowledge",
+      "answer": "Create a ticket in category **Software** and include: the program name and version, the vendor's website, why you need it for your work, the yearly license cost if known, and how many people need it [KB-SW-002#000].\n\nThen the approval steps follow: your manager approves the business need, IT security reviews the program (3 to 5 working days), Finance approves the cost if a paid license is needed, and IT adds the program to Company Portal for you [KB-SW-002#000]. Note that free programs, free trials and browser extensions also need approval [KB-SW-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.08,
+      "first_text_seconds": 2.88,
+      "parts_shown": 66,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.07,
+        "prompt_tokens_estimate": 1453,
+        "prompt_tokens": 1457,
+        "completion_tokens": 37,
+        "cost_usd": 0.00010518
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.98,
+        "prompt_tokens_estimate": 1952,
+        "prompt_tokens": 1883,
+        "completion_tokens": 142,
+        "cost_usd": 0.000246084
+       }
+      ],
+      "cost_usd": 0.000351264,
+      "ticket_draft": null
+     },
+     {
+      "message": "Open a ticket about the first problem I told you about.",
+      "intent": "ticket",
+      "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+      "error": null,
+      "search_mode": null,
+      "seconds": 1.57,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.86,
+        "prompt_tokens_estimate": 1598,
+        "prompt_tokens": 1593,
+        "completion_tokens": 47,
+        "cost_usd": 0.000120348
+       },
+       {
+        "job": "draft",
+        "provider": "deepseek",
+        "reason": "small job (draft)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.69,
+        "prompt_tokens_estimate": 1519,
+        "prompt_tokens": 1523,
+        "completion_tokens": 69,
+        "cost_usd": 0.000464436
+       }
+      ],
+      "cost_usd": 0.000584784,
+      "ticket_draft": {
+       "subject": "Kestrel Connect VPN-502 when working from Hamburg",
+       "description": "Kestrel Connect shows error VPN-502 when the user works from Hamburg. The user waited and tried again, but the suggested steps did not help.",
+       "category": "vpn",
+       "priority": "medium"
+      }
+     }
+    ],
+    "first_problem_in_draft": true
+   },
+   {
+    "turns": [
+     {
+      "message": "Kestrel Connect shows VPN-502 when I work from Hamburg. What does it mean?",
+      "intent": "knowledge",
+      "answer": "VPN-502 means the VPN gateway is down or under maintenance [KB-VPN-002#001]. Check the service status page first — do not reinstall the client, as it will not help [KB-VPN-002#001]. If the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.87,
+      "first_text_seconds": 3.71,
+      "parts_shown": 51,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.83,
+        "prompt_tokens_estimate": 444,
+        "prompt_tokens": 420,
+        "completion_tokens": 44,
+        "cost_usd": 0.000103536
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.75,
+        "prompt_tokens_estimate": 2815,
+        "prompt_tokens": 2709,
+        "completion_tokens": 95,
+        "cost_usd": 0.00017406
+       }
+      ],
+      "cost_usd": 0.000277596,
+      "ticket_draft": null
+     },
+     {
+      "message": "I waited and tried again, it did not help.",
+      "intent": "knowledge",
+      "answer": "You've already checked the status page and waited, so the only remaining step from the source is: if the status page shows no outage and the error lasts more than 30 minutes, create a ticket with category **VPN** [KB-VPN-002#001]. Nothing else is listed for VPN-502.\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.71,
+      "first_text_seconds": 2.63,
+      "parts_shown": 17,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.92,
+        "prompt_tokens_estimate": 549,
+        "prompt_tokens": 528,
+        "completion_tokens": 57,
+        "cost_usd": 0.000113904
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.76,
+        "prompt_tokens_estimate": 2821,
+        "prompt_tokens": 2713,
+        "completion_tokens": 75,
+        "cost_usd": 0.00015125999999999998
+       }
+      ],
+      "cost_usd": 0.00026516399999999997,
+      "ticket_draft": null
+     },
+     {
+      "message": "Different question: how big can my mailbox be?",
+      "intent": "knowledge",
+      "answer": "Your personal mailbox can hold up to **50 GB** [KB-EMAIL-006#000]. You'll get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.57,
+      "first_text_seconds": 2.43,
+      "parts_shown": 35,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.82,
+        "prompt_tokens_estimate": 646,
+        "prompt_tokens": 618,
+        "completion_tokens": 31,
+        "cost_usd": 0.000109704
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.64,
+        "prompt_tokens_estimate": 2238,
+        "prompt_tokens": 2196,
+        "completion_tokens": 73,
+        "cost_usd": 0.000144288
+       }
+      ],
+      "cost_usd": 0.00025399200000000003,
+      "ticket_draft": null
+     },
+     {
+      "message": "And how large can an attachment be?",
+      "intent": "knowledge",
+      "answer": "A message including attachments can be up to **25 MB** [KB-EMAIL-006#000]. Files larger than 25 MB should be shared as a link from the company file share rather than split into several emails [KB-EMAIL-006#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.57,
+      "first_text_seconds": 2.48,
+      "parts_shown": 34,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.87,
+        "prompt_tokens_estimate": 723,
+        "prompt_tokens": 704,
+        "completion_tokens": 32,
+        "cost_usd": 9.9072e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.63,
+        "prompt_tokens_estimate": 2201,
+        "prompt_tokens": 2124,
+        "completion_tokens": 65,
+        "cost_usd": 0.00015072
+       }
+      ],
+      "cost_usd": 0.000249792,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I add an office printer?",
+      "intent": "knowledge",
+      "answer": "On Windows:\n\n1. Open **Company Portal** and install **Kestrel Printers** — this adds all printers and drivers [KB-PRN-001#000].\n2. Alternatively, go to **Settings → Bluetooth & devices → Printers & scanners → Add device** and choose a printer starting with `PRN-` or `KR-SecurePrint` [KB-PRN-001#000].\n3. Print a test page [KB-PRN-001#000].\n\nOn macOS, install **Kestrel Printers** from Company Portal, then open **System Settings → Printers & Scanners**; the printers are listed automatically [KB-PRN-001#000]. You don't need administrator rights and shouldn't download drivers from the internet [KB-PRN-001#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.22,
+      "first_text_seconds": 2.69,
+      "parts_shown": 78,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.8,
+        "prompt_tokens_estimate": 802,
+        "prompt_tokens": 782,
+        "completion_tokens": 32,
+        "cost_usd": 8.484000000000001e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.11,
+        "prompt_tokens_estimate": 2155,
+        "prompt_tokens": 2134,
+        "completion_tokens": 176,
+        "cost_usd": 0.00028691999999999997
+       }
+      ],
+      "cost_usd": 0.00037175999999999995,
+      "ticket_draft": null
+     },
+     {
+      "message": "The printer shows PRN-401 when I release my print job.",
+      "intent": "knowledge",
+      "answer": "PRN-401 means your badge is not registered for secure printing, or the card reader cannot read it [KB-PRN-002#000].\n\n1. Hold the badge flat on the reader for 2 seconds [KB-PRN-002#000].\n2. If it still fails, register your badge at reception — tap it on the registration reader and enter your employee number; registration works immediately [KB-PRN-003#000].\n3. You can also release the job by entering your employee number and PIN on the printer screen [KB-PRN-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.8,
+      "first_text_seconds": 2.61,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.79,
+        "prompt_tokens_estimate": 946,
+        "prompt_tokens": 938,
+        "completion_tokens": 40,
+        "cost_usd": 0.000103608
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.95,
+        "prompt_tokens_estimate": 2587,
+        "prompt_tokens": 2542,
+        "completion_tokens": 129,
+        "cost_usd": 0.00024002399999999998
+       }
+      ],
+      "cost_usd": 0.00034363199999999997,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I connect my own phone to the office Wi-Fi?",
+      "intent": "knowledge",
+      "answer": "To connect your personal phone, you need to register it first — personal devices can't join KR-Corp [KB-WIFI-002#000].\n\n1. On the phone, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].\n2. Sign in with your company email address and password and approve the MFA prompt [KB-WIFI-004#000].\n3. Accept the terms and give the device a name [KB-WIFI-004#000].\n4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].\n\nNote that KR-Devices gives internet access and company email only — no file shares or VPN [KB-WIFI-004#000]. Would you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 3.55,
+      "first_text_seconds": 3.26,
+      "parts_shown": 78,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.06,
+        "prompt_tokens_estimate": 1090,
+        "prompt_tokens": 1076,
+        "completion_tokens": 37,
+        "cost_usd": 0.00010377599999999999
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.94,
+        "prompt_tokens_estimate": 3045,
+        "prompt_tokens": 2911,
+        "completion_tokens": 172,
+        "cost_usd": 0.000289428
+       }
+      ],
+      "cost_usd": 0.00039320399999999997,
+      "ticket_draft": null
+     },
+     {
+      "message": "How many devices can I register?",
+      "intent": "knowledge",
+      "answer": "You can register up to **2** personal devices per employee on KR-Devices [KB-WIFI-004#000]. Registration lasts **12 months**, after which you must register the device again [KB-WIFI-004#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.42,
+      "first_text_seconds": 2.34,
+      "parts_shown": 24,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.82,
+        "prompt_tokens_estimate": 1229,
+        "prompt_tokens": 1223,
+        "completion_tokens": 36,
+        "cost_usd": 0.00010904399999999998
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.55,
+        "prompt_tokens_estimate": 2425,
+        "prompt_tokens": 2337,
+        "completion_tokens": 61,
+        "cost_usd": 0.00017218799999999999
+       }
+      ],
+      "cost_usd": 0.00028123199999999997,
+      "ticket_draft": null
+     },
+     {
+      "message": "What is the minimum length for a password?",
+      "intent": "knowledge",
+      "answer": "The minimum password length is **14 characters**; a passphrase of several random words is recommended [KB-PWD-002#000]. Note that an older document (v1) specified 8 characters, but the current policy replaced it [KB-PWD-002#000].\n\nWould you like me to create a support ticket for you?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.68,
+      "first_text_seconds": 2.54,
+      "parts_shown": 27,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.92,
+        "prompt_tokens_estimate": 1305,
+        "prompt_tokens": 1298,
+        "completion_tokens": 33,
+        "cost_usd": 9.0312e-05
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.7,
+        "prompt_tokens_estimate": 2522,
+        "prompt_tokens": 2474,
+        "completion_tokens": 69,
+        "cost_usd": 0.00018525599999999996
+       }
+      ],
+      "cost_usd": 0.00027556799999999996,
+      "ticket_draft": null
+     },
+     {
+      "message": "Does it expire?",
+      "intent": "clarification",
+      "answer": "Do you mean whether your password expires, or whether the device registration expires?",
+      "error": null,
+      "search_mode": null,
+      "seconds": 0.93,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.92,
+        "prompt_tokens_estimate": 1385,
+        "prompt_tokens": 1376,
+        "completion_tokens": 45,
+        "cost_usd": 0.00012811200000000002
+       }
+      ],
+      "cost_usd": 0.00012811200000000002,
+      "ticket_draft": null
+     },
+     {
+      "message": "How do I request a program that is not in Company Portal?",
+      "intent": "knowledge",
+      "answer": "Create a ticket in category **Software** and include: the program name and version, the vendor's website, why you need it for your work, the yearly license cost if known, and how many people need it [KB-SW-002#000].\n\nThe request then goes through approval: your manager approves the business need, IT security reviews the program (3 to 5 working days), Finance approves the cost if a paid license is needed, and IT adds the program to Company Portal for you [KB-SW-002#000]. Note that free programs, free trials and browser extensions also need approval [KB-SW-002#000].\n\nWould you like me to create a support ticket for this request?",
+      "error": null,
+      "search_mode": "reranked",
+      "seconds": 2.89,
+      "first_text_seconds": 2.67,
+      "parts_shown": 68,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.6,
+        "prompt_tokens_estimate": 1425,
+        "prompt_tokens": 1409,
+        "completion_tokens": 37,
+        "cost_usd": 0.000128412
+       },
+       {
+        "job": "answer",
+        "provider": "deepseek",
+        "reason": "routine question; qwen is not set up",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.77,
+        "prompt_tokens_estimate": 1929,
+        "prompt_tokens": 1860,
+        "completion_tokens": 144,
+        "cost_usd": 0.00024158399999999998
+       }
+      ],
+      "cost_usd": 0.000369996,
+      "ticket_draft": null
+     },
+     {
+      "message": "Open a ticket about the first problem I told you about.",
+      "intent": "ticket",
+      "answer": "Here is the ticket draft. Nothing is saved until you approve it.",
+      "error": null,
+      "search_mode": null,
+      "seconds": 1.67,
+      "first_text_seconds": null,
+      "parts_shown": 0,
+      "parts_are_beginnings": true,
+      "summary": "",
+      "llm_calls": [
+       {
+        "job": "intent",
+        "provider": "deepseek",
+        "reason": "small job (intent)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 1.01,
+        "prompt_tokens_estimate": 1570,
+        "prompt_tokens": 1539,
+        "completion_tokens": 47,
+        "cost_usd": 0.00014178
+       },
+       {
+        "job": "draft",
+        "provider": "deepseek",
+        "reason": "small job (draft)",
+        "fallback": false,
+        "status": "ok",
+        "seconds": 0.65,
+        "prompt_tokens_estimate": 1491,
+        "prompt_tokens": 1469,
+        "completion_tokens": 68,
+        "cost_usd": 0.000484668
+       }
+      ],
+      "cost_usd": 0.0006264479999999999,
+      "ticket_draft": {
+       "subject": "Kestrel Connect VPN-502 error when working from Hamburg",
+       "description": "Kestrel Connect shows error VPN-502 when working from Hamburg. The user waited and tried again, but the suggested steps did not help.",
+       "category": "vpn",
+       "priority": "medium"
+      }
+     }
+    ],
+    "first_problem_in_draft": true
+   }
+  ]
+ }
+}

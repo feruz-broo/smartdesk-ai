@@ -195,8 +195,13 @@ MAX_WRITES = 1
 # has already started can still run until its own timeout.
 TURN_BUDGET_SECONDS = 90.0
 TURN_BUDGET_USD = 0.01  # a normal turn costs about $0.001
-GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 13
-HISTORY_MESSAGES = 6  # earlier messages shown to the LLM (memory of the chat)
+GRAPH_RECURSION_LIMIT = 20  # nodes per run; the longest path has 14
+# Memory of the chat. The LLM sees the last messages as they are; when SUMMARY_AFTER_MESSAGES
+# have come together, all but the last HISTORY_MESSAGES are replaced by a short summary.
+# So one more small call in about every third question of a long chat.
+HISTORY_MESSAGES = 6
+SUMMARY_AFTER_MESSAGES = 12
+SUMMARY_MAX_CHARS = 1000
 PREVIOUS_ANSWER_CHARS = 2500  # the last answer, shown to the model so it does not repeat it
 HISTORY_MESSAGE_CHARS = 500  # a longer one loses its middle
 

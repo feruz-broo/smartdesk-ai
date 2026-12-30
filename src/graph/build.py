@@ -21,6 +21,7 @@ def build_graph(
     graph = StateGraph(State)
     for name in (
         "quick_reply",
+        "summarize",
         "classify",
         "retrieve",
         "assess",
@@ -40,6 +41,7 @@ def build_graph(
 
     graph.add_edge(START, "quick_reply")
     graph.add_conditional_edges("quick_reply", n.after_quick_reply)
+    graph.add_conditional_edges("summarize", n.error_or("classify"), ["classify", "recover"])
     graph.add_conditional_edges("classify", n.after_classify)
     # knowledge
     graph.add_conditional_edges("retrieve", n.error_or("assess"), ["assess", "recover"])

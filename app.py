@@ -130,11 +130,18 @@ if question and question.strip():
     st.session_state.messages.append(user_message)
     show(user_message)
 
-    with st.spinner("Working on it..."):
+    writing = st.empty()  # the answer while it is written; the finished one replaces it
+    with writing.chat_message("assistant"), st.spinner("Working on it..."):
+        live = chat.LiveText(st.empty().markdown)
         reply = service().ask(
-            st.session_state.thread_id, st.session_state.user_id, user_message.content
+            st.session_state.thread_id,
+            st.session_state.user_id,
+            user_message.content,
+            on_text=live.show,
         )
-    st.session_state.messages.append(reply)
+        st.session_state.messages.append(reply)
+        live.finish()
+    writing.empty()
     if reply.ticket_draft:
         st.rerun()  # draw the buttons and lock the input
     show(reply)
@@ -144,7 +151,7 @@ with st.sidebar:
     st.button("New chat", key="new_chat", on_click=new_chat, type="primary", icon="➕")
     st.caption(f"Questions in this chat: {count_questions(st.session_state.messages)}")
     st.caption(f"Model cost in this chat: <= ${total_cost(st.session_state.messages):.5f}")
-    st.caption("The assistant remembers the last messages of this chat.")
+    st.caption("The assistant remembers this chat: the last messages and a summary of older ones.")
     used = service().limits.used_share() if service().limits else 0.0
     if used >= config.LIMIT_WARNING_SHARE:
         st.warning(f"{used:.0%} of the daily limit of the demo is used.")

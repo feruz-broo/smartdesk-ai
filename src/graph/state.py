@@ -1,7 +1,7 @@
 """The graph's typed state: everything the nodes know about one chat.
 
 Only plain values (str, int, dict, list), so SQLite checkpoints can store it.
-`messages` and `turn` live as long as the chat. All other fields are about the
+`messages`, `summary`, `summarized` and `turn` live as long as the chat. All other fields are about the
 current question and are reset by new_turn().
 """
 
@@ -32,7 +32,7 @@ class TokenUsage(TypedDict):
 class LlmCall(TypedDict):
     """One line of the routing log. No prompts and no answers here."""
 
-    job: str  # intent, rewrite, answer or draft
+    job: str  # summary, intent, rewrite, answer or draft
     provider: str
     reason: str
     fallback: bool  # True: the reserve model after an error
@@ -49,6 +49,8 @@ class State(TypedDict, total=False):
     thread_id: str
     user_id: str
     messages: Annotated[list[dict], operator.add]  # nodes return only the new ones
+    summary: str  # what the older messages said
+    summarized: int  # how many messages, from the start, are in the summary
     turn: int
     # the current question
     question: str  # what the user wrote, without secrets

@@ -127,6 +127,23 @@ def check_citations(text: str, allowed: list[str]) -> tuple[str, list[str], list
     return text, valid, invalid
 
 
+def safe_part(raw: str, allowed: list[str]) -> str:
+    """What may already be shown of an answer that is still being written.
+
+    Nothing until the first valid citation, because an answer without one is never shown.
+    Then only complete words and complete citations, checked like the finished answer.
+    So everything the user sees early is the beginning of the final, checked text.
+    """
+    raw = raw.lstrip()
+    if raw.startswith(NOT_FOUND):
+        return ""
+    part = raw[: max(raw.rfind(" "), raw.rfind("\n"), 0)]
+    if part.rfind("[") > part.rfind("]"):
+        part = part[: part.rfind("[")]  # an open bracket: maybe half of a citation
+    text, valid, _ = check_citations(part, allowed)
+    return text if valid else ""
+
+
 def answer_question(
     question: str,
     filters: SearchFilters | dict | None = None,

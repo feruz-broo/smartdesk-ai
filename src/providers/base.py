@@ -4,10 +4,12 @@ The graph knows only this file. Each provider (DeepSeek now, Qwen in Step 13)
 hides its own API behind the same two methods:
 
     invoke(messages, options) -> ChatResult   or raises ProviderError
+                                 on_text: also shows the text while it is being written
     health()                  -> Health       never raises
 """
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
@@ -77,10 +79,19 @@ class ProviderError(RuntimeError):
         super().__init__(f"{provider}: {detail or ERROR_TEXT[kind]} ({kind}).")
 
 
+# Gets all the text that is written so far, not only the new piece. It is not checked yet.
+OnText = Callable[[str], None]
+
+
 class Provider(Protocol):
     name: str
 
-    def invoke(self, messages: list[dict], options: InvokeOptions | None = None) -> ChatResult: ...
+    def invoke(
+        self,
+        messages: list[dict],
+        options: InvokeOptions | None = None,
+        on_text: OnText | None = None,
+    ) -> ChatResult: ...
 
     def health(self) -> Health: ...
 

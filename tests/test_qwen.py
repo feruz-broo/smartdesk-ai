@@ -148,3 +148,15 @@ def test_qwen_is_not_available_from_the_start(server, two_providers, state):
 def test_no_test_can_reach_the_internet():
     with pytest.raises(pytest.fail.Exception, match="internet"):
         socket.create_connection(("example.com", 443), timeout=1)
+
+
+def test_answer_in_pieces_gives_the_same_result(server):
+    server.answers = ["Reconnect to the VPN."]
+    parts = []
+    streamed = QwenProvider(server.client()).invoke([], on_text=parts.append)
+    whole = QwenProvider(server.client()).invoke([])
+    assert streamed.text == whole.text == parts[-1]
+    assert parts[0] == "Recon" and len(parts) == 5
+    assert (streamed.usage.prompt_tokens, streamed.usage.cache_hit_tokens) == (900, 400)
+    assert server.requests[0]["stream_options"] == {"include_usage": True}
+    assert "stream" not in server.requests[1]

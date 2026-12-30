@@ -1,4 +1,4 @@
-Tests with fakes, c6fc711, 2026-12-30, Python 3.11, Windows. Run in 4 parts: python -m pytest -v
+Tests with fakes, 32cfc7b, 2026-12-30, Python 3.11, Windows. Run in 4 parts: python -m pytest -v
 
 ## Part 1
 tests/test_graph.py::test_knowledge_question_gets_an_answer_with_citations PASSED
@@ -44,7 +44,24 @@ tests/test_graph.py::test_turn_budget_stops_before_the_next_call[TURN_BUDGET_SEC
 tests/test_graph.py::test_turn_budget_stops_before_the_next_call[TURN_BUDGET_USD] PASSED
 tests/test_graph.py::test_spend_stops_at_the_limit PASSED
 tests/test_graph.py::test_diagram_in_docs_matches_the_code PASSED
-============================= 43 passed in 5.67s ==============================
+tests/test_live_answer.py::test_every_part_is_the_beginning_of_the_checked_answer PASSED
+tests/test_live_answer.py::test_nothing_is_shown_before_the_first_source PASSED
+tests/test_live_answer.py::test_user_sees_the_answer_grow PASSED
+tests/test_live_answer.py::test_answer_without_sources_is_never_shown PASSED
+tests/test_live_answer.py::test_model_that_fails_in_the_middle_is_replaced PASSED
+tests/test_live_answer.py::test_click_during_the_answer_does_not_lose_the_turn PASSED
+tests/test_summary.py::test_short_chat_has_no_summary PASSED
+tests/test_summary.py::test_long_chat_gets_a_summary_every_third_question PASSED
+tests/test_summary.py::test_codes_survive_even_if_the_model_forgets_them PASSED
+tests/test_summary.py::test_ticket_draft_sees_the_summary PASSED
+tests/test_summary.py::test_bad_summary_changes_nothing[] PASSED
+tests/test_summary.py::test_bad_summary_changes_nothing[User: VPN-999 fails.] PASSED
+tests/test_summary.py::test_bad_summary_changes_nothing[bad2] PASSED
+tests/test_summary.py::test_every_chat_has_its_own_summary PASSED
+tests/test_summary.py::test_check_summary PASSED
+tests/test_summary.py::test_user_words_are_not_cut_before_the_summary PASSED
+tests/test_summary.py::test_prompt_of_a_short_chat_is_the_same_as_before PASSED
+============================= 60 passed in 10.76s =============================
 
 ## Part 2
 tests/test_router.py::test_routes_by_kind_of_job PASSED
@@ -150,7 +167,8 @@ tests/test_qwen.py::test_qwen_is_not_available_from_the_start[down] PASSED
 tests/test_qwen.py::test_qwen_is_not_available_from_the_start[loading] PASSED
 tests/test_qwen.py::test_qwen_is_not_available_from_the_start[slow] PASSED
 tests/test_qwen.py::test_no_test_can_reach_the_internet PASSED
-============================= 103 passed in 5.14s =============================
+tests/test_qwen.py::test_answer_in_pieces_gives_the_same_result PASSED
+============================= 104 passed in 5.49s =============================
 
 ## Part 3
 tests/test_hosting.py::test_a_server_without_a_good_password_is_closed[] PASSED
@@ -226,7 +244,7 @@ tests/test_exam.py::test_run_report_and_human_check PASSED
 tests/test_exam.py::test_failed_judge_is_reported PASSED
 tests/test_exam.py::test_money_limit PASSED
 tests/test_exam.py::test_tokens_of_all_messages_are_counted PASSED
-======================== 73 passed, 1 warning in 8.13s ========================
+======================== 73 passed, 1 warning in 9.58s ========================
 
 ## Part 4
 tests/test_answer.py::test_answer_with_valid_citations PASSED
@@ -405,6 +423,11 @@ tests/test_providers.py::test_missing_key_is_a_clear_error PASSED
 tests/test_providers.py::test_client_settings PASSED
 tests/test_providers.py::test_health_ok_is_free_and_quick PASSED
 tests/test_providers.py::test_health_reports_problems_and_never_raises PASSED
+tests/test_providers.py::test_pieces_are_shown_and_the_price_is_the_same PASSED
+tests/test_providers.py::test_answer_that_breaks_off_is_an_error[None] PASSED
+tests/test_providers.py::test_answer_that_breaks_off_is_an_error[insufficient_system_resource] PASSED
+tests/test_providers.py::test_connection_lost_in_the_middle_is_an_error PASSED
+tests/test_providers.py::test_slow_pieces_do_not_stretch_the_timeout PASSED
 tests/test_rerank.py::test_reranker_sends_config_and_sorts_by_score PASSED
 tests/test_rerank.py::test_reranker_refuses_missing_results PASSED
 tests/test_rerank.py::test_rerank_changes_the_order_and_keeps_text_with_its_id PASSED
@@ -528,7 +551,7 @@ tests/test_tune_hybrid.py::test_tie_without_default_takes_the_closest PASSED
 tests/test_vast_offers.py::test_real_price_adds_our_disk_size PASSED
 tests/test_vast_offers.py::test_download_cost_is_q4_plus_q5_files PASSED
 tests/test_vast_offers.py::test_search_sends_filters_and_timeout PASSED
-====================== 299 passed, 7 deselected in 9.14s ======================
+====================== 304 passed, 7 deselected in 9.64s ======================
 
 ## Real services: python -m pytest -m integration -k test_real_model (2026-12-30)
 2 passed (DeepSeek reachable, DeepSeek answers), 2 skipped (no Qwen server rented), 3 not selected

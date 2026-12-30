@@ -159,7 +159,7 @@ def rented(monkeypatch, tmp_path):
 class Judge:
     name, calls = "deepseek", 0
 
-    def invoke(self, messages, options=None):
+    def invoke(self, messages, options=None, on_text=None):
         self.calls += 1
         count = messages[1]["content"].split("<expected_facts>\n")[1].split("\n</")[0].count("\n")
         verdict = {"facts": [True] * (count + 1), "contradicts": False}

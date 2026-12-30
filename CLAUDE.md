@@ -39,6 +39,7 @@ Layout:
 - `src/chat.py`: runs the graph for one user and chat; `src/answer.py`: prompt and citation check
 - `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
 - `src/search_cache.py`: search results saved for one hour; not used in experiments
+- `src/answer.py` `safe_part()`: the only text shown while an answer is written; never show the raw text of a model
 - `src/tracing.py`: LangSmith traces; everything goes through `clean()` first (`docs/langsmith.md`)
 - `src/access.py`, `src/limits.py`, `src/health.py`: password, usage limits and service check of the online demo (`docs/hosting.md`)
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
@@ -76,6 +77,7 @@ Layout:
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
 - Run dev cases through the whole graph (PAID, about $0.0005 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
 - Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
+- Check a long chat, its summary and live answers (PAID, about $0.02 and 44 rerank requests): `python scripts/check_long_chat.py --out FILE [--only summary]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
 - Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01] [--chunks 3]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free)

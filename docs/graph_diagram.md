@@ -12,6 +12,7 @@ config:
 graph TD;
 	__start__([<p>__start__</p>]):::first
 	quick_reply(quick_reply)
+	summarize(summarize)
 	classify(classify)
 	retrieve(retrieve)
 	assess(assess)
@@ -46,6 +47,7 @@ graph TD;
 	quick_reply -.-> classify;
 	quick_reply -.-> finish;
 	quick_reply -.-> recover;
+	quick_reply -.-> summarize;
 	recover --> finish;
 	retrieve -.-> assess;
 	retrieve -.-> recover;
@@ -57,6 +59,8 @@ graph TD;
 	router -.-> recover;
 	service_status -.-> finish;
 	service_status -.-> recover;
+	summarize -.-> classify;
+	summarize -.-> recover;
 	ticket_draft -.-> approval;
 	ticket_draft -.-> recover;
 	ticket_lookup -.-> finish;
