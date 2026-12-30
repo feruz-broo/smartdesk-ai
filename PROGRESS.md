@@ -122,7 +122,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] Daily usage limits, request rate limits and spending alerts (Module 06): `src/limits.py`, the alert is a warning in the sidebar and in the log
 - [x] Summarize long chat history to save tokens (Module 06): 11% fewer input tokens in a chat of 12 messages, but not cheaper (`docs/graph.md`)
 - [x] Stream answers in the chat where practical (Module 09): only the checked part is shown (`safe_part` in `src/answer.py`)
-- [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08). The sheet is ready (`evals/results/review.csv`, 19 answers); the student has to fill it in
+- [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08). Partly done: the student checked 5 of 19 answers (`evals/results/review.csv`, 5 of 5 as the judge), Claude the other 14 (`review_claude.csv`, not a human check); see `docs/evaluation.md`
 - [x] For each major technology, cite the docs used, the access date and one design choice (Module 12): `docs/sources.md`
 
 ## Problems and open questions
