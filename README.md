@@ -11,6 +11,9 @@ An IT support assistant for a fictional small company. It answers questions abou
 - **Cited answers:** hybrid search (meaning + exact keywords) with reranking, so error codes such as `VPN-403` are found
 - **Honest refusals:** says so when the knowledge base has no answer
 - **Safe tickets:** draft, then approve or reject, then exactly one ticket
+- **Live answers:** the text appears while it is written, but only the part with checked citations
+- **Long chats:** older messages become a short summary, so the bot still knows the first problem ([docs/graph.md](docs/graph.md))
+- **Saved searches:** the same search within one hour is not sent to Pinecone again ([docs/rerank.md](docs/rerank.md))
 - **Service status:** answers "is the VPN down?" from a made-up status file
 - **Model router:** Qwen and DeepSeek behind one interface, with one fallback if a model fails. While no Qwen server is rented, DeepSeek answers everything
 - **Traces:** every step of every question in LangSmith, without passwords, emails, phone numbers and user IDs ([docs/langsmith.md](docs/langsmith.md))
@@ -122,6 +125,8 @@ The final evaluation on the 40 held-out questions is **not done yet**. So far on
 | Ticket safety and user isolation | 100% | not measured | 100% (n=30) |
 
 DeepSeek, 2026-12-29; rules and all variants: [docs/evaluation.md](docs/evaluation.md). A message costs about $0.0005 and takes 2.8 s (median).
+
+DeepSeek also grades the answers, in a separate call. The student checked 5 of the 19 graded answers and agreed with it in all 5; Claude, also an AI model, checked the other 14 ([docs/evaluation.md](docs/evaluation.md)).
 
 User stories with the real DeepSeek: 48 of 48 messages passed the automatic check, 16 messages in 3 runs ([docs/user_stories.md](docs/user_stories.md)).
 
