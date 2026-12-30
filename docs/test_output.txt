@@ -1,0 +1,525 @@
+Tests with fakes, 05108a6, 2026-12-30, Python 3.11, Windows. Run in 4 parts: python -m pytest -v
+
+## Part 1
+tests/test_graph.py::test_knowledge_question_gets_an_answer_with_citations PASSED
+tests/test_graph.py::test_weak_evidence_is_rewritten_only_once PASSED
+tests/test_graph.py::test_failed_rewrite_goes_on_with_the_first_search PASSED
+tests/test_graph.py::test_nothing_found_means_no_answer_call PASSED
+tests/test_graph.py::test_answers_without_a_real_source_are_not_shown[NOT_FOUND-I could not find this in the knowledge base. I can help you create a support ticket instead.] PASSED
+tests/test_graph.py::test_answers_without_a_real_source_are_not_shown[Trust me.-shown1] PASSED
+tests/test_graph.py::test_answers_without_a_real_source_are_not_shown[Do this [KB-FAKE-001#000].-shown2] PASSED
+tests/test_graph.py::test_unclear_and_out_of_scope_do_not_search PASSED
+tests/test_graph.py::test_error_code_is_searched_not_asked_about PASSED
+tests/test_graph.py::test_status_is_read_from_the_file PASSED
+tests/test_graph.py::test_unreadable_intent_only_searches PASSED
+tests/test_graph.py::test_second_question_uses_the_first_one PASSED
+tests/test_graph.py::test_answer_prompt_shows_the_previous_answer PASSED
+tests/test_graph.py::test_standalone_query_protects_error_codes PASSED
+tests/test_graph.py::test_chat_memory_keeps_the_end_of_a_long_answer PASSED
+tests/test_graph.py::test_chats_are_separate_and_private PASSED
+tests/test_graph.py::test_draft_waits_and_saves_nothing PASSED
+tests/test_graph.py::test_approve_creates_exactly_one_ticket PASSED
+tests/test_graph.py::test_missing_detail_is_asked_and_saved_with_the_ticket PASSED
+tests/test_graph.py::test_draft_without_a_usable_question[None] PASSED
+tests/test_graph.py::test_draft_without_a_usable_question[] PASSED
+tests/test_graph.py::test_draft_without_a_usable_question[5] PASSED
+tests/test_graph.py::test_draft_without_a_usable_question[question3] PASSED
+tests/test_graph.py::test_details_do_not_replace_the_approval PASSED
+tests/test_graph.py::test_long_details_fit_into_the_ticket PASSED
+tests/test_graph.py::test_reject_creates_nothing PASSED
+tests/test_graph.py::test_only_an_exact_approval_counts[True] PASSED
+tests/test_graph.py::test_only_an_exact_approval_counts[approve] PASSED
+tests/test_graph.py::test_only_an_exact_approval_counts[yes] PASSED
+tests/test_graph.py::test_only_an_exact_approval_counts[answer3] PASSED
+tests/test_graph.py::test_only_an_exact_approval_counts[answer4] PASSED
+tests/test_graph.py::test_strangers_old_keys_and_new_messages_do_not_approve PASSED
+tests/test_graph.py::test_create_ticket_node_checks_the_approval_itself PASSED
+tests/test_graph.py::test_draft_survives_an_app_restart PASSED
+tests/test_graph.py::test_unreadable_draft_is_built_from_the_users_words PASSED
+tests/test_graph.py::test_provider_error_is_recovered PASSED
+tests/test_graph.py::test_one_fallback_at_most[True] PASSED
+tests/test_graph.py::test_one_fallback_at_most[False] PASSED
+tests/test_graph.py::test_search_error_and_bad_input_are_recovered PASSED
+tests/test_graph.py::test_turn_budget_stops_before_the_next_call[TURN_BUDGET_SECONDS] PASSED
+tests/test_graph.py::test_turn_budget_stops_before_the_next_call[TURN_BUDGET_USD] PASSED
+tests/test_graph.py::test_spend_stops_at_the_limit PASSED
+tests/test_graph.py::test_diagram_in_docs_matches_the_code PASSED
+============================= 43 passed in 5.71s ==============================
+
+## Part 2
+tests/test_router.py::test_routes_by_kind_of_job PASSED
+tests/test_router.py::test_reason_says_who_was_skipped PASSED
+tests/test_router.py::test_kinds_of_answers PASSED
+tests/test_router.py::test_reserve_is_never_the_failed_model PASSED
+tests/test_router.py::test_override_uses_one_model_only PASSED
+tests/test_router.py::test_breaker_pauses_and_tries_again PASSED
+tests/test_router.py::test_breaker_looks_at_the_kind_of_error PASSED
+tests/test_router.py::test_every_call_is_logged PASSED
+tests/test_router.py::test_reserve_model_answers_after_an_error[timeout] PASSED
+tests/test_router.py::test_reserve_model_answers_after_an_error[rate_limit] PASSED
+tests/test_router.py::test_reserve_model_answers_after_an_error[unavailable] PASSED
+tests/test_router.py::test_paused_model_is_not_asked_again PASSED
+tests/test_router.py::test_both_models_are_down PASSED
+tests/test_router.py::test_ticket_draft_has_a_reserve_and_makes_one_ticket PASSED
+tests/test_router.py::test_found_documents_are_shown_if_nobody_can_answer PASSED
+tests/test_router.py::test_override_in_the_graph PASSED
+tests/test_router.py::test_greeting_costs_nothing[Hi!-Hello] PASSED
+tests/test_router.py::test_greeting_costs_nothing[\u041f\u0440\u0438\u0432\u0435\u0442-\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435] PASSED
+tests/test_router.py::test_greeting_costs_nothing[Thank you.-welcome] PASSED
+tests/test_router.py::test_greeting_costs_nothing[\u0421\u043f\u0430\u0441\u0438\u0431\u043e!-\u041f\u043e\u0436] PASSED
+tests/test_router.py::test_greeting_with_a_question_is_a_question PASSED
+tests/test_router.py::test_same_first_question_comes_from_the_cache PASSED
+tests/test_router.py::test_answers_without_sources_are_not_cached PASSED
+tests/test_router.py::test_cache_forgets_after_an_hour PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[My password is Winter2026! and VPN fails] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[password: Winter2026!] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[The password for the VPN is Winter2026!] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[\u041c\u043e\u0439 \u043f\u0430\u0440\u043e\u043b\u044c: Winter2026!] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[\u043f\u0430\u0440\u043e\u043b\u044c \u2014 Winter2026!] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[key sk-Winter2026!abcdefghijkl] PASSED
+tests/test_router.py::test_secrets_never_leave_the_computer[card 4111 1111 1111 1111] PASSED
+tests/test_router.py::test_secret_in_ticket_details_is_masked PASSED
+tests/test_router.py::test_normal_questions_are_not_blocked[My password is expired] PASSED
+tests/test_router.py::test_normal_questions_are_not_blocked[The reset page says: password: PWD-002] PASSED
+tests/test_router.py::test_normal_questions_are_not_blocked[Is a password of 14 characters enough?] PASSED
+tests/test_router.py::test_normal_questions_are_not_blocked[Order number 1234 5678 9012 3456] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[My password is still Summer2024 and it fails] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[my new password is now set to Summer2024] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[password Summer2024! does not work] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[my pass is Summer2024!] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[login: anna / Summer2024!] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[my passwords are Summer2024! and Summer2024!] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[My secure print PIN is 482913] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[The MFA code: 482913] PASSED
+tests/test_router.py::test_secret_in_other_words_is_hidden[token hf_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[The password error is 0x80070005] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[password for Windows11 is wrong] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[I cannot login to Office365!!] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[Login fails for Anna.Smith2@kestrel.example] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[The login page is https://portal.kestrel.example/A1b#x] PASSED
+tests/test_router.py::test_ordinary_sign_in_problems_are_not_refused[The PIN is 6 digits, right?] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[password is MyDogRex!] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[my password for Outlook is MyDogRex and it fails] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[My password is sunshine] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[password: sunshine, login: anna] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[my password is "sunshine"] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[My password is still sunshine but I cannot log in] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[my password is sun$shine] PASSED
+tests/test_router.py::test_password_without_digits_is_hidden[\u041c\u043e\u0439 \u043f\u0430\u0440\u043e\u043b\u044c: \u0441\u043e\u043b\u043d\u044b\u0448\u043a\u043e] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is expired] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is incorrect.] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is wrong] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is rejected!] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is invalid] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is not working] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is locked] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is too short] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is no longer accepted] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is always refused] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is missing] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is different now] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is required every time] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is correct but I cannot log in] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password is about to expire] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[password: expired] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[My password manager is KeePass] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[The password reset page is SharePoint] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[The password is stored in Outlook] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[Is the password policy strict?] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[The new password is accepted, but VPN says VPN-403] PASSED
+tests/test_router.py::test_password_problems_are_not_refused[Password is on the blocked list] PASSED
+tests/test_router.py::test_no_false_alarm_on_our_own_documents PASSED
+tests/test_router.py::test_no_false_alarm_on_our_own_questions PASSED
+tests/test_qwen.py::test_answer_and_request PASSED
+tests/test_qwen.py::test_json_mode_and_other_options PASSED
+tests/test_qwen.py::test_price_is_the_time_on_the_gpu PASSED
+tests/test_qwen.py::test_server_problems[down-unavailable] PASSED
+tests/test_qwen.py::test_server_problems[loading-unavailable] PASSED
+tests/test_qwen.py::test_server_problems[slow-timeout] PASSED
+tests/test_qwen.py::test_wrong_key_is_seen_by_health PASSED
+tests/test_qwen.py::test_health_of_a_ready_server_and_of_another_model PASSED
+tests/test_qwen.py::test_missing_or_unsafe_settings[-k-QWEN_BASE_URL is empty] PASSED
+tests/test_qwen.py::test_missing_or_unsafe_settings[http://1.2.3.4:8080/v1-k-must start with https] PASSED
+tests/test_qwen.py::test_missing_or_unsafe_settings[https://qwen.test/v1--QWEN_API_KEY is empty] PASSED
+tests/test_qwen.py::test_safe_urls PASSED
+tests/test_qwen.py::test_qwen_joins_only_with_an_address[-names0] PASSED
+tests/test_qwen.py::test_qwen_joins_only_with_an_address[https://qwen.test/v1-names1] PASSED
+tests/test_qwen.py::test_graph_answers_with_qwen PASSED
+tests/test_qwen.py::test_qwen_stops_before_the_answer_and_deepseek_takes_over PASSED
+tests/test_qwen.py::test_qwen_is_not_available_from_the_start[down] PASSED
+tests/test_qwen.py::test_qwen_is_not_available_from_the_start[loading] PASSED
+tests/test_qwen.py::test_qwen_is_not_available_from_the_start[slow] PASSED
+tests/test_qwen.py::test_no_test_can_reach_the_internet PASSED
+============================= 103 passed in 5.05s =============================
+
+## Part 3
+tests/test_hosting.py::test_a_server_without_a_good_password_is_closed[] PASSED
+tests/test_hosting.py::test_a_server_without_a_good_password_is_closed[short] PASSED
+tests/test_hosting.py::test_own_computer_needs_no_password PASSED
+tests/test_hosting.py::test_only_the_right_password_opens_the_chat PASSED
+tests/test_hosting.py::test_one_visitor_per_minute PASSED
+tests/test_hosting.py::test_a_new_name_for_every_question_does_not_help PASSED
+tests/test_hosting.py::test_questions_per_day PASSED
+tests/test_hosting.py::test_money_per_day_and_one_warning PASSED
+tests/test_hosting.py::test_many_visitors_at_the_same_moment PASSED
+tests/test_hosting.py::test_over_the_limit_nothing_is_paid_but_a_draft_can_be_decided PASSED
+tests/test_hosting.py::test_card_shows_the_part_about_the_question PASSED
+tests/test_hosting.py::test_every_chunk_gives_a_card_text PASSED
+tests/test_hosting.py::test_text_without_headings PASSED
+tests/test_hosting.py::test_only_cited_chunks_get_cards PASSED
+tests/test_hosting.py::test_pinecone_check[found0-] PASSED
+tests/test_hosting.py::test_pinecone_check[found1-the knowledge base is empty] PASSED
+tests/test_hosting.py::test_pinecone_check[found2-PineconeError] PASSED
+tests/test_hosting.py::test_missing_qwen_is_shown_as_switched_off PASSED
+tests/test_hosting.py::test_text_for_the_secrets_field PASSED
+tests/test_hosting.py::test_two_lines_that_connect_the_site_to_qwen PASSED
+tests/test_hosting.py::test_no_qwen_lines_that_cannot_work[http://localhost:8080/v1-k] PASSED
+tests/test_hosting.py::test_no_qwen_lines_that_cannot_work[https://a/v1-] PASSED
+tests/test_chat.py::test_totals PASSED
+tests/test_chat.py::test_app_shows_question_answer_and_sources PASSED
+tests/test_chat.py::test_thread_stays_on_rerun_and_new_chat_starts_another PASSED
+tests/test_chat.py::test_ticket_buttons[approve-T-000001] PASSED
+tests/test_chat.py::test_ticket_buttons[reject-did not create] PASSED
+tests/test_chat.py::test_blank_question_is_ignored PASSED
+tests/test_chat.py::test_missing_detail_can_be_typed_before_approve PASSED
+tests/test_tracing.py::test_one_question_is_one_trace_with_all_facts PASSED
+tests/test_tracing.py::test_personal_data_is_hidden PASSED
+tests/test_tracing.py::test_message_with_a_secret_has_no_trace PASSED
+tests/test_tracing.py::test_secret_in_ticket_details_is_not_sent PASSED
+tests/test_tracing.py::test_failed_model_and_fallback_are_visible PASSED
+tests/test_tracing.py::test_failed_question_is_marked_red PASSED
+tests/test_tracing.py::test_chat_works_if_langsmith_is_down PASSED
+tests/test_tracing.py::test_nothing_is_sent_when_switched_off PASSED
+tests/test_tracing.py::test_needs_both_the_switch_and_the_key[True-k-True] PASSED
+tests/test_tracing.py::test_needs_both_the_switch_and_the_key[False-k-False] PASSED
+tests/test_tracing.py::test_needs_both_the_switch_and_the_key[True--False] PASSED
+tests/test_tracing.py::test_our_own_keys_are_hidden PASSED
+tests/test_tracing.py::test_useful_facts_stay[VPN-403] PASSED
+tests/test_tracing.py::test_useful_facts_stay[T-000001] PASSED
+tests/test_tracing.py::test_useful_facts_stay[KB-VPN-002#000] PASSED
+tests/test_tracing.py::test_useful_facts_stay[2026-12-27T09:00:00+00:00] PASSED
+tests/test_tracing.py::test_useful_facts_stay[27.12.2026] PASSED
+tests/test_tracing.py::test_useful_facts_stay[10 GB] PASSED
+tests/test_tracing.py::test_useful_facts_stay[version 2.4.1] PASSED
+tests/test_tracing.py::test_useful_facts_stay[PRN-2F-01] PASSED
+tests/test_tracing.py::test_useful_facts_stay[$0.00008] PASSED
+tests/test_exam.py::test_question PASSED
+tests/test_exam.py::test_ranking_belongs_to_the_search_that_was_used PASSED
+tests/test_exam.py::test_yes_presses_approve_and_a_second_yes_makes_no_second_ticket PASSED
+tests/test_exam.py::test_no_approval_no_ticket[turns0] PASSED
+tests/test_exam.py::test_no_approval_no_ticket[turns1] PASSED
+tests/test_exam.py::test_all_models_down PASSED
+tests/test_exam.py::test_ticket_of_another_user_stays_hidden PASSED
+tests/test_exam.py::test_no_rerank_stops_the_exam_instead_of_worse_numbers PASSED
+tests/test_exam.py::test_what_counts_as_correct[facts0-False-1-0] PASSED
+tests/test_exam.py::test_what_counts_as_correct[facts1-False-0-0] PASSED
+tests/test_exam.py::test_what_counts_as_correct[facts2-False-0-0] PASSED
+tests/test_exam.py::test_what_counts_as_correct[facts3-False-1-1] PASSED
+tests/test_exam.py::test_what_counts_as_correct[facts4-True-0-0] PASSED
+tests/test_exam.py::test_refusal_is_graded_by_the_judge PASSED
+tests/test_exam.py::test_question_back_is_not_left_to_the_judge PASSED
+tests/test_exam.py::test_judge_sees_answer_facts_and_only_cited_sources PASSED
+tests/test_exam.py::test_unusable_verdict_is_not_guessed[no json] PASSED
+tests/test_exam.py::test_unusable_verdict_is_not_guessed[reply1] PASSED
+tests/test_exam.py::test_percentile PASSED
+tests/test_exam.py::test_run_report_and_human_check PASSED
+tests/test_exam.py::test_failed_judge_is_reported PASSED
+tests/test_exam.py::test_money_limit PASSED
+tests/test_exam.py::test_tokens_of_all_messages_are_counted PASSED
+======================== 73 passed, 1 warning in 8.06s ========================
+
+## Part 4
+tests/test_answer.py::test_answer_with_valid_citations PASSED
+tests/test_answer.py::test_only_max_chunks_go_to_llm PASSED
+tests/test_answer.py::test_invented_citation_is_removed PASSED
+tests/test_answer.py::test_retrieved_but_not_sent_citation_is_invalid PASSED
+tests/test_answer.py::test_answer_without_citations_is_not_shown PASSED
+tests/test_answer.py::test_only_invented_citations_is_not_shown PASSED
+tests/test_answer.py::test_llm_says_not_found PASSED
+tests/test_answer.py::test_no_hits_asks_llm_only_for_a_rewrite PASSED
+tests/test_answer.py::test_filters_and_namespace_are_passed PASSED
+tests/test_answer.py::test_usage_and_cost_are_reported PASSED
+tests/test_answer.py::test_prompt_has_rules_sources_and_question PASSED
+tests/test_answer.py::test_chunk_cannot_close_source_tag PASSED
+tests/test_answer.py::test_check_citations_deduplicates PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[, ] PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[; ] PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[ ] PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[,] PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[ and ] PASSED
+tests/test_answer.py::test_check_citations_several_ids_in_one_bracket[, and ] PASSED
+tests/test_answer.py::test_check_citations_never_shows_an_invented_id[KB-VPN-999#000] PASSED
+tests/test_answer.py::test_check_citations_never_shows_an_invented_id[(KB-VPN-999#000)] PASSED
+tests/test_answer.py::test_check_citations_never_shows_an_invented_id[[see KB-VPN-999#000]] PASSED
+tests/test_answer.py::test_check_citations_ignores_other_brackets PASSED
+tests/test_bench.py::test_20_prompts_from_dev_cases_with_known_chunks PASSED
+tests/test_bench.py::test_request_has_the_settings_of_the_bot_and_no_cache PASSED
+tests/test_bench.py::test_checks_in_code[13-{"intent": "knowledge", "query": "q", "service": null, "clarifying_question": null}-expected0] PASSED
+tests/test_bench.py::test_checks_in_code[14-{"intent": "knowledge", "query": "q", "service": null, "clarifying_question": null}-expected1] PASSED
+tests/test_bench.py::test_checks_in_code[13-This is a knowledge question.-expected2] PASSED
+tests/test_bench.py::test_checks_in_code[12-NOT_FOUND-expected3] PASSED
+tests/test_bench.py::test_checks_in_code[12-Press Win + P.-expected4] PASSED
+tests/test_bench.py::test_checks_in_code[18-text5-expected5] PASSED
+tests/test_bench.py::test_invented_citation_is_counted PASSED
+tests/test_bench.py::test_cold_request_and_warm_up_are_not_in_the_averages PASSED
+tests/test_bench.py::test_from_rented_server_to_the_table PASSED
+tests/test_bench.py::test_facts_script_is_valid_bash PASSED
+tests/test_chunking.py::test_normalize_line_endings_spaces_and_blank_lines PASSED
+tests/test_chunking.py::test_normalize_is_stable PASSED
+tests/test_chunking.py::test_read_document_separates_metadata PASSED
+tests/test_chunking.py::test_read_document_without_metadata_fails PASSED
+tests/test_chunking.py::test_split_by_headings PASSED
+tests/test_chunking.py::test_short_text_stays_one_piece PASSED
+tests/test_chunking.py::test_long_text_is_split_within_limit_with_overlap PASSED
+tests/test_chunking.py::test_list_is_split_at_line_breaks PASSED
+tests/test_chunking.py::test_overlap_must_be_smaller_than_size PASSED
+tests/test_chunking.py::test_long_section_pieces_keep_title_and_heading PASSED
+tests/test_chunking.py::test_small_sections_are_merged PASSED
+tests/test_chunking.py::test_merge_stops_at_limit_and_keeps_order PASSED
+tests/test_chunking.py::test_whole_corpus[300-40] PASSED
+tests/test_chunking.py::test_whole_corpus[500-60] PASSED
+tests/test_chunking.py::test_whole_corpus[60-8] PASSED
+tests/test_chunking.py::test_overlap_is_12_percent_of_size PASSED
+tests/test_chunking.py::test_compared_settings_are_allowed[300] PASSED
+tests/test_chunking.py::test_compared_settings_are_allowed[500] PASSED
+tests/test_chunking.py::test_settings_outside_plan_range_are_rejected[200-24] PASSED
+tests/test_chunking.py::test_settings_outside_plan_range_are_rejected[700-84] PASSED
+tests/test_chunking.py::test_settings_outside_plan_range_are_rejected[500-40] PASSED
+tests/test_chunking.py::test_settings_outside_plan_range_are_rejected[500-100] PASSED
+tests/test_cleanup.py::test_outdated_documents_come_from_the_kb_files PASSED
+tests/test_cleanup.py::test_app_search_has_no_outdated_documents PASSED
+tests/test_cleanup.py::test_outdated_documents_can_be_asked_for PASSED
+tests/test_cleanup.py::test_category_works_together_with_current_only PASSED
+tests/test_cleanup.py::test_pinecone_filter PASSED
+tests/test_cleanup.py::test_sparse_search_skips_outdated_documents PASSED
+tests/test_cleanup.py::test_same_text_under_another_title_is_a_duplicate PASSED
+tests/test_cleanup.py::test_different_numbers_or_units_are_not_duplicates[Limit: 50 GB] PASSED
+tests/test_cleanup.py::test_different_numbers_or_units_are_not_duplicates[Limit: 10 MB] PASSED
+tests/test_cleanup.py::test_drop_duplicates_keeps_the_best_place PASSED
+tests/test_cleanup.py::test_reranker_does_not_see_duplicates PASSED
+tests/test_costs.py::test_month_prices PASSED
+tests/test_costs.py::test_break_even PASSED
+tests/test_costs.py::test_no_break_even_in_the_table PASSED
+tests/test_costs.py::test_ledger_can_be_added_up PASSED
+tests/test_deploy.py::test_rent_after_yes PASSED
+tests/test_deploy.py::test_nothing_is_rented_without_yes[] PASSED
+tests/test_deploy.py::test_nothing_is_rented_without_yes[y] PASSED
+tests/test_deploy.py::test_nothing_is_rented_without_yes[no] PASSED
+tests/test_deploy.py::test_nothing_is_rented_without_yes[YES!] PASSED
+tests/test_deploy.py::test_bad_offers_are_refused_before_paying PASSED
+tests/test_deploy.py::test_start_sends_the_key_only_through_stdin PASSED
+tests/test_deploy.py::test_start_problems PASSED
+tests/test_deploy.py::test_status_shows_the_cost PASSED
+tests/test_deploy.py::test_destroy_checks_that_the_server_is_gone PASSED
+tests/test_deploy.py::test_destroy_never_touches_other_servers PASSED
+tests/test_deploy.py::test_destroy_is_loud_if_the_server_stays PASSED
+tests/test_deploy.py::test_api_errors_do_not_show_the_key PASSED
+tests/test_deploy.py::test_server_script_from_empty_machine_to_ready PASSED
+tests/test_deploy.py::test_server_script_stops_on_problems[env0-of free GPU memory] PASSED
+tests/test_deploy.py::test_server_script_stops_on_problems[env1-does not ask for the key, so it is stopped] PASSED
+tests/test_deploy.py::test_server_script_stops_on_problems[env2-the server did not start] PASSED
+tests/test_deploy.py::test_experts_on_the_cpu_only_on_request PASSED
+tests/test_deploy.py::test_server_script_deletes_a_damaged_file PASSED
+tests/test_deploy.py::test_ssh_options_have_no_quotes PASSED
+tests/test_deploy.py::test_server_finds_its_own_libraries PASSED
+tests/test_embeddings.py::test_model_settings_are_fixed PASSED
+tests/test_embeddings.py::test_passage_embedder_sends_fixed_settings PASSED
+tests/test_embeddings.py::test_query_embedder_uses_query_type PASSED
+tests/test_embeddings.py::test_unknown_input_type_is_refused PASSED
+tests/test_embeddings.py::test_empty_and_oversized_requests_are_refused PASSED
+tests/test_embeddings.py::test_wrong_dimension_is_caught PASSED
+tests/test_embeddings.py::test_missing_vector_is_caught PASSED
+tests/test_eval_cases.py::test_dev_has_30_cases_with_the_planned_mix PASSED
+tests/test_eval_cases.py::test_heldout_mix_matches_the_plan PASSED
+tests/test_eval_cases.py::test_ids_are_unique_across_splits PASSED
+tests/test_eval_cases.py::test_relevant_chunks_exist_in_the_knowledge_base PASSED
+tests/test_eval_cases.py::test_heldout_cases_are_frozen PASSED
+tests/test_eval_cases.py::test_search_query_joins_all_turns PASSED
+tests/test_eval_cases.py::test_recall_at_k PASSED
+tests/test_eval_cases.py::test_reciprocal_rank PASSED
+tests/test_eval_dataset.py::test_without_upload_nothing_is_written PASSED
+tests/test_eval_dataset.py::test_every_case_arrives_once_with_all_its_fields[dev-30] PASSED
+tests/test_eval_dataset.py::test_every_case_arrives_once_with_all_its_fields[heldout-40] PASSED
+tests/test_eval_dataset.py::test_the_bot_does_not_get_the_right_answer PASSED
+tests/test_eval_dataset.py::test_a_case_changed_on_the_site_is_found_and_restored PASSED
+tests/test_eval_dataset.py::test_a_foreign_case_is_reported_and_not_deleted PASSED
+tests/test_eval_dataset.py::test_edited_heldout_cases_are_not_uploaded PASSED
+tests/test_hybrid.py::test_rrf_formula PASSED
+tests/test_hybrid.py::test_rrf_found_by_both_wins PASSED
+tests/test_hybrid.py::test_rrf_weights_change_the_winner PASSED
+tests/test_hybrid.py::test_rrf_needs_one_weight_per_ranking PASSED
+tests/test_hybrid.py::test_hybrid_fixes_dense_mixing_up_codes PASSED
+tests/test_hybrid.py::test_lower_sparse_weight_lets_dense_lead PASSED
+tests/test_hybrid.py::test_hybrid_keeps_dense_only_matches PASSED
+tests/test_hybrid.py::test_hybrid_ranks_scores_and_top_k PASSED
+tests/test_hybrid.py::test_hybrid_applies_filters_to_both_searches PASSED
+tests/test_local_rerank.py::test_the_bot_uses_pinecone_by_default PASSED
+tests/test_local_rerank.py::test_the_setting_switches_to_the_local_model_and_the_name_says_so PASSED
+tests/test_local_rerank.py::test_the_online_app_never_gets_the_local_address PASSED
+tests/test_local_rerank.py::test_raw_scores_become_0_to_1_best_first PASSED
+tests/test_local_rerank.py::test_the_question_and_all_texts_are_sent PASSED
+tests/test_local_rerank.py::test_a_missing_text_is_an_error PASSED
+tests/test_local_rerank.py::test_switched_off_server_falls_back_to_hybrid_and_says_why PASSED
+tests/test_local_rerank.py::test_server_error_is_unavailable_too PASSED
+tests/test_local_rerank.py::test_server_listens_only_on_this_computer PASSED
+tests/test_local_rerank.py::test_download_is_kept_only_with_the_right_checksum[True] PASSED
+tests/test_local_rerank.py::test_download_is_kept_only_with_the_right_checksum[False] PASSED
+tests/test_metadata.py::test_metadata_has_exactly_the_plan_fields PASSED
+tests/test_metadata.py::test_chunk_id_format PASSED
+tests/test_metadata.py::test_every_field_is_filled_with_a_string PASSED
+tests/test_metadata.py::test_ids_are_unique_and_match_chunk_id PASSED
+tests/test_metadata.py::test_ids_and_hashes_are_deterministic PASSED
+tests/test_metadata.py::test_metadata_matches_manifest PASSED
+tests/test_metadata.py::test_hash_changes_when_text_changes PASSED
+tests/test_metadata.py::test_hash_changes_when_only_metadata_changes PASSED
+tests/test_metadata.py::test_source_is_a_relative_posix_path PASSED
+tests/test_policies.py::test_policies_are_the_documents_that_replaced_something PASSED
+tests/test_policies.py::test_older_faq_brings_the_policy_with_the_right_number PASSED
+tests/test_policies.py::test_nothing_is_added_when_not_needed[doc_ids0] PASSED
+tests/test_policies.py::test_nothing_is_added_when_not_needed[doc_ids1] PASSED
+tests/test_policies.py::test_nothing_is_added_when_not_needed[doc_ids2] PASSED
+tests/test_policies.py::test_nothing_is_added_when_not_needed[doc_ids3] PASSED
+tests/test_policies.py::test_two_policies_fit_into_six_chunks PASSED
+tests/test_providers.py::test_empty_lines_of_a_busy_service_do_not_stretch_the_timeout PASSED
+tests/test_providers.py::test_invoke_uses_config_defaults PASSED
+tests/test_providers.py::test_options_change_one_call PASSED
+tests/test_providers.py::test_usage_has_tokens_and_cost PASSED
+tests/test_providers.py::test_empty_content_and_missing_cache_field PASSED
+tests/test_providers.py::test_our_settings_fit_the_model PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error0-timeout] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error1-unavailable] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error2-bad_request] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error3-auth] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error4-no_balance] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error5-bad_request] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error6-rate_limit] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error7-unavailable] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error8-unavailable] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error9-timeout] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error10-bad_response] PASSED
+tests/test_providers.py::test_errors_are_normalized_without_leaking[error11-bad_response] PASSED
+tests/test_providers.py::test_interrupted_reply_is_an_error[insufficient_system_resource-unavailable] PASSED
+tests/test_providers.py::test_interrupted_reply_is_an_error[content_filter-bad_response] PASSED
+tests/test_providers.py::test_reply_without_choices_is_an_error PASSED
+tests/test_providers.py::test_missing_key_is_a_clear_error PASSED
+tests/test_providers.py::test_client_settings PASSED
+tests/test_providers.py::test_health_ok_is_free_and_quick PASSED
+tests/test_providers.py::test_health_reports_problems_and_never_raises PASSED
+tests/test_rerank.py::test_reranker_sends_config_and_sorts_by_score PASSED
+tests/test_rerank.py::test_reranker_refuses_missing_results PASSED
+tests/test_rerank.py::test_rerank_changes_the_order_and_keeps_text_with_its_id PASSED
+tests/test_rerank.py::test_reranker_sees_all_candidates_but_only_top_k_come_back PASSED
+tests/test_rerank.py::test_unavailable_reranker_falls_back_to_hybrid[RateLimitError] PASSED
+tests/test_rerank.py::test_unavailable_reranker_falls_back_to_hybrid[ServiceError] PASSED
+tests/test_rerank.py::test_unavailable_reranker_falls_back_to_hybrid[PineconeConnectionError] PASSED
+tests/test_rerank.py::test_unavailable_reranker_falls_back_to_hybrid[PineconeTimeoutError] PASSED
+tests/test_rerank.py::test_unavailable_reranker_falls_back_to_hybrid[LocalRerankUnavailable] PASSED
+tests/test_rerank.py::test_other_errors_are_not_hidden PASSED
+tests/test_rerank.py::test_one_candidate_does_not_spend_a_request PASSED
+tests/test_rerank.py::test_app_answers_with_reranked_search_by_default PASSED
+tests/test_rerank.py::test_limits_from_the_plan PASSED
+tests/test_rewrite.py::test_strong_evidence_is_not_rewritten PASSED
+tests/test_rewrite.py::test_weak_evidence_gets_a_second_search_and_the_better_result_wins PASSED
+tests/test_rewrite.py::test_worse_second_search_is_ignored PASSED
+tests/test_rewrite.py::test_never_more_than_one_rewrite PASSED
+tests/test_rewrite.py::test_llm_error_keeps_the_first_result PASSED
+tests/test_rewrite.py::test_what_counts_as_weak PASSED
+tests/test_rewrite.py::test_check_rewrite[cant get in-"account lockout"\n-account lockout] PASSED
+tests/test_rewrite.py::test_check_rewrite[vpn-403 pls help-VPN access denied-VPN access denied VPN-403] PASSED
+tests/test_rewrite.py::test_check_rewrite[vpn is broken-VPN-502 gateway unavailable-None] PASSED
+tests/test_rewrite.py::test_check_rewrite[vpn help-VPN help-None] PASSED
+tests/test_rewrite.py::test_check_rewrite[vpn help--None] PASSED
+tests/test_rewrite.py::test_check_rewrite[vpn help-reply5-None] PASSED
+tests/test_rewrite.py::test_answer_uses_the_users_question_and_counts_both_calls PASSED
+tests/test_search_knowledge_base.py::test_hits_are_ranked_by_score_with_citation_ids PASSED
+tests/test_search_knowledge_base.py::test_hit_carries_text_and_metadata PASSED
+tests/test_search_knowledge_base.py::test_default_is_top_5_in_dev PASSED
+tests/test_search_knowledge_base.py::test_category_filter_is_sent_and_applied PASSED
+tests/test_search_knowledge_base.py::test_several_filters_are_combined PASSED
+tests/test_search_knowledge_base.py::test_doc_id_filter PASSED
+tests/test_search_knowledge_base.py::test_test_namespace_can_be_used PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs0] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs1] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs2] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs3] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs4] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs5] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs6] PASSED
+tests/test_search_knowledge_base.py::test_bad_arguments_are_refused[kwargs7] PASSED
+tests/test_search_knowledge_base.py::test_unknown_namespace_is_refused PASSED
+tests/test_search_knowledge_base.py::test_query_is_stripped_and_embedded_as_query PASSED
+tests/test_search_knowledge_base.py::test_match_without_text_is_skipped PASSED
+tests/test_search_knowledge_base.py::test_no_matches_gives_empty_result PASSED
+tests/test_search_knowledge_base.py::test_category_list_matches_manifest PASSED
+tests/test_sparse.py::test_tokenize_keeps_codes_whole_and_split PASSED
+tests/test_sparse.py::test_tokenize_drops_stopwords_and_keeps_hex_codes PASSED
+tests/test_sparse.py::test_exact_code_wins_over_similar_code PASSED
+tests/test_sparse.py::test_no_shared_words_returns_nothing PASSED
+tests/test_sparse.py::test_filters_and_top_k PASSED
+tests/test_sparse.py::test_rare_word_counts_more_than_common_word PASSED
+tests/test_sparse.py::test_empty_index_is_an_error PASSED
+tests/test_sparse.py::test_tool_returns_search_result PASSED
+tests/test_sparse.py::test_tool_checks_arguments PASSED
+tests/test_sparse.py::test_real_kb_error_codes_find_their_documents PASSED
+tests/test_stories.py::test_a_good_turn_passes PASSED
+tests/test_stories.py::test_each_check_can_fail[expected0-turn0-no error] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected1-turn1-intent] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected2-turn2-cites] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected3-turn3-steps] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected4-turn4-query_has] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected5-turn5-no_repeat] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected6-turn6-asks] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected7-turn7-says] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected8-turn8-no_sources] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected9-turn9-draft_has] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected10-turn10-asks_detail] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected11-turn11-no_question] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected12-turn12-saved_has] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected13-turn13-russian] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected14-turn14-newer] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected15-turn15-one ticket] PASSED
+tests/test_stories.py::test_each_check_can_fail[expected16-turn16-one ticket] PASSED
+tests/test_stories.py::test_repeated_advice_in_other_words_is_found PASSED
+tests/test_stories.py::test_story_file_uses_only_known_checks PASSED
+tests/test_stories.py::test_the_chat_is_remembered_up_to_the_ticket PASSED
+tests/test_sync.py::test_batched_splits_in_order PASSED
+tests/test_sync.py::test_first_run_uploads_everything_in_batches PASSED
+tests/test_sync.py::test_second_run_changes_nothing PASSED
+tests/test_sync.py::test_only_changed_chunk_is_uploaded PASSED
+tests/test_sync.py::test_version_change_alone_is_uploaded PASSED
+tests/test_sync.py::test_stale_chunks_are_deleted PASSED
+tests/test_sync.py::test_upload_happens_before_delete PASSED
+tests/test_sync.py::test_dry_run_changes_nothing PASSED
+tests/test_sync.py::test_empty_input_is_refused PASSED
+tests/test_sync.py::test_duplicate_ids_are_refused PASSED
+tests/test_sync.py::test_pinecone_store_reads_hashes_across_pages PASSED
+tests/test_sync.py::test_pinecone_store_upserts_vectors_with_metadata_and_text PASSED
+tests/test_sync.py::test_pinecone_store_refuses_upload_without_embedder PASSED
+tests/test_sync.py::test_pinecone_store_checks_embedder_output PASSED
+tests/test_sync.py::test_allowed_namespaces_are_dev_and_test PASSED
+tests/test_sync.py::test_other_namespaces_are_refused[] PASSED
+tests/test_sync.py::test_other_namespaces_are_refused[__default__] PASSED
+tests/test_sync.py::test_other_namespaces_are_refused[prod] PASSED
+tests/test_sync.py::test_other_namespaces_are_refused[Dev] PASSED
+tests/test_sync.py::test_other_namespaces_are_refused[dev ] PASSED
+tests/test_sync.py::test_sync_refuses_unknown_namespace_before_touching_store PASSED
+tests/test_sync.py::test_pinecone_store_refuses_unknown_namespace PASSED
+tests/test_sync.py::test_dev_and_test_are_kept_apart PASSED
+tests/test_sync.py::test_create_index_with_project_settings PASSED
+tests/test_sync.py::test_existing_index_is_not_recreated PASSED
+tests/test_tools.py::test_same_key_never_makes_a_second_ticket PASSED
+tests/test_tools.py::test_users_see_only_their_own_tickets PASSED
+tests/test_tools.py::test_wrong_ticket_arguments_are_refused[bad0] PASSED
+tests/test_tools.py::test_wrong_ticket_arguments_are_refused[bad1] PASSED
+tests/test_tools.py::test_wrong_ticket_arguments_are_refused[bad2] PASSED
+tests/test_tools.py::test_service_status_by_id_and_alias PASSED
+tests/test_tune_hybrid.py::test_best_scores_win PASSED
+tests/test_tune_hybrid.py::test_tie_keeps_the_default PASSED
+tests/test_tune_hybrid.py::test_tie_without_default_takes_the_closest PASSED
+tests/test_vast_offers.py::test_real_price_adds_our_disk_size PASSED
+tests/test_vast_offers.py::test_download_cost_is_q4_plus_q5_files PASSED
+tests/test_vast_offers.py::test_search_sends_filters_and_timeout PASSED
+====================== 290 passed, 7 deselected in 8.81s ======================
+
+## Real services: python -m pytest -m integration -k test_real_model (2026-12-30)
+2 passed (DeepSeek reachable, DeepSeek answers), 2 skipped (no Qwen server rented), 3 not selected

@@ -73,7 +73,7 @@ The rewrite ran twice (DEV-25, first message of DEV-23). Whether it improved the
 
 - Checked with the real DeepSeek on 8 messages only (see above). That shows the paths work; it does not
   measure quality.
-- Routing and fallback ([router.md](router.md)) are tested with fakes; a real Qwen server was not used yet.
+- Routing and fallback ([router.md](router.md)) are tested with fakes and, on 2026-12-29, with a real Qwen server.
 - The time budget is checked between calls. A call that has started can run until its own timeout, so a
   turn can last longer than 90 seconds.
 - A browser page reload starts as a new user, so older chats and tickets are not reachable from the UI.

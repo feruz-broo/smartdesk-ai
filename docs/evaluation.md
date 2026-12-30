@@ -1,6 +1,6 @@
 # Evaluation (Step 20)
 
-**Status, 2026-12-29: the 30 dev cases are done with DeepSeek. The final exam (40 held-out cases) is not done yet.**
+**Status, 2026-12-29: the 30 dev cases are done with DeepSeek, Qwen and the router. The final exam (40 held-out cases) is not done yet.**
 The rules below were written before the first run. One was made clearer after it, see "Results on the dev cases".
 
 ## What is compared
@@ -12,7 +12,7 @@ The rules below were written before the first run. One was made clearer after it
 | `app` | hybrid, no outdated documents, rerank | what the users get |
 
 The rest of the bot is the same in all variants. The comparison Qwen / DeepSeek / router uses the same program
-(`--provider`) and waits for Step 13.
+(`--provider`); done on 2026-12-29.
 
 ## How a case runs
 
