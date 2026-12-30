@@ -274,8 +274,9 @@ The first run gave 84 to 89% correct answers and 86% right refusals. Two things 
 ### Limits of the evaluation
 
 - The development questions were used for tuning.
-- The judge is DeepSeek, which also writes most answers. It may be too kind to itself. A check by a human is **not done yet**; the sheet
-  with 19 answers is ready (`evals/results/review.csv`).
+- The judge is DeepSeek, which also writes most answers. It may be too kind to itself. The student
+  checked 5 of 19 answers without seeing its opinion and agreed in all 5. Another AI model, Claude, checked the other 14 and found the same
+  missing facts as the judge. So the human check is small, and it had no wrong answer in it ([evaluation.md](evaluation.md)).
 - One held-out case expects an outdated document that the app hides on purpose, so the app will lose recall there. Another covers a conflict that we
   met while fixing the user stories. We did not change either case.
 - All questions and documents were written with the help of an AI model. Real employees ask differently.
@@ -350,7 +351,7 @@ are kept in memory and start again after a restart. The demo password is shared,
 
 ## 11. Limitations and final decisions
 
-**Not done:** the final exam, the human check of the judge, the live demo with a GPU. A repeated first question
+**Not done:** the final exam, a human check of more than 5 answers, the live demo with a GPU. A repeated first question
 gets the saved answer for one hour, and a repeated search gets the saved search result ([rerank.md](rerank.md)).
 
 **Two features that work but bring little** ([graph.md](graph.md)). The summary of a long chat keeps the first problem in memory and needs 11% fewer

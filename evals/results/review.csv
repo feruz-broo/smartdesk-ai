@@ -11,22 +11,22 @@ DEV-01,How do I connect to the VPN from my Windows laptop at home?,"- Open Kestr
 
 Note: you need a company laptop, your account must be in the `VPN-Users` group, and MFA must be set up. [KB-VPN-001#000]
 
-Would you like me to create a support ticket for you?",
+Would you like me to create a support ticket for you?",yes
 DEV-02,What's the minimum length for a password now?,"- At least 14 characters
 - A passphrase of several random words is recommended","Your password must be at least **14 characters** long [KB-PWD-002#000]. A passphrase of several random words is recommended, and there's no required mix of uppercase letters, numbers and symbols [KB-PWD-002#000]. Note that an older document (v1) said 8 characters, but the current policy replaced it [KB-PWD-002#000].
 
-Would you like me to create a support ticket for you?",
+Would you like me to create a support ticket for you?",yes
 DEV-03,My mailbox is getting full. How big is it allowed to be?,"- Mailbox limit is 50 GB
 - A warning email comes at 45 GB","Your mailbox can hold up to **50 GB** [KB-EMAIL-006#000]. You'll get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000].
 
 Note: an older version of this document listed a 10 GB limit, but the current version (effective 2025-03-01) raised it to 50 GB [KB-EMAIL-006#000].
 
-Would you like me to create a support ticket to help you free up space?",
+Would you like me to create a support ticket to help you free up space?",yes
 DEV-04,Company Portal shows SW-1618 when I try to install a program.,"- Another installation (usually updates) is in progress
 - Wait 15 minutes and try again
 - Do not restart during updates","SW-1618 means another installation is in progress — usually Windows or Company Portal updates. Wait 15 minutes and try again, and do not restart during updates [KB-SW-004#000].
 
-Would you like me to create a support ticket for you?",
+Would you like me to create a support ticket for you?",yes
 DEV-05,My laptop says WIFI-101 when I join the office network.,"- Check that the certificate name is radius.kestrel.example
 - If the name is different, do not enter the password
 - Report it with a Wi-Fi ticket, priority High","WIFI-101 means your device doesn't recognise the Wi-Fi server certificate, or the certificate name isn't `radius.kestrel.example` [KB-WIFI-002#000].
@@ -35,7 +35,7 @@ DEV-05,My laptop says WIFI-101 when I join the office network.,"- Check that the
 2. If the name is anything else, do **not** enter your password — someone may be imitating the office network [KB-WIFI-002#000].
 3. Report it with a ticket in category **Wi-Fi**, priority **High**, and include the network name and your location in the office [KB-WIFI-002#000].
 
-Would you like me to create a support ticket for you?",
+Would you like me to create a support ticket for you?",yes
 DEV-06,The printer shows PRN-401 when I try to release my secure print job.,"- Hold the badge flat on the reader for 2 seconds
 - Register the badge at reception if it still fails
 - The job can be released with employee number and PIN","For PRN-401 (badge not recognised):

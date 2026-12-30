@@ -44,7 +44,20 @@ Time is measured per message, with 4 cases at the same time. Bot cost and judge 
 **The judge** is DeepSeek, the same model that writes the answers, so it may be too kind to itself. Therefore the student
 grades a sample without seeing the judge's opinion, and `scripts/exam_report.py --human` counts how often they agree.
 A verdict that cannot be read is reported, not guessed.
-**Not done yet:** the sheet `evals/results/review.csv` (19 answers of `exam_dev2_app.json`) waits for the student's yes or no.
+
+**Check of the judge** (2026-12-30, 19 answers of `exam_dev2_app.json`; nobody saw the judge's opinion before deciding):
+
+| Who checked | Answers | Said "no" | Same as the judge, all facts needed | Same as the judge, 2/3 of the facts needed |
+|---|---|---|---|---|
+| The student, a human (`review.csv`) | 5 | 0 | 5 of 5 | 5 of 5 |
+| Claude, another AI model (`review_claude.csv`) | 14 | 2 | 14 of 14 | 13 of 14 |
+
+- **Only 5 answers were checked by a human.** The student read a shortened Russian translation, stopped after five and asked Claude to
+  check the rest. Claude is not a human, so its part does not replace a human check.
+- Both used the rule "all expected facts are in the answer". The exam accepts 2/3 of them. This explains the one difference, DEV-23:
+  the last answer does not say "up to 2 personal devices"; the judge saw this too.
+- The other "no" is DEV-15: the answer does not say that adding a printer by IP address is obsolete. The judge also said "no".
+- The student's sample has no wrong answer, so it does not show whether the judge finds mistakes as a human does.
 
 ## Order
 
