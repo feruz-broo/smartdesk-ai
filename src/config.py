@@ -216,6 +216,7 @@ BREAKER_FAILURES = 2  # errors in a row before a model is paused
 BREAKER_PAUSE_SECONDS = 60.0
 CACHE_SECONDS = 3600.0  # so an edited document reaches everybody within an hour
 CACHE_MAX_ANSWERS = 200
+CACHE_MAX_SEARCHES = 200  # src/search_cache.py
 
 # LangSmith traces (Step 17, src/tracing.py, docs/langsmith.md). Off unless LANGSMITH_TRACING=true.
 # Checked 2026-12-27 (langchain.com/pricing): the free plan has 5,000 traces a month.

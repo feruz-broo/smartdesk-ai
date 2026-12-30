@@ -169,11 +169,12 @@ def search_step(query: str) -> Iterator[RunTree]:
         yield run
 
 
-def finish_search(run: RunTree, result) -> None:
+def finish_search(run: RunTree, result, from_cache: bool = False) -> None:
     """IDs and scores, not the texts: those are in data/kb."""
     run.end(
         outputs={
             "mode": result.mode,
+            "from_cache": from_cache,
             "rerank_error": result.rerank_error,
             "hits": [hit.model_dump() for hit in result.hits],
         }
