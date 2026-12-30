@@ -22,6 +22,7 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
 
 - `Smart_desk.md`: step-by-step plan (Russian)
 - `PROGRESS.md`: current status; read it at the start of a session
+- `docs/report.md`: technical report; update it when a result changes
 - `../SmartDesk_AI_Project_Assignment.pdf` (outside the repository): the assignment; it wins if the plan disagrees
 
 ## Architecture
@@ -29,16 +30,18 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
 `Streamlit → LangGraph → router → Qwen (llama.cpp on Vast.ai) | DeepSeek API`
 Supporting services: Pinecone (hybrid search + rerank), SQLite (tickets, checkpoints), LangSmith (traces).
 
-Target layout (create folders as each step needs them):
+Layout:
 
 - `app.py`: Streamlit UI only, no business logic
 - `src/config.py`: all settings, model IDs, prices and limits
 - `src/graph/`: state, nodes, edges
+- `src/chat.py`: runs the graph for one user and chat; `src/answer.py`: prompt and citation check
 - `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
 - `src/tracing.py`: LangSmith traces; everything goes through `clean()` first (`docs/langsmith.md`)
 - `src/access.py`, `src/limits.py`, `src/health.py`: password, usage limits and service check of the online demo (`docs/hosting.md`)
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
-- `src/retrieval/`: dense, sparse, fusion, rerank
+- `src/retrieval/`: chunking, sync, dense, sparse, fusion, cleanup, rerank, rewrite
+- `src/exam.py`, `src/bench.py`, `src/eval_*.py`: evaluation and benchmark, not used by the app
 - `src/tools/`: `search_knowledge_base`, `lookup_service_status`, `create_ticket`, `get_ticket`
 - `data/`, `scripts/ingest.py`, `tests/`, `evals/`, `docs/`, `deploy/`
 
@@ -69,11 +72,11 @@ Target layout (create folders as each step needs them):
 - Tune hybrid weights on the dev cases only (free, read-only): `python scripts/tune_hybrid.py [--csv evals/results/hybrid_weights_dev.csv]`
 - Ask with an answer and citations (one paid DeepSeek call, two if the question is rewritten): `python scripts/ask.py "How do I fix VPN error 403?" [--category vpn]`
 - Run the chat: `streamlit run app.py` (a knowledge question is two paid DeepSeek calls, three if rewritten)
-- Run dev cases through the whole graph (PAID, about $0.001 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
+- Run dev cases through the whole graph (PAID, about $0.0005 per message): `python scripts/check_graph.py --out evals/results/graph_check_dev.json [--cases DEV-08 DEV-09]`
 - Check the user stories (PAID, 16 English messages, about $0.006 per run): `python scripts/check_stories.py --out evals/results/user_stories.json --repeat 5 [--only US-1] [--russian]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
-- Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free)
+- Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01] [--chunks 3]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free)
 - Spending, price of a month, break-even (`docs/costs.md`, free): `python scripts/cost_report.py [--monthly]`
 - Compare the evaluation cases with their copy in LangSmith (free, changes nothing; `--upload` copies them there): `python scripts/upload_dataset.py`
 - Copy the keys for Streamlit Secrets to the clipboard, with a new demo password: `python scripts/cloud_secrets.py`

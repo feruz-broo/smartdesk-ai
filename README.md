@@ -42,7 +42,7 @@ flowchart LR
 |---|---|
 | UI | Streamlit |
 | Agent | LangGraph |
-| Search | Pinecone |
+| Search | Pinecone (vectors, rerank), BM25 on our side |
 | Models | `unsloth/Qwen4-35B-A3B-GGUF` on Vast.ai, DeepSeek API |
 | Tickets and checkpoints | SQLite |
 | Tracing and evaluation | LangSmith |
@@ -84,7 +84,7 @@ python scripts/ingest.py --upload    # once: load the knowledge base into Pineco
 streamlit run app.py                 # start the chat
 ```
 
-Questions to try: `How do I fix VPN error 403?`, `Is the VPN down?`, `The printer has no toner, open a ticket`. A question costs about $0.001 (DeepSeek).
+Questions to try: `How do I fix VPN error 403?`, `Is the VPN down?`, `The printer has no toner, open a ticket`. A question costs about $0.0005 (DeepSeek).
 
 ## Qwen server: rent, start, delete
 
