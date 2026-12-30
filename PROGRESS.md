@@ -3,8 +3,8 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-30
-**Current stage:** Week 4. Done: Steps 0–19, 21. Open: 20 (final exam), 22, 23 (one paid test), 24, tags `v0.2` and `v1.0`
-**Next action:** merge the pull request of `feat/costs`; with the student's yes run the paid DeepSeek test of 23c (under 1 cent), then tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
+**Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tags `v0.2` and `v1.0`
+**Next action:** tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
 **Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
@@ -102,10 +102,10 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 21a. Spending, cost per right answer, GPU against API, break-even (`docs/costs.md`, `scripts/cost_report.py`)
   - [x] 21b. 20% cheaper per right answer: **not reached**. 3 instead of 5 search results: +1% and -7% with the real cache, same quality; the app keeps 5 (`docs/costs.md`, section 4)
 - [ ] 22. Results compared with targets
-- [ ] 23. Tests and GitHub Actions
-  - [x] 23a. Unit tests with fakes (349), including the Streamlit app and simulated outages
+- [x] 23. Tests and GitHub Actions
+  - [x] 23a. Unit tests with fakes (509), including the Streamlit app and simulated outages
   - [x] 23b. GitHub Actions: Ruff + tests with fakes for every pull request (`.github/workflows/tests.yml`)
-  - [ ] 23c. Integration tests (`tests/test_integration.py`): real Pinecone search and DeepSeek `health()` passed; the paid DeepSeek answer test not run yet; Qwen waits for Step 13
+  - [x] 23c. Integration tests (`tests/test_integration.py`): real Pinecone search and DeepSeek `health()` passed; the real answer of DeepSeek passed on 2026-12-30, the real answer of Qwen during the first rental (`docs/benchmark.md`)
 - [ ] 24. README, technical report (8–12 pages), demo and backup recording
 - [ ] Tag `v1.0`
 
