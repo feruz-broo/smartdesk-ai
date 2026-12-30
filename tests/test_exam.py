@@ -33,7 +33,7 @@ class FakeJudge:
     def __init__(self, reply):
         self.reply, self.prompts = reply, []
 
-    def invoke(self, messages, options=None):
+    def invoke(self, messages, options=None, on_text=None):
         self.prompts.append(messages[-1]["content"])
         if isinstance(self.reply, Exception):
             raise self.reply

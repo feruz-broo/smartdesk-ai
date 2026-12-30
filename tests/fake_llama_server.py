@@ -2,7 +2,8 @@
 
 It copies what we rely on, read in the llama.cpp server README and source
 (2026-12-26): the key is checked first, a loading model answers 503, thoughts
-come in reasoning_content, cached tokens in usage.prompt_tokens_details.
+come in reasoning_content, cached tokens in usage.prompt_tokens_details. With stream=true
+the answer comes in small pieces and the usage in a last piece without choices.
 """
 
 import json
@@ -56,6 +57,18 @@ class FakeLlamaServer:
         }
         choice = {"index": 0, "message": message, "finish_reason": finish}
         reply = {"id": "x", "object": "chat.completion", "created": 0, "model": self.model}
+        if body.get("stream"):
+            deltas = [{"content": text[i : i + 5]} for i in range(0, len(text), 5)]
+            pieces = [{"index": 0, "delta": delta, "finish_reason": None} for delta in deltas]
+            pieces.append({"index": 0, "delta": {}, "finish_reason": finish})
+            events = [{**reply, "choices": [piece]} for piece in pieces]
+            events.append({**reply, "choices": [], "usage": usage})
+            lines = [f"data: {json.dumps(event)}\n\n" for event in events]
+            return httpx.Response(
+                200,
+                text="".join([*lines, "data: [DONE]\n\n"]),
+                headers={"content-type": "text/event-stream"},
+            )
         return httpx.Response(200, json={**reply, "choices": [choice], "usage": usage})
 
 

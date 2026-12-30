@@ -63,7 +63,7 @@ class BrokenProvider:
     def __init__(self, name: str):
         self.name = name
 
-    def invoke(self, messages, options=None):
+    def invoke(self, messages, options=None, on_text=None):
         raise ProviderError(self.name, "unavailable")
 
 

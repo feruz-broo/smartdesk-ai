@@ -10,9 +10,9 @@ Tables: `python scripts/cost_report.py` and `python scripts/cost_report.py --mon
 | Service | Paid | What for |
 |---|---|---|
 | Vast.ai | $0.61 | two rentals: 0.66 h, then 0.26 h (a broken machine) and 0.42 h; disk and downloads included |
-| DeepSeek | $0.48 | tests, evaluation, judge; an upper bound at the peak price |
+| DeepSeek | $0.52 | tests, evaluation, judge; an upper bound at the peak price |
 | Pinecone, LangSmith, Streamlit Cloud, GitHub | $0.00 | free plans |
-| **Total** | **$1.09** | planned: $25 |
+| **Total** | **$1.13** | planned: $25 |
 
 - GPU cost = hours x price + downloads. We took the change of the account credit, so nothing is counted twice and idle time is inside.
 - **Not included:** the Claude subscription of the student (price not stated), our own computer and electricity.

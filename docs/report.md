@@ -19,7 +19,7 @@ presses Approve.
 | Which search is best? | Dense, hybrid and hybrid + rerank differ by one question of 19. Our knowledge base is too small to separate them |
 | Which Qwen variant? | `UD-Q4_K_M`. Q5 answered no better and needs 3 GiB more GPU memory |
 | Qwen or DeepSeek? | Equal on routine answers. Qwen misunderstood the user in 2 of 26 cases, so DeepSeek does the small jobs |
-| What does it cost? | About $0.0005 per message with DeepSeek. The project has cost $1.09 of the planned $25 |
+| What does it cost? | About $0.0005 per message with DeepSeek. The project has cost $1.13 of the planned $25 |
 | When does our own GPU pay off? | Above about 570,000 questions a month |
 | Was the goal "20% cheaper" reached? | **No.** Two attempts gave +1% and -7%. Section 8 explains why |
 
@@ -287,9 +287,9 @@ The first run gave 84 to 89% correct answers and 86% right refusals. Two things 
 | Service | Paid |
 |---|---|
 | Vast.ai: two rentals, disk and downloads included | $0.61 |
-| DeepSeek: tests, evaluation, judge (upper bound) | $0.48 |
+| DeepSeek: tests, evaluation, judge (upper bound) | $0.52 |
 | Pinecone, LangSmith, Streamlit Cloud, GitHub | $0.00 (free plans) |
-| **Total** | **$1.09** |
+| **Total** | **$1.13** |
 
 The Claude subscription used for development is not included; its price is not stated. Every payment is in [cost_ledger.csv](cost_ledger.csv).
 
@@ -350,9 +350,12 @@ are kept in memory and start again after a restart. The demo password is shared,
 
 ## 11. Limitations and final decisions
 
-**Not done:** the final exam, the human check of the judge, the live demo with a GPU. From the assignment we also did not build a
-summary of long chats and streaming answers. The chat keeps the last 6 messages instead. A repeated first question gets the saved answer for one
-hour, and a repeated search gets the saved search result ([rerank.md](rerank.md)).
+**Not done:** the final exam, the human check of the judge, the live demo with a GPU. A repeated first question
+gets the saved answer for one hour, and a repeated search gets the saved search result ([rerank.md](rerank.md)).
+
+**Two features that work but bring little** ([graph.md](graph.md)). The summary of a long chat keeps the first problem in memory and needs 11% fewer
+input tokens in a chat of 12 messages, but costs a little more, because DeepSeek's cache makes repeated text almost free. Answers appear while
+they are written, without ever showing an unchecked source, but DeepSeek is so fast that this gains only about 0.16 s.
 
 | Topic | Decision | How sure are we? |
 |---|---|---|

@@ -5,7 +5,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 **Last updated:** 2026-12-30
 **Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tag `v1.0`
 **Next action:** the student reads the draft of the report (`docs/report.md`). January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
-**Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Spent so far:** about $1.13 (DeepSeek $0.52, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -120,8 +120,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] Cache embeddings by content hash (Module 06): only changed chunks are embedded (Step 2d)
 - [x] Cache safe search results with expiry (Module 06): one hour, new search after any change of the documents (`src/search_cache.py`, 9 tests)
 - [x] Daily usage limits, request rate limits and spending alerts (Module 06): `src/limits.py`, the alert is a warning in the sidebar and in the log
-- [ ] Summarize long chat history to save tokens (Module 06)
-- [ ] Stream answers in the chat where practical (Module 09)
+- [x] Summarize long chat history to save tokens (Module 06): 11% fewer input tokens in a chat of 12 messages, but not cheaper (`docs/graph.md`)
+- [x] Stream answers in the chat where practical (Module 09): only the checked part is shown (`safe_part` in `src/answer.py`)
 - [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08). The sheet is ready (`evals/results/review.csv`, 19 answers); the student has to fill it in
 - [x] For each major technology, cite the docs used, the access date and one design choice (Module 12): `docs/sources.md`
 

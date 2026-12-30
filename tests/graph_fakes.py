@@ -3,7 +3,7 @@
 import json
 
 from src.graph.nodes import Deps
-from src.graph.prompts import CLASSIFY_PROMPT, TICKET_PROMPT
+from src.graph.prompts import CLASSIFY_PROMPT, SUMMARY_PROMPT, TICKET_PROMPT
 from src.providers.base import ChatResult, Usage
 from src.retrieval.rewrite import REWRITE_PROMPT
 from src.tools.tickets import create_ticket, get_ticket
@@ -19,13 +19,17 @@ DRAFT = {
 
 
 class FakeProvider:
-    """A provider whose invoke() is any function of the messages."""
+    """A provider whose invoke() is any function of the messages. Writes one letter at a time."""
 
     def __init__(self, llm):
         self.llm = llm
 
-    def invoke(self, messages, options=None):
-        return self.llm(messages)
+    def invoke(self, messages, options=None, on_text=None):
+        reply = self.llm(messages)
+        if on_text:
+            for end in range(1, len(reply.text) + 1):
+                on_text(reply.text[:end])
+        return reply
 
 
 class World:
@@ -38,12 +42,18 @@ class World:
         self.rewrite = "account lockout"
         self.answer = f"Reconnect [{CID}]."
         self.draft = DRAFT
+        self.summary = "User: VPN fails.\nAssistant: advised to reconnect."
         self.calls = []  # which LLM jobs ran, in order
         self.prompts = []
         self.queries = []
 
     def llm(self, messages):
-        jobs = {CLASSIFY_PROMPT: "intent", REWRITE_PROMPT: "rewrite", TICKET_PROMPT: "draft"}
+        jobs = {
+            CLASSIFY_PROMPT: "intent",
+            REWRITE_PROMPT: "rewrite",
+            TICKET_PROMPT: "draft",
+            SUMMARY_PROMPT: "summary",
+        }
         job = jobs.get(messages[0]["content"], "answer")
         self.calls.append(job)
         self.prompts.append(messages[-1]["content"])
