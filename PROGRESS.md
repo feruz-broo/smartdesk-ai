@@ -16,8 +16,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] Create `.venv` and install the requirements
 - [x] Create the folder structure
 - [x] Create `.env.example` and local `.env`
-- [ ] Accounts and keys: Pinecone, DeepSeek, LangSmith, Vast.ai
-- [x] `docs/cost_ledger.csv` (no spending recorded yet)
+- [x] Accounts and keys: Pinecone, DeepSeek, LangSmith, Vast.ai
+- [x] `docs/cost_ledger.csv`
 - [x] `docs/ai_use_log.md`
 - [x] Budget approved by the instructor
 
@@ -31,14 +31,14 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 2b. Chunk size 300–600, overlap 10–15% (enforced), 300 vs 500 compared on chunk statistics (`docs/chunking_comparison.md`)
   - [x] 2b-quality. Recall@5 / MRR@10 for 300 vs 500 on the dev cases (`scripts/eval_chunk_sizes.py`, `docs/chunk_size_quality.md`): a tie (1.0 / 1.0 for both), 500 kept; 300 sends ~32% fewer tokens. 300 chunks uploaded to namespace `test` with the student's approval
   - [x] 2c. Chunk metadata (9 fields from the plan), deterministic IDs `KB-VPN-002#000`, content hash (`src/retrieval/metadata.py`)
-  - [x] 2d. Sync logic: deterministic IDs, batch upsert, skip unchanged (by hash), delete stale (`src/retrieval/sync.py`, `src/retrieval/pinecone_store.py`, tested with fakes). Real upload to Pinecone: not done, needs the embedding model and index (Step 3)
-  - [x] 2e. Separate namespaces `dev` and `test`: only these two are allowed (`config.validate_namespace`), `--namespace` in `ingest.py`; tested with fakes. Not filled yet (Step 3)
+  - [x] 2d. Sync logic: deterministic IDs, batch upsert, skip unchanged (by hash), delete stale (`src/retrieval/sync.py`, `src/retrieval/pinecone_store.py`, tested with fakes); real upload in Step 3b
+  - [x] 2e. Separate namespaces `dev` and `test`: only these two are allowed (`config.validate_namespace`), `--namespace` in `ingest.py`; tested with fakes; both filled since Step 3b and 2b
 - [x] 3. Basic dense RAG with citations
   - [x] 3a. Embedding model chosen and fixed: `llama-text-embed-v2`, 1024 dimensions, cosine (`src/config.py`, `src/retrieval/embeddings.py`, 7 tests)
   - [x] 3b. Index `smartdesk-kb` created (serverless aws us-east-1, 1024, cosine, deletion protection on); 33 chunks uploaded to `dev` with `ingest.py --upload`; re-run plan shows unchanged 33; real searches return the right documents first
   - [x] 3c. `search_knowledge_base(query, filters)` → ranked chunks + citation IDs (`src/tools/search_knowledge_base.py`, filters category/doc_id/version, top_k 5 (max 25), `scripts/search.py`; 20 tests with a fake index). Checked on real Pinecone after 3b
   - [x] 3d. Simple LLM answer with citations (DeepSeek), tested with fakes; run once by the student with real DeepSeek (VPN-403 question: correct answer citing KB-VPN-002#000, 2174/173 tokens)
-- [x] 4. Basic Streamlit chat: `app.py` (UI only) + `src/chat.py`; `st.chat_message`, `st.chat_input` (max 1000 chars), history in `st.session_state`, "New chat" button, sources and session cost shown; 7 tests incl. Streamlit `AppTest`. Each question is answered on its own (no memory yet, comes in Step 8)
+- [x] 4. Basic Streamlit chat: `app.py` (UI only) + `src/chat.py`; `st.chat_message`, `st.chat_input` (max 1000 chars), history in `st.session_state`, "New chat" button, sources and session cost shown; 7 tests incl. Streamlit `AppTest`. Memory added in Step 8
 - [x] 5. Architecture diagram and comparison of at least 3 GPU offers
   - [x] 5a. Architecture diagram (`docs/architecture.md`, Mermaid): target architecture with built/planned parts marked, what works today, ticket approval sequence, component table
   - [x] 5b. 5 live Vast.ai offers compared (24/32/48/48/80 GB) in `docs/gpu_comparison.md`; real price = GPU + 100 GB disk, download cost counted; `scripts/vast_offers.py` (read-only, no key); nothing rented
@@ -60,7 +60,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 10. DeepSeek provider
   - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` in the Step 11 check
   - [x] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config (`src/config.py`, table in `docs/providers.md`); checked in the DeepSeek docs and with the real model list
-- [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" works since Step 14 with a fake server
+- [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" works since Step 14, checked with a real server on 2026-12-29
 - [x] Tag `v0.2` (2026-12-30)
 
 ## Week 3: Deployment
@@ -68,16 +68,16 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 - [x] 12. Tests with mocks and deployment scripts ready before renting
   - [x] 12a. All tests on mocks: internet blocked in tests (`tests/conftest.py`), Qwen provider tested with a fake llama-server (`src/providers/qwen.py`, `tests/test_qwen.py`)
   - [x] 12b. Model card studied (`docs/qwen_model_card.md`); GPU memory estimate corrected
-  - [x] 12c. Deployment script `deploy/vast.py` + `deploy/start_qwen.sh` (`docs/deployment.md`), tested on fakes only: never run on a real server
+  - [x] 12c. Deployment script `deploy/vast.py` + `deploy/start_qwen.sh` (`docs/deployment.md`); used in two real rentals on 2026-12-29
 - [x] 13. Qwen running on Vast.ai with authentication; teardown tested (2026-12-29, RTX 8000, 40 minutes, $0.39; `docs/deployment.md`)
-- [x] 14. Model router and fallback for every model call (`src/router.py`, `src/privacy.py`, `docs/router.md`), tested with fakes; with a real Qwen server only after Step 13; the choice of model per job is a guess until Step 20
+- [x] 14. Model router and fallback for every model call (`src/router.py`, `src/privacy.py`, `docs/router.md`), tested with fakes and with a real Qwen server; the choice of model per job checked on the dev cases (20d), except for complex questions
 - [x] 15. Quantization benchmark: 2 variants plus 1 optimization
   - [x] 15a. Program, 20 fixed prompts and rules before the first run (`scripts/bench_qwen.py`, `evals/bench_prompts.yaml`, `docs/benchmark.md`), plan of the rental (`docs/rental_plan.md`); tested with fakes only
   - [x] Free rehearsal with the real Q4 model on the student's computer: the program works (`docs/benchmark.md`); not a result for the comparison
   - [x] 15b. Measurements on a rented server: Q4, Q5, Q4 with 10 layers of experts on the CPU (`evals/quant_benchmark.csv`)
   - [x] 15c. Answers judged (10 of 11 right in every setup, $0.007); choice: `UD-Q4_K_M` fully on the GPU (`docs/benchmark.md`)
-- [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; own measurements only after Step 15
-- [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
+- [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; our own measurements are in `docs/benchmark.md`
+- [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and traces of real DeepSeek and Qwen answers from the site looked at (`docs/hosting.md`)
 - [x] 18. Streamlit deployed
   - [x] 18a. App ready for hosting: password, limits per minute and per day, source cards, service check, "resettable demo" label (`docs/hosting.md`, `tests/test_hosting.py`)
   - [x] 18b. Online on Streamlit Community Cloud: <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/>; a question and a ticket draft worked with real services (`docs/hosting.md`)
@@ -117,7 +117,8 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 ## In the assignment PDF but missing from the plan
 
-- [ ] Cache embeddings by content hash; cache safe search results with expiry (Module 06)
+- [x] Cache embeddings by content hash (Module 06): only changed chunks are embedded (Step 2d)
+- [ ] Cache safe search results with expiry (Module 06). Only whole answers are saved, for one hour (`src/router.py`)
 - [x] Daily usage limits, request rate limits and spending alerts (Module 06): `src/limits.py`, the alert is a warning in the sidebar and in the log
 - [ ] Summarize long chat history to save tokens (Module 06)
 - [ ] Stream answers in the chat where practical (Module 09)
@@ -129,8 +130,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | Date | Problem | Status |
 |---|---|---|
 | 2026-12-25 | Plan says Qwen Q4 weights ≈ 17.5 GB → 24 GB VRAM. Real `UD-Q4_K_M` files are 35.2 GB (32.8 GiB); even the smallest useful quant (IQ2_M, 24.8 GiB) does not fit 24 GB | solved 2026-12-25: 48 GB GPU class chosen (`docs/gpu_comparison.md`); fits Q4 and Q5 for Step 15 |
-| 2026-12-25 | GPU money (Vast.ai credits, ≈ $5–10) deferred by the student until Week 3 (Step 13). Before that, ask the instructor: (1) budget approval, (2) are GPU credits provided by the course, (3) is a smaller model allowed if needed | open: decide before Step 12 |
+| 2026-12-25 | GPU money (Vast.ai credits, ≈ $5–10) deferred by the student until Week 3 (Step 13). Before that, ask the instructor: (1) budget approval, (2) are GPU credits provided by the course, (3) is a smaller model allowed if needed | solved 2026-12-29: budget approved by the instructor (told by the student), $12 added to Vast.ai, $0.61 used |
 | 2026-12-24 | Sections are small (median 52 tokens, max 169), so chunk sizes 300 and 500 give identical chunks (157). 35 chunks are under 30 tokens. Options: keep, or merge small neighbouring sections up to the size limit | solved 2026-12-24: option B (merge small sections) chosen by the student |
+| 2026-12-25 | BM25 weight (0.5) and chunk size (500) were to be checked again after Step 7; on 30 dev cases the rules preferred 0.25 and 300 by one or two cases | open: not repeated, said so in `docs/report.md`. If at all, only before the final exam |
 
 ## Decisions
 
@@ -207,3 +209,5 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-29 | Step 15 finished: answers judged, `UD-Q4_K_M` chosen | Step 20b: paid trial on 6 dev cases (waits for approval) |
 | 2026-12-29 | Step 20b: all dev cases, two bot errors fixed (endless waiting for a busy DeepSeek, DEV-23); plan for the second rental | January: search re-check, final exam; then the rental, after the student's yes |
 | 2026-12-29 | Second rental: the site with Qwen (18d), Qwen / DeepSeek / router (20d), video recorded by the student; server deleted | January: search re-check, tag `v0.2`, final exam |
+| 2026-12-29 | Step 21a: spending, cost per right answer, break-even | Step 21b (waits for approval) |
+| 2026-12-30 | Step 21b: 20% goal not reached; Step 23 finished; tag `v0.2`; Step 24: draft of the report, README | The student reads the report; final exam (20c), Step 22 |
