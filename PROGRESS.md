@@ -2,10 +2,10 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-29
-**Current stage:** Weeks 3 and 4. Done: Steps 12–17 and 19, most of 18 and 23. Open: Step 20 (experiments), 21, 22, 24, the connection from the site to Qwen (18d), and from Week 2 the search re-check and tag `v0.2`
-**Next action:** In January, with the new rerank limit: search re-check and tag `v0.2`, the final exam. Then the second GPU rental for 20d, 18d and the video, only after the student's yes (`docs/rental_plan.md`)
-**Spent so far:** about $1.05 (DeepSeek $0.44, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Last updated:** 2026-12-30
+**Current stage:** Week 4. Done: Steps 0–19, 21. Open: 20 (final exam), 22, 23 (one paid test), 24, tags `v0.2` and `v1.0`
+**Next action:** merge the pull request of `feat/costs`; with the student's yes run the paid DeepSeek test of 23c (under 1 cent), then tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
+**Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
 
@@ -78,7 +78,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 15c. Answers judged (10 of 11 right in every setup, $0.007); choice: `UD-Q4_K_M` fully on the GPU (`docs/benchmark.md`)
 - [x] 16. Research note (`docs/research_quantization.md`): theory, the real tensor types in our Qwen files, answers to the 5 questions; own measurements only after Step 15
 - [x] 17. LangSmith traces with secrets redacted (`src/tracing.py`, `docs/langsmith.md`): 21 tests and one real trace with a fake model; a trace with a real DeepSeek answer not looked at yet
-- [ ] 18. Streamlit deployed
+- [x] 18. Streamlit deployed
   - [x] 18a. App ready for hosting: password, limits per minute and per day, source cards, service check, "resettable demo" label (`docs/hosting.md`, `tests/test_hosting.py`)
   - [x] 18b. Online on Streamlit Community Cloud: <https://smartdesk-ai-hfyaacpcue46qy4a2ynbwe.streamlit.app/>; a question and a ticket draft worked with real services (`docs/hosting.md`)
   - [x] 18c. A ticket approved on the real site (`T-000001`)
@@ -96,9 +96,11 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 20b. Trial on 6 dev cases, then all 30 in three search variants, two fixes, all 30 again: the app is right in 18 of 19 answerable cases, tickets and isolation 100% (`docs/evaluation.md`, 2026-12-29)
   - [ ] 20c. Final exam on the 40 held-out cases (January: rerank limit)
   - [x] 20d. Qwen / DeepSeek / router on the 30 dev cases, 2026-12-29: 18, 18 and 19 of 19 right; Qwen misunderstood the user in 2 of 26, so small jobs stay with DeepSeek (`docs/evaluation.md`)
-  - [x] 20e. Reliability with fakes; preliminary traffic forecast (`scripts/forecast_costs.py`)
+  - [x] 20e. Reliability with fakes; traffic forecast (`scripts/cost_report.py`, `docs/costs.md`)
   - [x] 20f. Search connection is reused: about 2.2 s → 0.55 s per search
-- [ ] 21. Cost calculations
+- [x] 21. Cost calculations
+  - [x] 21a. Spending, cost per right answer, GPU against API, break-even (`docs/costs.md`, `scripts/cost_report.py`)
+  - [x] 21b. 20% cheaper per right answer: **not reached**. 3 instead of 5 search results: +1% and -7% with the real cache, same quality; the app keeps 5 (`docs/costs.md`, section 4)
 - [ ] 22. Results compared with targets
 - [ ] 23. Tests and GitHub Actions
   - [x] 23a. Unit tests with fakes (349), including the Streamlit app and simulated outages

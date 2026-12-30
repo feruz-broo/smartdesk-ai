@@ -4,7 +4,7 @@ PAID: about $0.001 per case (bot + judge). Uses 1-2 of the 500 free rerank reque
 with --variant app. Every run becomes an experiment in LangSmith.
 
 python scripts/run_exam.py --variant app --max-usd 0.02 --out evals/results/exam_dev_app.json
-    [--cases DEV-01 DEV-08] [--provider deepseek|qwen]
+    [--cases DEV-01 DEV-08] [--provider deepseek|qwen] [--chunks 3]
 python scripts/run_exam.py --final ...    the 40 held-out cases: only after all tuning is over
 """
 
@@ -101,11 +101,21 @@ def main() -> int:
     parser.add_argument("--variant", choices=SEARCHES, required=True)
     parser.add_argument("--provider", choices=("deepseek", "qwen"), default="")
     parser.add_argument("--cases", nargs="+", help="only these dev cases")
+    parser.add_argument(
+        "--chunks",
+        type=int,
+        choices=(3, 4, 5, 6),
+        default=config.ANSWER_MAX_CHUNKS,
+        help="search results for the answer, to compare the cost (docs/costs.md)",
+    )
     parser.add_argument("--final", action="store_true", help="the 40 held-out cases")
     parser.add_argument("--max-usd", type=float, required=True, help="no new case above this")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
+    if args.final and args.chunks != config.ANSWER_MAX_CHUNKS:
+        parser.error("the final exam uses the settings of the app")
+    config.ANSWER_MAX_CHUNKS = args.chunks  # this program only; settings() records it
     split = "heldout" if args.final else "dev"
     commit = settings()["commit"]
     if args.final and args.cases:
