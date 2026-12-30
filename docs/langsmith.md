@@ -73,7 +73,7 @@ In one case, `inputs` is what the bot gets (`turns`, and `fault` if a failure mu
 - `tests/test_integration.py`: one trace sent to the real LangSmith and read back (project `smartdesk-ai-test`; the model
   and the search in it were fakes).
 - Datasets, 2026-12-27: 30 + 40 cases uploaded and read back, all equal to our files; a second upload added nothing.
-- **Not done yet:** a trace with a real DeepSeek answer (paid), the experiments (Step 20).
+- Real questions from the online site and the experiments of Step 20 are recorded (2026-12-27 to 2026-12-30). **Not done yet:** the experiment on the held-out cases.
 
 Docs used (2026-12-27): [mask inputs and outputs](https://docs.langchain.com/langsmith/mask-inputs-outputs),
 [cost tracking](https://docs.langchain.com/langsmith/cost-tracking), [threads](https://docs.langchain.com/langsmith/threads).

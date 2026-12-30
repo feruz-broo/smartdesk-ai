@@ -4,7 +4,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 
 **Last updated:** 2026-12-30
 **Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tags `v0.2` and `v1.0`
-**Next action:** tag `v0.2` and the draft of the report. January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
+**Next action:** the student reads the draft of the report (`docs/report.md`). January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
 **Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## Step 0: Preparation
@@ -107,6 +107,12 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 23b. GitHub Actions: Ruff + tests with fakes for every pull request (`.github/workflows/tests.yml`)
   - [x] 23c. Integration tests (`tests/test_integration.py`): real Pinecone search and DeepSeek `health()` passed; the real answer of DeepSeek passed on 2026-12-30, the real answer of Qwen on the student's computer on 2026-12-27 (`docs/benchmark.md`)
 - [ ] 24. README, technical report (8–12 pages), demo and backup recording
+  - [x] 24a. README: model versions, runbook of the Qwen server, results on the dev cases
+  - [ ] 24b. Technical report: draft ready (`docs/report.md`); the held-out results are missing and the student has not read it yet
+  - [x] 24c. Backup video recorded by the student, 2026-12-29 (not in the repository)
+  - [x] 24d. Output of the tests saved (`docs/test_output.txt`)
+  - [ ] 24e. Links or screenshots of the LangSmith experiments
+  - [ ] 24f. Live demo for the instructor
 - [ ] Tag `v1.0`
 
 ## In the assignment PDF but missing from the plan

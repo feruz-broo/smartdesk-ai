@@ -2,7 +2,7 @@
 
 Step 5 of [Smart_desk.md](../Smart_desk.md). GitHub draws the diagrams below from the Mermaid text.
 
-**Green** = built and checked. **Grey, dashed** = planned; the step number shows when it comes.
+**Green** = built and checked. Everything in the diagrams is built.
 The exact graph, exported from the code, is in [graph_diagram.md](graph_diagram.md); its paths are explained in [graph.md](graph.md).
 
 ## 1. Target architecture
@@ -72,14 +72,12 @@ flowchart TB
     ingest --> pinecone
 
     classDef done fill:#d4edda,stroke:#2e7d32,color:#1b4d20
-    classDef planned fill:#f2f2f2,stroke:#888,stroke-dasharray:5 4,color:#444
-    class router,chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite,langsmith done
-    class qwen planned
+    class router,chat,search,pinecone,deepseek,kb,ingest,classify,retrieve,generate,draft,approval,finish,status,create,getticket,statusfile,sqlite,langsmith,qwen done
 ```
 
 Notes:
 - The graph saves a checkpoint to SQLite after every node (memory between turns); LangSmith traces every node. Only one arrow of each is drawn to keep the picture readable.
-- The router rules work (Step 14, [router.md](router.md)). Qwen takes part when `QWEN_BASE_URL` is set; no real server was used yet.
+- The router rules work (Step 14, [router.md](router.md)). Qwen takes part when `QWEN_BASE_URL` is set; it was used with a real server on 2026-12-29.
 - Pinecone is green: dense search, hybrid search (BM25 runs locally) and rerank work.
 - The router picks a model **before** generation; the fallback switches model **after** an error. At most 1 fallback per turn. The picture shows it for the answer; the small jobs (intent, rewrite, draft) have the same fallback.
 
@@ -135,7 +133,7 @@ sequenceDiagram
 |---|---|---|---|
 | Streamlit | chat UI only, no business logic; password and usage limits for the online demo ([hosting.md](hosting.md)) | `app.py`, `src/chat.py`, `src/access.py`, `src/limits.py` | online (Step 18) |
 | LangGraph | state, nodes, conditional edges, memory, approval | `src/graph/` | done (Step 8) |
-| Router | rule-based model choice, 1 fallback, pause after errors | `src/router.py`, `src/privacy.py`, `src/graph/nodes.py` | done with fake Qwen (Step 14, [router.md](router.md)) |
+| Router | rule-based model choice, 1 fallback, pause after errors | `src/router.py`, `src/privacy.py`, `src/graph/nodes.py` | done, also with a real Qwen server (Step 14, [router.md](router.md)) |
 | Qwen | self-hosted model, llama.cpp on Vast.ai, API key + HTTPS | `deploy/` ([deployment.md](deployment.md)) | rented and checked 2026-12-29 (Step 13); rented only when needed |
 | DeepSeek | hosted LLM, `deepseek-flash` | `src/providers/deepseek.py` | common interface done (Step 10a, `docs/providers.md`) |
 | Pinecone | vector index, namespaces `dev` / `test` | `src/retrieval/` | dense, hybrid and rerank done (Steps 3, 6, 7) |
