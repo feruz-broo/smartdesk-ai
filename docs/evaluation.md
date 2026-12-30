@@ -44,6 +44,7 @@ Time is measured per message, with 4 cases at the same time. Bot cost and judge 
 **The judge** is DeepSeek, the same model that writes the answers, so it may be too kind to itself. Therefore the student
 grades a sample without seeing the judge's opinion, and `scripts/exam_report.py --human` counts how often they agree.
 A verdict that cannot be read is reported, not guessed.
+**Not done yet:** the sheet `evals/results/review.csv` (19 answers of `exam_dev2_app.json`) waits for the student's yes or no.
 
 ## Order
 

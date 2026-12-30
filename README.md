@@ -132,6 +132,7 @@ All documents, users and tickets are synthetic. The project does not connect to 
 ## Project documents
 
 - [docs/report.md](docs/report.md): **technical report** (draft until the final evaluation)
+- [docs/sources.md](docs/sources.md): official documentation used and the choices made from it
 - [docs/architecture.md](docs/architecture.md) and [docs/graph.md](docs/graph.md): diagrams and paths of the agent
 - [docs/costs.md](docs/costs.md) and [docs/cost_ledger.csv](docs/cost_ledger.csv): what the project costs
 - [Smart_desk.md](Smart_desk.md): step-by-step plan (in Russian)

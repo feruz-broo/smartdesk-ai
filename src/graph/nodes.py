@@ -39,6 +39,7 @@ from src.providers.base import ChatResult, Provider, ProviderError
 from src.retrieval.policies import with_current_policy
 from src.retrieval.rewrite import check_rewrite, codes, is_better, is_weak, rewrite_messages
 from src.router import AnswerCache, JobKind, Route, Router, answer_kind, greeting_reply
+from src.search_cache import SearchCache
 from src.tools.search_knowledge_base import (
     SearchHit,
     SearchResult,
@@ -135,6 +136,7 @@ class Nodes:
         self.deps = deps
         self.models = Router(deps.providers, deps.override)
         self.cache = AnswerCache()
+        self.searches = SearchCache()
 
     def ask_llm(
         self,
@@ -259,8 +261,12 @@ class Nodes:
         attempts = spend(state, "read_calls", config.MAX_READ_CALLS)
         query = state["rewritten_query"] or state["query"]
         with search_step(query) as trace:
-            result = self.deps.search(query)
-            finish_search(trace, result)
+            # An experiment needs real searches.
+            saved = None if self.deps.override else self.searches.get(query)
+            result = saved or self.deps.search(query)
+            finish_search(trace, result, from_cache=saved is not None)
+        if not saved:
+            self.searches.put(query, result)
         if state["search_result"]:
             first = SearchResult.model_validate(state["search_result"])
             result = result if is_better(result, first) else first

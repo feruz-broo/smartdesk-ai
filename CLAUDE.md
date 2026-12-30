@@ -23,6 +23,7 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
 - `Smart_desk.md`: step-by-step plan (Russian)
 - `PROGRESS.md`: current status; read it at the start of a session
 - `docs/report.md`: technical report; update it when a result changes
+- `docs/sources.md`: documentation used, access dates, design choices
 - `../SmartDesk_AI_Project_Assignment.pdf` (outside the repository): the assignment; it wins if the plan disagrees
 
 ## Architecture
@@ -37,6 +38,7 @@ Layout:
 - `src/graph/`: state, nodes, edges
 - `src/chat.py`: runs the graph for one user and chat; `src/answer.py`: prompt and citation check
 - `src/router.py`, `src/privacy.py`: which model gets a call; secrets in messages
+- `src/search_cache.py`: search results saved for one hour; not used in experiments
 - `src/tracing.py`: LangSmith traces; everything goes through `clean()` first (`docs/langsmith.md`)
 - `src/access.py`, `src/limits.py`, `src/health.py`: password, usage limits and service check of the online demo (`docs/hosting.md`)
 - `src/providers/`: one interface: `invoke(messages, options)`, `health()`, usage, normalized errors
