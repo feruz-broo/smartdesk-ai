@@ -274,7 +274,8 @@ The first run gave 84 to 89% correct answers and 86% right refusals. Two things 
 ### Limits of the evaluation
 
 - The development questions were used for tuning.
-- The judge is DeepSeek, which also writes most answers. It may be too kind to itself. A check by a human is **not done yet**.
+- The judge is DeepSeek, which also writes most answers. It may be too kind to itself. A check by a human is **not done yet**; the sheet
+  with 19 answers is ready (`evals/results/review.csv`).
 - One held-out case expects an outdated document that the app hides on purpose, so the app will lose recall there. Another covers a conflict that we
   met while fixing the user stories. We did not change either case.
 - All questions and documents were written with the help of an AI model. Real employees ask differently.
@@ -341,7 +342,7 @@ are kept in memory and start again after a restart. The demo password is shared,
 
 - **Git:** feature branches, 45 pull requests, a protected `main`, tags for milestones. GitHub issues were not used; the open work is in
   [PROGRESS.md](../PROGRESS.md).
-- **Tests:** 509 tests with fakes run on every pull request together with Ruff ([test_output.txt](test_output.txt)). Seven more tests use the real
+- **Tests:** 518 tests with fakes run on every pull request together with Ruff ([test_output.txt](test_output.txt)). Seven more tests use the real
   services and are started by hand.
 - **AI use:** Claude Code wrote most of the code, the documents, the evaluation cases and this draft. The student set the tasks, made the decisions about
   money and models, tested the site and merged the changes. Every meaningful use is in [ai_use_log.md](ai_use_log.md), together with
@@ -349,9 +350,9 @@ are kept in memory and start again after a restart. The demo password is shared,
 
 ## 11. Limitations and final decisions
 
-**Not done:** the final exam, the human check of the judge, the live demo with a GPU. From the assignment we also did not build a cache for search
-results, a summary of long chats and streaming answers. The chat keeps the last 6 messages instead, and a repeated first question gets the saved
-answer for one hour.
+**Not done:** the final exam, the human check of the judge, the live demo with a GPU. From the assignment we also did not build a
+summary of long chats and streaming answers. The chat keeps the last 6 messages instead. A repeated first question gets the saved answer for one
+hour, and a repeated search gets the saved search result ([rerank.md](rerank.md)).
 
 | Topic | Decision | How sure are we? |
 |---|---|---|
@@ -378,4 +379,4 @@ Setup: [README.md](../README.md). Every table has its data in the repository.
 | Cost (8) | `python scripts/cost_report.py --monthly` | `docs/cost_ledger.csv`, `evals/results/exam_costs_*.json` |
 | Tests (10) | `python -m pytest` | `docs/test_output.txt` |
 
-Most of the documents linked above end with the sources that we used and the date when we read them.
+Sources of each technology, with the date of access and the choice made from them: [sources.md](sources.md).

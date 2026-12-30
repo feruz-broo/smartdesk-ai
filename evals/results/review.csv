@@ -1,0 +1,138 @@
+﻿case,question,expected_facts,answer,correct_yes_or_no
+DEV-01,How do I connect to the VPN from my Windows laptop at home?,"- Open Kestrel Connect (install it from Company Portal if missing)
+- Server is vpn.kestrel.example
+- Sign in with company email and password, then approve the MFA push","To connect to the VPN from your Windows laptop at home:
+
+1. Open **Kestrel Connect** from the Start menu. If it is missing, install it from Company Portal (KB-SW-001). [KB-VPN-001#000]
+2. In the **Server** field, check that it says `vpn.kestrel.example`. [KB-VPN-001#000]
+3. Click **Connect** and sign in with your company email address and password. [KB-VPN-001#000]
+4. Approve the push notification in your authenticator app. [KB-VPN-001#000]
+5. The tray icon turns green and shows **Connected**. [KB-VPN-001#000]
+
+Note: you need a company laptop, your account must be in the `VPN-Users` group, and MFA must be set up. [KB-VPN-001#000]
+
+Would you like me to create a support ticket for you?",
+DEV-02,What's the minimum length for a password now?,"- At least 14 characters
+- A passphrase of several random words is recommended","Your password must be at least **14 characters** long [KB-PWD-002#000]. A passphrase of several random words is recommended, and there's no required mix of uppercase letters, numbers and symbols [KB-PWD-002#000]. Note that an older document (v1) said 8 characters, but the current policy replaced it [KB-PWD-002#000].
+
+Would you like me to create a support ticket for you?",
+DEV-03,My mailbox is getting full. How big is it allowed to be?,"- Mailbox limit is 50 GB
+- A warning email comes at 45 GB","Your mailbox can hold up to **50 GB** [KB-EMAIL-006#000]. You'll get a warning email at 45 GB, and at 50 GB you can no longer send messages and will see error `MAIL-552` [KB-EMAIL-006#000].
+
+Note: an older version of this document listed a 10 GB limit, but the current version (effective 2025-03-01) raised it to 50 GB [KB-EMAIL-006#000].
+
+Would you like me to create a support ticket to help you free up space?",
+DEV-04,Company Portal shows SW-1618 when I try to install a program.,"- Another installation (usually updates) is in progress
+- Wait 15 minutes and try again
+- Do not restart during updates","SW-1618 means another installation is in progress — usually Windows or Company Portal updates. Wait 15 minutes and try again, and do not restart during updates [KB-SW-004#000].
+
+Would you like me to create a support ticket for you?",
+DEV-05,My laptop says WIFI-101 when I join the office network.,"- Check that the certificate name is radius.kestrel.example
+- If the name is different, do not enter the password
+- Report it with a Wi-Fi ticket, priority High","WIFI-101 means your device doesn't recognise the Wi-Fi server certificate, or the certificate name isn't `radius.kestrel.example` [KB-WIFI-002#000].
+
+1. Check the certificate name. If it is `radius.kestrel.example`, accept it and connect [KB-WIFI-002#000].
+2. If the name is anything else, do **not** enter your password — someone may be imitating the office network [KB-WIFI-002#000].
+3. Report it with a ticket in category **Wi-Fi**, priority **High**, and include the network name and your location in the office [KB-WIFI-002#000].
+
+Would you like me to create a support ticket for you?",
+DEV-06,The printer shows PRN-401 when I try to release my secure print job.,"- Hold the badge flat on the reader for 2 seconds
+- Register the badge at reception if it still fails
+- The job can be released with employee number and PIN","For PRN-401 (badge not recognised):
+
+1. Hold the badge flat on the reader for 2 seconds [KB-PRN-002#000].
+2. If it still fails, register your badge at reception — tap it on the registration reader and enter your employee number; registration works immediately [KB-PRN-002#000][KB-PRN-003#000].
+3. Alternatively, release the job by entering your employee number and PIN on the printer screen [KB-PRN-002#000].
+
+Would you like me to create a support ticket for this?",
+DEV-07,I changed my password this morning. / Now my phone keeps failing to connect to the office Wi-Fi. What should I do?,"- Forget the KR-Corp network on the phone and connect again with the new password
+- Devices with the old password can lock the company account","On your phone, forget the KR-Corp network, then connect again and enter your current password [KB-WIFI-002#000]. Also check your other devices: an old phone or tablet still using the old password can keep failing in the background and lock your account [KB-WIFI-002#000].
+
+Would you like me to create a support ticket for this?",
+DEV-11,Does my password still expire every 90 days?,"- No, there is no scheduled expiry any more
+- Change it only if you suspect someone knows it, or when IT asks","No. Passwords no longer expire on a schedule — you only need to change your password if you suspect someone knows it or IT asks you to [KB-PWD-002#000]. The 90-day expiry was removed in the current password policy (v2); an older document (v1) still mentions it, but v2 is the later one [KB-PWD-002#000].
+
+Would you like me to create a support ticket for you?",
+DEV-12,"A contractor joins my team next week. Can they use the VPN, and for how long?","- Needs written approval from their Kestrel Ridge manager
+- Contractor access expires after 90 days and must be renewed","Yes — contractors can use the VPN, but only with written approval from their Kestrel Ridge manager [KB-VPN-005#000]. Their access expires after 90 days and must be renewed [KB-VPN-005#000]. They also need a company-managed laptop (personal computers are not allowed) and MFA set up [KB-VPN-005#000][KB-VPN-001#000].
+
+Would you like me to create a support ticket to start the approval process?",
+DEV-13,How many pages can I print for personal use each month?,- Personal printing is allowed up to 20 pages per month,"You can print up to 20 pages per month for personal use [KB-PRN-004#000].
+
+Would you like me to create a support ticket for you?",
+DEV-14,It's my first day at work. What IT things should I set up first?,"- Sign in with the temporary password and choose a new one of at least 14 characters
+- Set up MFA with Kestrel Authenticator and save the backup codes
+- Then KR-Corp Wi-Fi, Outlook, badge registration, Kestrel Printers, Kestrel Connect","On your first day, complete these steps in order [KB-SW-003#000]:
+
+1. **Sign in** to your company laptop with the temporary password from your manager, and choose a new password of at least 14 characters [KB-SW-003#000].
+2. **Set up MFA** with Kestrel Authenticator on your phone and save your backup codes [KB-SW-003#000].
+3. **Connect to KR-Corp Wi-Fi** [KB-SW-003#000].
+4. **Open Outlook** and check your email [KB-SW-003#000].
+5. **Register your badge** at reception for secure printing [KB-SW-003#000].
+6. **Install Kestrel Printers** from Company Portal [KB-SW-003#000].
+7. **Install Kestrel Connect** for working from home [KB-SW-003#000].
+
+During your first week, also install the programs your team uses from Company Portal, request any program that isn't there, register a personal phone if you want email on it, and read the phishing guide [KB-SW-003#000].
+
+Would you like me to create a support ticket if you run into any problems?",
+DEV-15,Can I add the office printer by typing its IP address?,"- Printers are added through Company Portal (install Kestrel Printers) or the print server
+- The IP address method is obsolete; do not download drivers from the internet","The sources don't mention adding a printer by IP address. They describe adding printers through **Kestrel Printers** in Company Portal, or via **Settings → Bluetooth & devices → Printers & scanners → Add device** and choosing a printer that starts with `PRN-` or `KR-SecurePrint` [KB-PRN-001#000]. You should not download drivers from the internet [KB-PRN-001#000].
+
+Would you like me to create a support ticket to confirm whether IP-based setup is possible?",
+DEV-16,Можно ли настроить автоматическую пересылку рабочей почты на мой личный адрес?,"- No, automatic forwarding to external addresses is blocked","Нет, автоматическая пересылка рабочей почты на внешние адреса заблокирована [KB-EMAIL-002#000].
+
+Хотите, чтобы я создал заявку в службу поддержки?",
+DEV-17,Kestrel Connect says VPN-429. What does that mean?,"- Too many failed sign-ins (5 within 10 minutes)
+- Wait 15 minutes, then sign in once with the correct password
+- This VPN block does not lock the company account","VPN-429 means there were 5 failed sign-ins within 10 minutes, so the VPN blocks new attempts from your account for 15 minutes. This block does not lock your company account [KB-VPN-002#000].
+
+To fix it: wait 15 minutes, then sign in once with the correct password [KB-VPN-002#000].
+
+Would you like me to create a support ticket for you?",
+DEV-18,Company Portal failed with SW-1603 while installing the PDF editor.,"- Restart the laptop and click Retry in Company Portal
+- Check free disk space
+- If it still fails, create a Software ticket with the program name and the code","For error SW-1603 (general installation failure, often a pending restart or damaged download):
+
+1. Restart the laptop.
+2. Open Company Portal and click **Retry**.
+3. If it fails again, check that you have enough free disk space (see SW-507).
+4. If it still fails, create a ticket in category **Software** with the program name and the code.
+
+[KB-SW-004#000]
+
+Note: the PDF editor is only available to Finance, Legal and Sales [KB-SW-001#000] — if you get SW-403 instead, that's a separate approval issue.
+
+Would you like me to create a support ticket for you?",
+DEV-19,Outlook keeps showing MAIL-AUTH-01.,"- Close Outlook completely and open it again
+- Sign in with the new password; also sign in again on the phone
+- If it still fails, the account may be locked","MAIL-AUTH-01 means Outlook is still using your old password after a password change, or your account is locked [KB-EMAIL-003#000]. To fix it:
+
+1. Close Outlook completely and open it again [KB-EMAIL-003#000].
+2. Sign in with your new password when asked [KB-EMAIL-003#000].
+3. On your phone, open Outlook and sign in again [KB-EMAIL-003#000].
+4. If sign-in still fails, your account may be locked — see KB-PWD-005 [KB-EMAIL-003#000].
+
+Would you like me to create a support ticket for you?",
+DEV-20,The reset page shows PWD-002 when I enter my new password.,"- The password is on the list of leaked or common passwords
+- Choose a different passphrase","PWD-002 means the password you chose is on the leaked or common password list — choose a different passphrase [KB-PWD-003#000]. A good passphrase is at least 14 characters, e.g. four unrelated words with spaces; no mix of uppercase letters, numbers or symbols is required [KB-PWD-002#000]. Note that you also cannot reuse your last 10 passwords (that would show PWD-003) [KB-PWD-003#000].
+
+Would you like me to create a support ticket for you?",
+DEV-21,I need to install a program for my work. / Company Portal says SW-403.,"- The program is not approved for your role
+- Request it with a Software ticket; manager approval and a security review are needed
+- The help desk cannot bypass this","SW-403 means the program exists in the Company Portal catalog, but your role does not have a license or approval for it [KB-SW-004#000]. The help desk cannot bypass this [KB-SW-004#000].
+
+To fix it, request the program with a ticket in category **Software**, as described in KB-SW-002 [KB-SW-004#000]. Include the program name and version, the vendor's website, why you need it for your work, the yearly license cost if known, and how many people need it [KB-SW-002#000]. Your manager then approves the business need, IT security reviews the program (3 to 5 working days), Finance approves any cost, and IT adds it to Company Portal for you [KB-SW-002#000].
+
+Would you like me to create a support ticket for this request?",
+DEV-23,I want to use my personal Android tablet at the office. / How do I register it?,"- Open devices.kestrel.example over KR-Guest or mobile data and sign in with MFA
+- Accept the terms, name the device, then join KR-Devices
+- Up to 2 personal devices; screen lock required, no rooted devices","To register your personal Android tablet for KR-Devices:
+
+1. On the tablet, open `devices.kestrel.example` using KR-Guest or mobile data [KB-WIFI-004#000].
+2. Sign in with your company email address and password, and approve the MFA prompt [KB-WIFI-004#000].
+3. Accept the terms and give the device a name [KB-WIFI-004#000].
+4. Join **KR-Devices** with your company email address and password [KB-WIFI-004#000].
+
+Before you start, make sure the tablet has a screen lock (PIN, password or biometrics), an OS that still receives security updates, and is not rooted [KB-WIFI-004#000].
+
+Would you like me to create a support ticket for you?",

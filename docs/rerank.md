@@ -86,6 +86,17 @@ Code: `src/retrieval/rewrite.py`, used by `answer_question`.
 
 **Benefit not measured.** The dev cases have no question where the first search misses the document, so they cannot show an improvement in Recall@5. With real DeepSeek it ran twice in the Step 8 check ([graph.md](graph.md)) and gave sensible queries both times.
 
+## Saved search results (2026-12-30)
+
+The same search within an hour costs no Pinecone and no rerank request (`src/search_cache.py`, in memory).
+
+- A saved result is used only if the query, filters, number of results, namespace, documents and scope are the same. The documents are compared by
+  a fingerprint of `data/kb`, so one changed letter means a new search.
+- The scope says who may see a result. All our documents are for everyone, so there is one scope now. Tickets are never saved here.
+- Not saved: empty results and results without rerank, so a short failure does not stay for an hour.
+- Not used when one model is chosen by hand for an experiment. The exam starts every case with an empty memory, so its results do not change.
+- Traces show `from_cache`. Tested with fakes; how often real users repeat a search was not measured.
+
 ## Not done yet
 
 - A real test of the query rewrite with DeepSeek (paid).

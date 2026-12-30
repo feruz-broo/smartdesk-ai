@@ -103,7 +103,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 21b. 20% cheaper per right answer: **not reached**. 3 instead of 5 search results: +1% and -7% with the real cache, same quality; the app keeps 5 (`docs/costs.md`, section 4)
 - [ ] 22. Results compared with targets
 - [x] 23. Tests and GitHub Actions
-  - [x] 23a. Unit tests with fakes (509), including the Streamlit app and simulated outages
+  - [x] 23a. Unit tests with fakes (518), including the Streamlit app and simulated outages
   - [x] 23b. GitHub Actions: Ruff + tests with fakes for every pull request (`.github/workflows/tests.yml`)
   - [x] 23c. Integration tests (`tests/test_integration.py`): real Pinecone search and DeepSeek `health()` passed; the real answer of DeepSeek passed on 2026-12-30, the real answer of Qwen on the student's computer on 2026-12-27 (`docs/benchmark.md`)
 - [ ] 24. README, technical report (8–12 pages), demo and backup recording
@@ -118,12 +118,12 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 ## In the assignment PDF but missing from the plan
 
 - [x] Cache embeddings by content hash (Module 06): only changed chunks are embedded (Step 2d)
-- [ ] Cache safe search results with expiry (Module 06). Only whole answers are saved, for one hour (`src/router.py`)
+- [x] Cache safe search results with expiry (Module 06): one hour, new search after any change of the documents (`src/search_cache.py`, 9 tests)
 - [x] Daily usage limits, request rate limits and spending alerts (Module 06): `src/limits.py`, the alert is a warning in the sidebar and in the log
 - [ ] Summarize long chat history to save tokens (Module 06)
 - [ ] Stream answers in the chat where practical (Module 09)
-- [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08)
-- [ ] For each major technology, cite the docs used, the access date and one design choice (Module 12)
+- [ ] Human review of a sample of answers; calibrate the LLM judge if one is used (Module 08). The sheet is ready (`evals/results/review.csv`, 19 answers); the student has to fill it in
+- [x] For each major technology, cite the docs used, the access date and one design choice (Module 12): `docs/sources.md`
 
 ## Problems and open questions
 
