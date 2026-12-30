@@ -103,7 +103,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 21b. 20% cheaper per right answer: **not reached**. 3 instead of 5 search results: +1% and -7% with the real cache, same quality; the app keeps 5 (`docs/costs.md`, section 4)
 - [ ] 22. Results compared with targets
 - [x] 23. Tests and GitHub Actions
-  - [x] 23a. Unit tests with fakes (518), including the Streamlit app and simulated outages
+  - [x] 23a. Unit tests with fakes (541), including the Streamlit app and simulated outages
   - [x] 23b. GitHub Actions: Ruff + tests with fakes for every pull request (`.github/workflows/tests.yml`)
   - [x] 23c. Integration tests (`tests/test_integration.py`): real Pinecone search and DeepSeek `health()` passed; the real answer of DeepSeek passed on 2026-12-30, the real answer of Qwen on the student's computer on 2026-12-27 (`docs/benchmark.md`)
 - [ ] 24. README, technical report (8–12 pages), demo and backup recording

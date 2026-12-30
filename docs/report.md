@@ -342,7 +342,7 @@ are kept in memory and start again after a restart. The demo password is shared,
 
 - **Git:** feature branches, 45 pull requests, a protected `main`, tags for milestones. GitHub issues were not used; the open work is in
   [PROGRESS.md](../PROGRESS.md).
-- **Tests:** 518 tests with fakes run on every pull request together with Ruff ([test_output.txt](test_output.txt)). Seven more tests use the real
+- **Tests:** 541 tests with fakes run on every pull request together with Ruff ([test_output.txt](test_output.txt)). Seven more tests use the real
   services and are started by hand.
 - **AI use:** Claude Code wrote most of the code, the documents, the evaluation cases and this draft. The student set the tasks, made the decisions about
   money and models, tested the site and merged the changes. Every meaningful use is in [ai_use_log.md](ai_use_log.md), together with
