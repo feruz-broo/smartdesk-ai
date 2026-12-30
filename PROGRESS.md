@@ -3,7 +3,7 @@
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
 **Last updated:** 2026-12-30
-**Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tags `v0.2` and `v1.0`
+**Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tag `v1.0`
 **Next action:** the student reads the draft of the report (`docs/report.md`). January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
 **Spent so far:** about $1.09 (DeepSeek $0.48, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
@@ -61,7 +61,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
   - [x] 10a. One interface: `invoke(messages, options)`, `health()`, usage with cost, normalized errors (`src/providers/`, `docs/providers.md`, `scripts/check_provider.py`); `health()` checked on the real API, `invoke()` in the Step 11 check
   - [x] 10b. Model ID, prices, JSON/tools support and rate limits documented in the config (`src/config.py`, table in `docs/providers.md`); checked in the DeepSeek docs and with the real model list
 - [x] 11. User stories checked with real DeepSeek, 5 runs of 18 messages, 90 of 90 after the fixes (`docs/user_stories.md`, `scripts/check_stories.py`); "Qwen unavailable" works since Step 14 with a fake server
-- [ ] Tag `v0.2`
+- [x] Tag `v0.2` (2026-12-30)
 
 ## Week 3: Deployment
 
