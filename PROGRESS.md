@@ -2,10 +2,25 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 **Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tag `v1.0`
-**Next action:** the student reads the draft of the report (`docs/report.md`). January, with the new rerank limit: final exam, Step 22. A GPU only for the live demo, after the student's yes. Only tasks from `Smart_desk.md`, nothing extra
-**Spent so far:** about $1.13 (DeepSeek $0.52, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Next action:** see "What is left". Only tasks from `Smart_desk.md`, nothing extra
+**Spent so far:** about $1.65 (DeepSeek $0.52, Vast.ai $1.13, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+
+## What is left
+
+| Task | Who | Waits for |
+|---|---|---|
+| 20c. Final exam: 40 held-out cases, each variant once (`run_exam.py --final`) | Claude | the student's yes (limit 15 cents) and the new Pinecone rerank limit in January; check the limit first |
+| 22. Compare with the targets, say when rerank is not needed, fill every "not done yet" in the report, README and `docs/evaluation.md` | Claude | 20c |
+| 24b. Read the report (`docs/report.md`) | student | - |
+| 24e. Links or screenshots of the LangSmith experiments | student, with help | - |
+| 24f. Live demo for the instructor; Qwen needs a rental, about $0.40 (`docs/rental_plan.md`, stage C) | both | a date and the student's yes |
+| Look at a live answer on the site: it was tested with fakes and the real model, not yet in a browser | student | - |
+| Remove `QWEN_BASE_URL` and `QWEN_API_KEY` from Streamlit Secrets: the server is deleted (not confirmed) | student | - |
+| Tag `v1.0` | Claude | all of the above |
+
+Not known yet: the dates of submission and demo. If they are before the new rerank limit, all exam variants run with the local reranker, and the report says so.
 
 ## Step 0: Preparation
 
@@ -159,6 +174,9 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-25 | The app searches only `current` documents; the outdated list comes from `data/kb`, not from Pinecone metadata | No re-upload needed. Dev: outdated chunks in the top 5 fell 17 → 0, MRR@10 0.875 → 0.938, Recall@5 stayed 1.000. Old documents are still found by `doc_id` or `version` |
 | 2026-12-25 | Weak evidence = best rerank score below 0.25; then one LLM rewrite and one more search | Below 0.25 are 5 of 6 dev cases without an answer and 2 of 24 with one. Chosen after seeing the scores. No loop in the code, so never more than one rewrite |
 | 2026-12-29 | Qwen variant: `UD-Q4_K_M`, fully on the GPU | Q5 gave the same quality on 11 judged answers and needs 3 GiB more; experts on the CPU make answers 3 times slower on the same card |
+| 2026-12-30 | Search results are saved for one hour; a change of the documents makes them invalid; never used in experiments | Saves rerank requests (500 a month); old results would falsify the exam |
+| 2026-12-30 | While an answer is written, only its checked part is shown (`safe_part`) | A citation that was not retrieved must never appear on the screen, not even for a moment |
+| 2026-12-30 | A long chat gets a short summary after 12 messages; the last 6 stay as they are; error codes are checked by code | The bot remembers the first problem. Not cheaper with DeepSeek, because repeated input is almost free there |
 
 ## Work log
 
@@ -211,3 +229,7 @@ Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work
 | 2026-12-29 | Second rental: the site with Qwen (18d), Qwen / DeepSeek / router (20d), video recorded by the student; server deleted | January: search re-check, tag `v0.2`, final exam |
 | 2026-12-29 | Step 21a: spending, cost per right answer, break-even | Step 21b (waits for approval) |
 | 2026-12-30 | Step 21b: 20% goal not reached; Step 23 finished; tag `v0.2`; Step 24: draft of the report, README | The student reads the report; final exam (20c), Step 22 |
+| 2026-12-30 | Three gaps from the assignment PDF: saved search results (one hour), sources (`docs/sources.md`), sheet for the human check | Summary of long chats, live answers |
+| 2026-12-30 | Summary of long chats and live answers, checked with the real DeepSeek ($0.042): both work, both bring little (`docs/graph.md`) | Check of the judge |
+| 2026-12-30 | Check of the judge: 5 answers by the student, 14 by Claude (`docs/evaluation.md`) | See "What is left" |
+| 2027-01-01 | Third rental for the instructor's test: Qwen was ready, but the site was not connected to it (no question reached the server); server deleted. The RAG documents were prepared as a ZIP for the instructor | See "What is left" |

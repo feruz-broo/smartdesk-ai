@@ -21,7 +21,7 @@ IT helpdesk agent for a fictional company: RAG over synthetic docs, two LLM prov
 ## Where things are
 
 - `Smart_desk.md`: step-by-step plan (Russian)
-- `PROGRESS.md`: current status; read it at the start of a session
+- `PROGRESS.md`: current status; read it at the start of a session, first "What is left"
 - `docs/report.md`: technical report; update it when a result changes
 - `docs/sources.md`: documentation used, access dates, design choices
 - `../SmartDesk_AI_Project_Assignment.pdf` (outside the repository): the assignment; it wins if the plan disagrees
@@ -80,7 +80,7 @@ Layout:
 - Check a long chat, its summary and live answers (PAID, about $0.02 and 44 rerank requests): `python scripts/check_long_chat.py --out FILE [--only summary]`
 - One model only, for experiments (both check scripts above): add `--provider deepseek|qwen`; for the app: `PROVIDER_OVERRIDE` in `.env`
 - Are the language models reachable (free, no tokens): `python scripts/check_provider.py`
-- Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01] [--chunks 3]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free)
+- Exam on dev cases (PAID, about $0.001 per case, 1–2 rerank requests per case with `app`): `python scripts/run_exam.py --variant dense|hybrid|app --max-usd 0.02 --out FILE [--cases DEV-01] [--chunks 3]`; `--final` = the 40 held-out cases, only once, after all tuning. Table: `python scripts/exam_report.py FILE...` (free); compare the judge with a checked sheet: add `--human evals/results/review.csv` (only the student fills in this file; `review_claude.csv` is not a human check)
 - Spending, price of a month, break-even (`docs/costs.md`, free): `python scripts/cost_report.py [--monthly]`
 - Compare the evaluation cases with their copy in LangSmith (free, changes nothing; `--upload` copies them there): `python scripts/upload_dataset.py`
 - Copy the keys for Streamlit Secrets to the clipboard, with a new demo password: `python scripts/cloud_secrets.py`
@@ -102,5 +102,9 @@ Layout:
 
 - Branches: `feat/rag`, `feat/graph`, `feat/router`, `feat/deploy`, `feat/eval`; small commits; PR into `main`
 - Keep code simple: the student must be able to explain every module without Claude
+- Only tasks from `Smart_desk.md`; no extra features unless the student asks for them
+- GPU: rent only when the student says so, after telling the card and the price; read-only Vast.ai requests are fine
+- The bot, the demo and the checks must work in English; Russian answers are optional. Explain to the student in short, simple Russian
+- Large downloads (models, tools) go to drive D, not C
 - After each step: update `PROGRESS.md`; log meaningful AI help in `docs/ai_use_log.md`
 - After any spending: add a row to `docs/cost_ledger.csv`
