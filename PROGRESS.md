@@ -2,10 +2,10 @@
 
 Step numbers match [Smart_desk.md](Smart_desk.md). Tick a box only when the work is done and checked.
 
-**Last updated:** 2026-12-30
+**Last updated:** 2027-01-01
 **Current stage:** Week 4. Done: Steps 0–19, 21, 23. Open: 20 (final exam), 22, 24, tag `v1.0`
 **Next action:** see "What is left". Only tasks from `Smart_desk.md`, nothing extra
-**Spent so far:** about $1.13 (DeepSeek $0.52, Vast.ai $0.61, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
+**Spent so far:** about $1.65 (DeepSeek $0.52, Vast.ai $1.13, Pinecone free tier; see `docs/cost_ledger.csv`). The instructor approved the GPU money (told by the student, 2026-12-29)
 
 ## What is left
 
@@ -232,3 +232,4 @@ Not known yet: the dates of submission and demo. If they are before the new rera
 | 2026-12-30 | Three gaps from the assignment PDF: saved search results (one hour), sources (`docs/sources.md`), sheet for the human check | Summary of long chats, live answers |
 | 2026-12-30 | Summary of long chats and live answers, checked with the real DeepSeek ($0.042): both work, both bring little (`docs/graph.md`) | Check of the judge |
 | 2026-12-30 | Check of the judge: 5 answers by the student, 14 by Claude (`docs/evaluation.md`) | See "What is left" |
+| 2027-01-01 | Third rental for the instructor's test: Qwen was ready, but the site was not connected to it (no question reached the server); server deleted. The RAG documents were prepared as a ZIP for the instructor | See "What is left" |

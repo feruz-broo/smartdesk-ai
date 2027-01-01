@@ -19,7 +19,7 @@ presses Approve.
 | Which search is best? | Dense, hybrid and hybrid + rerank differ by one question of 19. Our knowledge base is too small to separate them |
 | Which Qwen variant? | `UD-Q4_K_M`. Q5 answered no better and needs 3 GiB more GPU memory |
 | Qwen or DeepSeek? | Equal on routine answers. Qwen misunderstood the user in 2 of 26 cases, so DeepSeek does the small jobs |
-| What does it cost? | About $0.0005 per message with DeepSeek. The project has cost $1.13 of the planned $25 |
+| What does it cost? | About $0.0005 per message with DeepSeek. The project has cost $1.65 of the planned $25 |
 | When does our own GPU pay off? | Above about 570,000 questions a month |
 | Was the goal "20% cheaper" reached? | **No.** Two attempts gave +1% and -7%. Section 8 explains why |
 
@@ -207,7 +207,7 @@ made with the file already in the memory of the machine; right after a download,
 **The site** runs on Streamlit Community Cloud. It is protected by a password, 6 questions per minute for a visitor, 200 questions and $0.25
 per day for everybody. A panel under each answer shows the model, the reason of the choice, time, tokens and cost.
 
-**The Qwen server** was rented twice on 2026-12-29, 1.34 hours in all, for $0.61. Before renting we compared offers by real price, memory,
+**The Qwen server** was rented twice on 2026-12-29, 1.34 hours in all, for $0.61, and a third time on 2027-01-01, 1.55 hours for $0.52; that time no question from the site reached it. Before renting we compared offers by real price, memory,
 reliability and network ([gpu_comparison.md](gpu_comparison.md)), and tested the scripts with fakes. The runbook, from renting to deleting,
 is [deployment.md](deployment.md).
 
@@ -287,10 +287,10 @@ The first run gave 84 to 89% correct answers and 86% right refusals. Two things 
 
 | Service | Paid |
 |---|---|
-| Vast.ai: two rentals, disk and downloads included | $0.61 |
+| Vast.ai: three rentals, disk and downloads included | $1.13 |
 | DeepSeek: tests, evaluation, judge (upper bound) | $0.52 |
 | Pinecone, LangSmith, Streamlit Cloud, GitHub | $0.00 (free plans) |
-| **Total** | **$1.13** |
+| **Total** | **$1.65** |
 
 The Claude subscription used for development is not included; its price is not stated. Every payment is in [cost_ledger.csv](cost_ledger.csv).
 
